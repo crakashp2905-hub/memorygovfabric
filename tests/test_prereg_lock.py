@@ -28,7 +28,8 @@ class TheGuard(unittest.TestCase):
         (tmp / "research" / "prereg").mkdir(parents=True)
         (tmp / "research" / "results").mkdir(parents=True)
         self.reg = tmp / "research" / "prereg" / "x-v1.md"
-        self.reg.write_text("Pass if the gain is at least 0.05.\n", encoding="utf-8")
+        # Bytes, not text: text mode on Windows would already write CRLF.
+        self.reg.write_bytes(b"Pass if the gain is at least 0.05.\n")
         (tmp / "research" / "results" / "x.json").write_text(
             json.dumps({"registration": "research/prereg/x-v1.md"}), encoding="utf-8")
         patches = [mock.patch.object(prereg_lock, "ROOT", tmp),
