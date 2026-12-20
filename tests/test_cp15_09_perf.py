@@ -18,7 +18,7 @@ def _trial(lat: float, lost: int = 0, ops: float = 50.0) -> dict:
 
 class Budgets(unittest.TestCase):
     def test_the_registration_and_the_code_state_the_same_budgets(self) -> None:
-        text = (ROOT / "research/prereg/cp15-09-performance-v1.md").read_text()
+        text = (ROOT / "research/prereg/cp15-09-performance-v1.md").read_text(encoding="utf-8")
         for c in perf.CLIENTS:
             self.assertIn(f"{c} client", text)
         for needle in ("≤ 500 ms", "10 clients ≤ 2,000 ms", "50 clients ≤ 5,000 ms",
