@@ -206,7 +206,8 @@ def judge(size: int, clients: int, trials: list[dict[str, Any]],
             "passed": all(checks.values()) if budgeted else None}
 
 
-def run(sizes: tuple[int, ...], clients: tuple[int, ...], trials: int) -> dict[str, Any]:
+def run(sizes: tuple[int, ...], clients: tuple[int, ...], trials: int,
+        checkpoint: Any = None) -> dict[str, Any]:
     import psutil
 
     machine = machine_profile()
@@ -262,6 +263,8 @@ def run(sizes: tuple[int, ...], clients: tuple[int, ...], trials: int) -> dict[s
                     "recovery": (rs is not None and rb is not None and rs <= rb),
                 }
             out["sizes"].append(row)
+            if checkpoint is not None:
+                checkpoint(out)
             # Load `remember`s add records on top of the generator's; sizes are the
             # generator's count, so each is a lower bound by this many.
             row["records_added_by_load"] = sum(
@@ -278,19 +281,20 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--quick", action="store_true", help="print only; write nothing")
     ap.add_argument("--out", default=str(ROOT / "research/results/cp15-09-performance.json"))
     args = ap.parse_args(argv)
-    result = run(tuple(args.sizes), tuple(args.clients), args.trials)
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
                             cwd=ROOT).stdout.strip()
-    result["commit"] = commit
-    for row in result["sizes"]:
-        for cell in row.get("cells", []):
-            cell.pop("latencies_ms", None)
-    text = json.dumps(result, indent=2, sort_keys=True)
-    if args.quick:
-        print(text)
-    else:
-        Path(args.out).write_text(text + "\n", encoding="utf-8")
-        print(f"wrote {args.out}")
+
+    def write(result: dict[str, Any], complete: bool = False) -> str:
+        result["commit"] = commit
+        result["complete"] = complete
+        text = json.dumps(result, indent=2, sort_keys=True)
+        if not args.quick:
+            Path(args.out).write_text(text + "\n", encoding="utf-8")
+        return text
+
+    result = run(tuple(args.sizes), tuple(args.clients), args.trials, checkpoint=write)
+    text = write(result, complete=True)
+    print(text if args.quick else f"wrote {args.out}")
     return 0
 
 

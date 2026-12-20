@@ -315,6 +315,16 @@ def build_gateway_server(api: GatewayApi, host: str = "127.0.0.1", port: int = 8
             self._reply(*api.handle(op, self._bearer(), {}))
 
         def do_POST(self) -> None:  # noqa: N802
+            # Read the body before any reply. A refusal sent with the body still
+            # unread, then the socket closed, is a reset on Windows, and the
+            # client sees a connection abort instead of the refusal.
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                length = -1
+            raw = self.rfile.read(length) if 0 <= length <= MAX_BODY else None
+            if raw is None:  # an unread body must not be parsed as the next request
+                self.close_connection = True
             op = self._route()
             if op is None:
                 return
@@ -323,18 +333,13 @@ def build_gateway_server(api: GatewayApi, host: str = "127.0.0.1", port: int = 8
                     "contract": CONTRACT_VERSION, "error": "method_not_allowed",
                     "detail": f"POST serves {list(POST_OPS)}"})
                 return
-            try:
-                length = int(self.headers.get("Content-Length", "0"))
-            except ValueError:
-                length = -1
-            if not 0 <= length <= MAX_BODY:
-                self.close_connection = True
+            if raw is None:
                 self._reply(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {
                     "contract": CONTRACT_VERSION, "error": "body_too_large",
                     "detail": f"bodies are limited to {MAX_BODY} bytes"})
                 return
             try:
-                body = loads_bounded(self.rfile.read(length) or b"{}")
+                body = loads_bounded(raw or b"{}")
             except ValueError:
                 body = None
             if not isinstance(body, dict):

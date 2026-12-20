@@ -5,6 +5,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 
 ## [Unreleased]
 
+### Fixed (performance and HTTP)
+
+- **Corroboration badges no longer scan the whole store.** `consensus.support`
+  reads its candidates from the incremental claim index, so it checks only the
+  memories under the claim's identifiers. A claim with no identifiers now
+  returns at once. At 100,000 memories the full scan took 88% of the agent
+  API's time (profiled while running CP15-09). `tests/test_consensus_index.py`
+  checks the indexed path against the full scan across revisions, erasure,
+  tenants and another process's writes.
+- **Gateway refusals reach Windows clients.** A POST refused with 404, 405
+  or 403 is now answered after its body has been read. Before, a refusal sent
+  with the body unread was a connection reset on Windows.
+
 ### Changed
 - **Withdrawal treats an exposed author as dependent.** When a premise is withdrawn, a
   memory whose author had been shown that premise (or anything resting on it, or a copy

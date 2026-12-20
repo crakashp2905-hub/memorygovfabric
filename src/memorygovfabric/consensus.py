@@ -100,6 +100,37 @@ def _same_claim(a: tuple, b: tuple) -> bool:
     return len(words_a & words_b) >= max(1, need)
 
 
+def _candidates(fabric: "MemoryFabric", mine: tuple) -> list[tuple[Any, tuple]]:
+    """The memories that could state the same claim, with their parsed claims.
+
+    `_same_claim` needs the identifier sets to be equal and non-empty, so only
+    memories indexed under every one of this claim's identifiers can match;
+    `validation`'s claim index, kept incrementally from the log, finds them.
+    Scanning and parsing every memory instead made each badged recall result
+    cost a full pass: at 100,000 memories it was 88% of the agent API's time
+    (CP15-09 profile). An object without a log (a test double) is scanned.
+    """
+    ids = mine[0]
+    if not ids:
+        return []
+    if not hasattr(fabric, "_seen_seq") or not hasattr(fabric, "log"):
+        return [(m, claim(m.content)) for m in fabric.state.memories.values()]
+    from .validation import _index
+
+    index = _index(fabric)
+    postings = sorted((index.by_ident.get(i, set()) for i in ids), key=len)
+    found = set(postings[0]).intersection(*postings[1:]) if postings else set()
+    memories = fabric.state.memories
+    # The store's own order (creation), as the full scan returned them.
+    order = getattr(fabric.state, "created_seq", {})
+    out = []
+    for mid in sorted(found, key=lambda k: (order.get(k, 0), k)):
+        m = memories.get(mid)
+        if m is not None:
+            out.append((m, index.claim_of(mid)))
+    return out
+
+
 def support(fabric: "MemoryFabric", claim_text: str, tenant_id: str | None = None,
             exposure_aware: bool = False) -> Support:
     """Who asserts which value for this claim, and from how many independent sources."""
@@ -107,12 +138,11 @@ def support(fabric: "MemoryFabric", claim_text: str, tenant_id: str | None = Non
 
     mine = claim(claim_text)
     by_value: dict[str, list[Any]] = {}
-    for m in fabric.state.memories.values():
+    for m, theirs in _candidates(fabric, mine):
         if m.lifecycle_state not in EXPOSABLE_STATES:
             continue
         if tenant_id is not None and m.tenant_id != tenant_id:
             continue
-        theirs = claim(m.content)
         if not theirs[2] or not _same_claim(mine, theirs):
             continue
         by_value.setdefault(",".join(sorted(theirs[2])), []).append(m)
