@@ -68,3 +68,52 @@ class CompletionLedger(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SectionEighteenRecords(unittest.TestCase):
+    """Every field §18 names, for every task, derived and never invented."""
+
+    def setUp(self) -> None:
+        self.spec = ledger_tool.parse_spec()
+        self.ledger = ledger_tool.load()
+
+    def test_records_are_committed_and_current(self) -> None:
+        self.assertEqual(ledger_tool.RECORDS.read_text(encoding="utf-8"),
+                         ledger_tool.records(self.ledger))
+
+    def test_every_record_carries_every_field(self) -> None:
+        import json
+
+        data = json.loads(ledger_tool.RECORDS.read_text(encoding="utf-8"))
+        self.assertEqual(len(data["tasks"]), 175)
+        for row in data["tasks"]:
+            self.assertEqual(tuple(row), ledger_tool.RECORD_FIELDS)
+            self.assertTrue(row["owner"])
+
+    def test_derived_fields_come_only_from_what_the_task_records(self) -> None:
+        ledger = copy.deepcopy(self.ledger)
+        ledger["tasks"]["CP03-01"] = {"status": "IN_PROGRESS", "class": "NEW", "note": "half"}
+        r = ledger_tool.record(ledger, "CP03-01")
+        self.assertIsNone(r["command"])          # no tests, no command
+        self.assertIsNone(r["verified_sha"])
+        self.assertIsNone(r["environment"])      # nothing was run
+        self.assertEqual(r["result"], "open: half")
+        ledger["tasks"]["CP03-01"] = {"status": "DONE", "class": "NEW", "evidence": ["README.md"],
+                                      "tests": ["tests/test_completion_ledger.py::X",
+                                                "tests/test_completion_ledger.py"],
+                                      "verified_sha": "a" * 40}
+        r = ledger_tool.record(ledger, "CP03-01")
+        self.assertEqual(r["command"], "python -m pytest -q tests/test_completion_ledger.py")
+        self.assertTrue(r["result"].startswith("passed at aaaaaaaaaa"))
+        self.assertEqual(r["environment"], ledger["environment"])
+
+    def test_prerequisites_are_checked(self) -> None:
+        ledger = copy.deepcopy(self.ledger)
+        ledger["tasks"]["CP03-01"]["prerequisites"] = ["CP99-01"]
+        self.assertTrue(any("is not a task" in e for e in
+                            ledger_tool.validate(ledger, self.spec, history=False)))
+        ledger["tasks"]["CP03-01"] = {"status": "DONE", "class": "NEW", "evidence": ["README.md"],
+                                      "tests": ["tests/test_completion_ledger.py"],
+                                      "verified_sha": "a" * 40, "prerequisites": ["CP15-11"]}
+        self.assertTrue(any("DONE while prerequisite CP15-11" in e for e in
+                            ledger_tool.validate(ledger, self.spec, history=False)))

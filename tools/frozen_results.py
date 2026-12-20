@@ -25,7 +25,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "research" / "results" / "agent-outcomes" / "FROZEN.json"
 SCHEMA_ID = "memory-fabric.frozen-results.v1"
-COMMIT_FIELDS = ("candidate_commit_sha", "commit_sha", "source_sha", "gate_commit", "commit", "repo_commit")
+COMMIT_FIELDS = ("candidate_commit_sha", "commit_sha", "source_sha", "gate_commit", "commit", "repo_commit",
+                 "frozen_at_commit")
 FORBIDDEN_KEYS = frozenset({"prompt", "messages", "raw_prompt", "credential", "token", "secret",
                             "password"})
 

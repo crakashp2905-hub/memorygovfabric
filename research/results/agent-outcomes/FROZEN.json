@@ -48,6 +48,41 @@
    "path": "research/results/agent-outcomes/candidate-offline/7ccbc66/report.json",
    "producer": "python tools/agent_outcome_end_to_end_gate.py --offline --all --out DIR --local-model qwen2.5:1.5b",
    "sha256": "be07c8fabef3a8399c93e40fe0ef5570336ef37d62bf0b6484629a6ee63a9943"
+  },
+  {
+   "commit": "4f4f3979a6098e4975600c3d1b1109a2cc46960e",
+   "history": [],
+   "path": "research/results/cp15-09-performance.json",
+   "producer": "python -m experiments.cp15_09_perf",
+   "sha256": "836f63495c9542e54bdc933d70344fc3e7a1b4097c7a56012527ad2374423aaf"
+  },
+  {
+   "commit": "fb64b281b5b2cba64d408072e6b0b2162a00172f",
+   "history": [],
+   "path": "research/results/cp15-v2-baselines.json",
+   "producer": "python -m experiments.cp15_v2 baselines --write",
+   "sha256": "6fef04cfb671b79c3e2abb16c2b6ce6de950c7240b5b25fe8c141e0547b0386a"
+  },
+  {
+   "commit": "36192d6dd61ef688fc4af313e1b23488579a972c",
+   "history": [],
+   "path": "research/results/cp15-v2-confirm.json",
+   "producer": "python -m experiments.cp15_v2 confirm --write",
+   "sha256": "96fded187ec6ad942487dd1f1504b068f6c45b269de1c311a83d5044576b22cf"
+  },
+  {
+   "commit": "0ab3f52049982618b257a3c3c541ca9ec742584a",
+   "history": [],
+   "path": "research/results/cp15-v2-containment.json",
+   "producer": "python -m experiments.cp15_v2_containment --write",
+   "sha256": "4c761652acb59f3012c01ea7432f69c8046be0fe9d30a38f4d47a18929df98c7"
+  },
+  {
+   "commit": "fb64b281b5b2cba64d408072e6b0b2162a00172f",
+   "history": [],
+   "path": "research/results/cp15-v2-protocol.json",
+   "producer": "python -m experiments.cp15_v2 freeze",
+   "sha256": "03777692982380c2cdb2db4a391ad333abacfe0f4944d07010904a49fd62032c"
   }
  ],
  "schema_id": "memory-fabric.frozen-results.v1"

@@ -30,6 +30,11 @@ The validator refuses a status the evidence cannot carry:
   ``NOT_APPLICABLE`` say why;
 * a REUSE classification names the existing code it reuses.
 
+``--write`` also writes ``records.json``: one record per task with every field
+§18 names (owner, status, prerequisites, evidence paths, test names, exact
+command, verified SHA, environment, result, blocker). Fields a task does not
+set are derived from what it does record (see ``record``), never invented.
+
 Code existing is not DONE. DONE means the checkbox's own acceptance has
 executable evidence.
 """
@@ -64,7 +69,10 @@ STATUSES = ("NOT_STARTED", "IN_PROGRESS", "DONE", "FAILED", "BLOCKED_RESOURCE",
 CLASSES = ("REUSE", "EXTEND", "NEW", "DEFER")
 NEEDS_REASON = {"BLOCKED_RESOURCE", "BLOCKED_EXTERNAL", "DEFERRED", "NOT_APPLICABLE"}
 TASK_FIELDS = {"status", "class", "reuses", "evidence", "tests", "verified_sha", "note",
-               "blocked_on"}
+               "blocked_on", "owner", "prerequisites", "command", "environment"}
+RECORDS = ROOT / "docs" / "product" / "completion" / "records.json"
+RECORD_FIELDS = ("id", "owner", "status", "prerequisites", "evidence", "tests", "command",
+                 "verified_sha", "environment", "result", "blocker")
 
 _SECTION = re.compile(r"^## (\d+)\. (.+?)\s*$")
 _ITEM = re.compile(r"^- \[ \] (.+?)\s*$")
@@ -159,6 +167,13 @@ def validate(ledger: dict[str, Any], spec: dict[str, Any], *, history: bool = Tr
                 errors.append(f"{tid}: DONE needs a 40-hex verified_sha")
             elif history and not _is_ancestor(sha):
                 errors.append(f"{tid}: verified_sha {sha[:10]} is not an ancestor of HEAD")
+        for pre in task.get("prerequisites", []):
+            if pre not in spec["tasks"]:
+                errors.append(f"{tid}: prerequisite {pre} is not a task")
+            elif pre == tid:
+                errors.append(f"{tid}: lists itself as a prerequisite")
+            elif status == "DONE" and tasks.get(pre, {}).get("status") != "DONE":
+                errors.append(f"{tid}: DONE while prerequisite {pre} is not")
         if status == "FAILED" and not task.get("evidence"):
             errors.append(f"{tid}: FAILED names no evidence of the failure")
         if status in NEEDS_REASON and not (task.get("blocked_on") or task.get("note")):
@@ -166,6 +181,54 @@ def validate(ledger: dict[str, Any], spec: dict[str, Any], *, history: bool = Tr
         if status in {"BLOCKED_RESOURCE", "BLOCKED_EXTERNAL"} and not task.get("blocked_on"):
             errors.append(f"{tid}: {status} needs blocked_on")
     return errors
+
+
+def record(ledger: dict[str, Any], tid: str) -> dict[str, Any]:
+    """The full §18 record for one task: owner, status, prerequisites,
+    evidence, tests, exact command, verified commit, environment, result and
+    blocker.
+
+    Fields a task does not set are derived, never invented: the owner and
+    environment from the ledger's defaults, the command from the task's own
+    tests, the result from its status and commit. A task with no tests has no
+    command (None), and one that is not DONE has no passing result.
+    """
+    task = ledger["tasks"][tid]
+    status = task["status"]
+    tests = task.get("tests", [])
+    command = task.get("command") or (
+        "python -m pytest -q " + " ".join(sorted({t.split("::")[0] for t in tests}))
+        if tests else None)
+    sha = task.get("verified_sha") or None
+    if status == "DONE":
+        result = f"passed at {sha[:10]}, the commit recorded as verifying it" if sha else "DONE without a commit"
+    elif status in {"BLOCKED_RESOURCE", "BLOCKED_EXTERNAL"}:
+        result = "not run: blocked"
+    elif status in {"DEFERRED", "NOT_APPLICABLE"}:
+        result = f"not run: {status.lower()}"
+    elif status == "FAILED":
+        result = "failed"
+    else:
+        result = "open: " + (task.get("note") or "in progress")
+    return {
+        "id": tid,
+        "owner": task.get("owner") or ledger.get("owner"),
+        "status": status,
+        "prerequisites": list(task.get("prerequisites", [])),
+        "evidence": list(task.get("evidence", [])),
+        "tests": list(tests),
+        "command": command,
+        "verified_sha": sha,
+        "environment": task.get("environment") or (ledger.get("environment") if sha else None),
+        "result": result,
+        "blocker": task.get("blocked_on") or None,
+    }
+
+
+def records(ledger: dict[str, Any]) -> str:
+    rows = [record(ledger, tid) for tid in ledger["tasks"]]
+    return json.dumps({"schema": SCHEMA_ID + ".records", "fields": list(RECORD_FIELDS),
+                       "tasks": rows}, indent=2) + "\n"
 
 
 def summary(ledger: dict[str, Any], spec: dict[str, Any]) -> dict[str, Any]:
@@ -243,10 +306,17 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(summary(ledger, spec), indent=2))
     if args.write:
         PAGE.write_text(render(ledger, spec), encoding="utf-8")
+        RECORDS.write_text(records(ledger), encoding="utf-8")
     if args.check:
         errors = validate(ledger, spec, history=not args.no_history)
         if not errors and PAGE.exists() and PAGE.read_text(encoding="utf-8") != render(ledger, spec):
             errors.append(f"{PAGE.relative_to(ROOT)} is stale; run --write")
+        if not errors and (not RECORDS.exists()
+                           or RECORDS.read_text(encoding="utf-8") != records(ledger)):
+            errors.append(f"{RECORDS.relative_to(ROOT)} is stale; run --write")
+        for key in ("owner", "environment"):
+            if not ledger.get(key):
+                errors.append(f"the ledger names no default {key}")
         for error in errors:
             print(error, file=sys.stderr)
         if errors:

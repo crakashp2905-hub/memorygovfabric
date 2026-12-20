@@ -1,0 +1,3389 @@
+{
+  "schema": "memory-fabric.completion-ledger.v1.records",
+  "fields": [
+    "id",
+    "owner",
+    "status",
+    "prerequisites",
+    "evidence",
+    "tests",
+    "command",
+    "verified_sha",
+    "environment",
+    "result",
+    "blocker"
+  ],
+  "tasks": [
+    {
+      "id": "CP00-01",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "pyproject.toml",
+        "docs/SUPPORTED_SCOPE.md"
+      ],
+      "tests": [
+        "tests/test_standing_constraints.py::ZeroDependencyCore",
+        "tests/test_offline_qualification.py"
+      ],
+      "command": "python -m pytest -q tests/test_offline_qualification.py tests/test_standing_constraints.py",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 161697c9e5, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP00-02",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "pyproject.toml"
+      ],
+      "tests": [
+        "tests/test_standing_constraints.py::ZeroDependencyCore"
+      ],
+      "command": "python -m pytest -q tests/test_standing_constraints.py",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 161697c9e5, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP00-03",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "pyproject.toml",
+        "archive/README.md"
+      ],
+      "tests": [
+        "tests/test_standing_constraints.py::ArchivedAndShadowedCode"
+      ],
+      "command": "python -m pytest -q tests/test_standing_constraints.py",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 161697c9e5, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP00-04",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "labs/src/memorygovfabric_labs/outcome_typed/semantic_advisory.py",
+        "labs/src/memorygovfabric_labs/outcome_typed/rollout.py",
+        "docs/CONTROL_PLANE.md"
+      ],
+      "tests": [
+        "tests/test_vega_recovery.py",
+        "tests/test_outcome_cdm_dispatch.py",
+        "tests/test_authorization_receipt.py",
+        "tests/test_standing_constraints.py::ArchivedAndShadowedCode"
+      ],
+      "command": "python -m pytest -q tests/test_authorization_receipt.py tests/test_outcome_cdm_dispatch.py tests/test_standing_constraints.py tests/test_vega_recovery.py",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 161697c9e5, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP00-05",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "IN_PROGRESS",
+      "prerequisites": [],
+      "evidence": [],
+      "tests": [],
+      "command": null,
+      "verified_sha": null,
+      "environment": null,
+      "result": "open: standing constraint: every new surface reuses the existing invariants",
+      "blocker": null
+    },
+    {
+      "id": "CP00-06",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "IN_PROGRESS",
+      "prerequisites": [],
+      "evidence": [],
+      "tests": [],
+      "command": null,
+      "verified_sha": null,
+      "environment": null,
+      "result": "open: standing constraint: coverage/unknown reporting added per surface",
+      "blocker": null
+    },
+    {
+      "id": "CP00-07",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/chaos.py"
+      ],
+      "tests": [
+        "tests/test_chaos.py",
+        "tests/test_standing_constraints.py::ChaosIsSandboxOnly"
+      ],
+      "command": "python -m pytest -q tests/test_chaos.py tests/test_standing_constraints.py",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 161697c9e5, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP00-08",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "tools/completion_ledger.py",
+        "docs/product/completion/ledger.json"
+      ],
+      "tests": [
+        "tests/test_completion_ledger.py",
+        "tests/test_standing_constraints.py::LedgerRules"
+      ],
+      "command": "python -m pytest -q tests/test_completion_ledger.py tests/test_standing_constraints.py",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 161697c9e5, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP01-01",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/product/completion/BASELINE.md",
+        "uv.lock",
+        "docs/STATUS_AT_HEAD.md"
+      ],
+      "tests": [
+        "tests/test_completion_baseline.py"
+      ],
+      "command": "python -m pytest -q tests/test_completion_baseline.py",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 161697c9e5, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP01-02",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/product/completion/ledger.json",
+        "tools/completion_ledger.py",
+        "docs/API_INVENTORY.json"
+      ],
+      "tests": [
+        "tests/test_completion_ledger.py"
+      ],
+      "command": "python -m pytest -q tests/test_completion_ledger.py",
+      "verified_sha": "074e0a20286b03d11392ea701d4e187ec48e4cbf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 074e0a2028, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP01-03",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/CONTROL_PLANE.md"
+      ],
+      "tests": [
+        "tests/test_control_plane_paths.py"
+      ],
+      "command": "python -m pytest -q tests/test_control_plane_paths.py",
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 0af778a435, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP01-04",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/CONTROL_PLANE.md"
+      ],
+      "tests": [
+        "tests/test_control_plane_paths.py"
+      ],
+      "command": "python -m pytest -q tests/test_control_plane_paths.py",
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 0af778a435, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP01-05",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/CONTROL_PLANE.md"
+      ],
+      "tests": [
+        "tests/test_control_plane_paths.py"
+      ],
+      "command": "python -m pytest -q tests/test_control_plane_paths.py",
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 0af778a435, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP01-06",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/CONTROL_PLANE.md",
+        "docs/adr/0006-control-plane.md"
+      ],
+      "tests": [
+        "tests/test_control_plane_paths.py"
+      ],
+      "command": "python -m pytest -q tests/test_control_plane_paths.py",
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 0af778a435, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP01-07",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/CONTROL_PLANE.md",
+        "src/memorygovfabric/gateway/contract.py"
+      ],
+      "tests": [
+        "tests/test_gateway.py"
+      ],
+      "command": "python -m pytest -q tests/test_gateway.py",
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 0af778a435, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP01-08",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/CONTROL_PLANE.md",
+        "docs/GATEWAY.md"
+      ],
+      "tests": [
+        "tests/test_gateway.py"
+      ],
+      "command": "python -m pytest -q tests/test_gateway.py",
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 0af778a435, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP01-09",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/CONTROL_PLANE.md"
+      ],
+      "tests": [
+        "tests/test_gateway.py"
+      ],
+      "command": "python -m pytest -q tests/test_gateway.py",
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 0af778a435, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP01-10",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/CONTROL_PLANE.md",
+        "docs/adr/0006-control-plane.md"
+      ],
+      "tests": [
+        "tests/test_control_plane_paths.py"
+      ],
+      "command": "python -m pytest -q tests/test_control_plane_paths.py",
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 0af778a435, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP02-01",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "research/results/candidates/8877976591ab23fd7adff6adc2d05c21d8c14ce3.md",
+        "research/results/candidates/8877976591ab23fd7adff6adc2d05c21d8c14ce3.json",
+        "tools/candidate_report.py",
+        ".github/workflows/ci.yml",
+        ".github/workflows/codeql.yml"
+      ],
+      "tests": [
+        "tests/test_candidate_report.py"
+      ],
+      "command": "python -m pytest -q tests/test_candidate_report.py",
+      "verified_sha": "8877976591ab23fd7adff6adc2d05c21d8c14ce3",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 8877976591, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP02-02",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/adapters/transcripts.py",
+        "docs/SECURITY_REVIEW.md"
+      ],
+      "tests": [
+        "tests/test_f24_isolation.py",
+        "tests/test_adapters.py"
+      ],
+      "command": "python -m pytest -q tests/test_adapters.py tests/test_f24_isolation.py",
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at be996ccd6a, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP02-03",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/SECURITY_REVIEW.md",
+        "docs/CLI.md"
+      ],
+      "tests": [
+        "tests/test_redaction_surfaces.py",
+        "tests/test_cli_redaction.py",
+        "tests/test_personal_data_redaction.py"
+      ],
+      "command": "python -m pytest -q tests/test_cli_redaction.py tests/test_personal_data_redaction.py tests/test_redaction_surfaces.py",
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at be996ccd6a, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP02-04",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/independence.py",
+        "CHANGELOG.md"
+      ],
+      "tests": [
+        "tests/test_laundering.py",
+        "tests/test_independence.py"
+      ],
+      "command": "python -m pytest -q tests/test_independence.py tests/test_laundering.py",
+      "verified_sha": "6873f9d095bf954d00d65a3af04193cc55c8cbfb",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 6873f9d095, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP02-05",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/ACTION_GRANT_BINDING.md"
+      ],
+      "tests": [
+        "tests/test_action_contract.py"
+      ],
+      "command": "python -m pytest -q tests/test_action_contract.py",
+      "verified_sha": "6873f9d095bf954d00d65a3af04193cc55c8cbfb",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 6873f9d095, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP02-06",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/RUNBOOKS.md",
+        "CHANGELOG.md"
+      ],
+      "tests": [
+        "tests/test_correction_paths.py",
+        "tests/test_restore_erasure_reconciliation.py"
+      ],
+      "command": "python -m pytest -q tests/test_correction_paths.py tests/test_restore_erasure_reconciliation.py",
+      "verified_sha": "6873f9d095bf954d00d65a3af04193cc55c8cbfb",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 6873f9d095, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP02-07",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/RETENTION_AND_AUDIT_PRESERVATION.md",
+        "CHANGELOG.md"
+      ],
+      "tests": [
+        "tests/test_erasure_surfaces.py",
+        "tests/test_erasure_residue.py"
+      ],
+      "command": "python -m pytest -q tests/test_erasure_residue.py tests/test_erasure_surfaces.py",
+      "verified_sha": "6873f9d095bf954d00d65a3af04193cc55c8cbfb",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 6873f9d095, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP02-08",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/DEPLOYMENT.md",
+        "docs/SECURITY_REVIEW.md"
+      ],
+      "tests": [
+        "tests/test_tenancy.py",
+        "tests/test_cross_tenant_surface_matrix.py",
+        "tests/test_permissions.py",
+        "tests/test_access_matrix.py",
+        "tests/test_credential_rotation_actions.py",
+        "tests/test_key_rotation_drill.py",
+        "tests/test_enforcement_tenant.py",
+        "tests/test_fail_closed.py"
+      ],
+      "command": "python -m pytest -q tests/test_access_matrix.py tests/test_credential_rotation_actions.py tests/test_cross_tenant_surface_matrix.py tests/test_enforcement_tenant.py tests/test_fail_closed.py tests/test_key_rotation_drill.py tests/test_permissions.py tests/test_tenancy.py",
+      "verified_sha": "6873f9d095bf954d00d65a3af04193cc55c8cbfb",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 6873f9d095, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP02-09",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "IN_PROGRESS",
+      "prerequisites": [],
+      "evidence": [
+        "research/results/cp02-09-api-load.md",
+        "research/results/cp02-09-api-load.json",
+        "research/results/cp15-09-performance.md"
+      ],
+      "tests": [
+        "tests/test_p12b_api_load.py"
+      ],
+      "command": "python -m pytest -q tests/test_p12b_api_load.py",
+      "verified_sha": null,
+      "environment": null,
+      "result": "open: Authenticated HTTP capacity measured at commit 3f0302d9: one agent-api process, 1 to 200 concurrent agents, three trials each, no lost operations (21,660 of 21,660), about 340 ops/s and a p99 of seconds above the 32-request admission limit; the bottleneck (one CPU-bound core and a per-process fabric lock; claim re-parsing was 94% of server CPU) was found and the parse memoised. Not done: this is a 4-CPU build host, not a named supported deployment profile; the 200-agent trials overlapped with other work on the machine; the record-count axis (10k to 1M) is not covered; the run is not pre-registered; CP15-09 (research/results/cp15-09-performance.md) measured the same server at 10k/100k/1M records: it meets its registered budgets at 10k, at 100k up to 10 clients, and not at 1M; the open bottlenecks are the per-process lock, lexical scoring and the background manager cycle held under the lock",
+      "blocker": null
+    },
+    {
+      "id": "CP02-10",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "research/results/candidates/8877976591ab23fd7adff6adc2d05c21d8c14ce3.md",
+        ".github/workflows/ci.yml",
+        "deploy/helm/memorygovfabric/templates/deployment.yaml",
+        "Dockerfile",
+        "docs/RUNBOOK_DRILLS.md"
+      ],
+      "tests": [
+        "tests/test_candidate_report.py",
+        "tests/test_release_guards.py"
+      ],
+      "command": "python -m pytest -q tests/test_candidate_report.py tests/test_release_guards.py",
+      "verified_sha": "8877976591ab23fd7adff6adc2d05c21d8c14ce3",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 8877976591, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP02-11",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "product/capabilities.json",
+        "docs/CONTROL_CENTER.md"
+      ],
+      "tests": [
+        "tests/test_capability_registry.py",
+        "tests/test_control_center_ui.py"
+      ],
+      "command": "python -m pytest -q tests/test_capability_registry.py tests/test_control_center_ui.py",
+      "verified_sha": "6873f9d095bf954d00d65a3af04193cc55c8cbfb",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 6873f9d095, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP02-12",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "BLOCKED_EXTERNAL",
+      "prerequisites": [],
+      "evidence": [],
+      "tests": [],
+      "command": null,
+      "verified_sha": null,
+      "environment": null,
+      "result": "not run: blocked",
+      "blocker": "package name, license and publisher ownership need the owner's decision"
+    },
+    {
+      "id": "CP03-01",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/scanner/contract.py",
+        "docs/SCANNER.md"
+      ],
+      "tests": [
+        "tests/test_scanner.py::Coverage"
+      ],
+      "command": "python -m pytest -q tests/test_scanner.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP03-02",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/scanner/adapters.py"
+      ],
+      "tests": [
+        "tests/test_scanner.py::KnownAnswers::test_deterministic_rules_are_exact_on_every_provider",
+        "tests/test_scanner.py::Native",
+        "tests/test_scanner.py::Postgres"
+      ],
+      "command": "python -m pytest -q tests/test_scanner.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP03-03",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/scanner/adapters.py",
+        "docs/SCANNER.md"
+      ],
+      "tests": [
+        "tests/test_scanner.py"
+      ],
+      "command": "python -m pytest -q tests/test_scanner.py",
+      "verified_sha": "39120a5beb0f9cd978595b1c61c3a287d696c93e",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 39120a5beb, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP03-04",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/SCANNER_THROUGHPUT.md",
+        "research/results/cp03-scanner-throughput-spill.json",
+        "research/results/cp03-scanner-throughput-memory.json"
+      ],
+      "tests": [
+        "tests/test_scanner.py"
+      ],
+      "command": "python -m pytest -q tests/test_scanner.py",
+      "verified_sha": "3d4ae7176f64789cbd901076bb1d243430c61668",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 3d4ae7176f, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP03-05",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/scanner/detectors.py"
+      ],
+      "tests": [
+        "tests/test_scanner.py::KnownAnswers::test_deterministic_rules_are_exact_on_every_provider"
+      ],
+      "command": "python -m pytest -q tests/test_scanner.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP03-06",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/scanner/detectors.py",
+        "src/memorygovfabric/scanner/findings.py"
+      ],
+      "tests": [
+        "tests/test_scanner.py::KnownAnswers::test_heuristic_rules_at_their_measured_values",
+        "tests/test_scanner.py::KnownAnswers::test_heuristic_findings_are_never_verified"
+      ],
+      "command": "python -m pytest -q tests/test_scanner.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP03-07",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/scanner/adapters.py",
+        "src/memorygovfabric/scanner/detectors.py",
+        "docs/SCANNER.md"
+      ],
+      "tests": [
+        "tests/test_scanner.py"
+      ],
+      "command": "python -m pytest -q tests/test_scanner.py",
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at be996ccd6a, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP03-08",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/scanner/findings.py"
+      ],
+      "tests": [
+        "tests/test_scanner.py::KnownAnswers::test_deterministic"
+      ],
+      "command": "python -m pytest -q tests/test_scanner.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP03-09",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/scanner/triage.py"
+      ],
+      "tests": [
+        "tests/test_scanner.py::Triage"
+      ],
+      "command": "python -m pytest -q tests/test_scanner.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP03-10",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/observability/scan_view.py",
+        "src/memorygovfabric/observability/static/dashboard.html",
+        "docs/SCANNER.md",
+        "docs/CONTROL_CENTER.md"
+      ],
+      "tests": [
+        "tests/test_scanner.py",
+        "tests/test_scan_view.py",
+        "tests/test_control_center_ui.py",
+        "tests/test_control_center_browser.py"
+      ],
+      "command": "python -m pytest -q tests/test_control_center_browser.py tests/test_control_center_ui.py tests/test_scan_view.py tests/test_scanner.py",
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at be996ccd6a, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP03-11",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/scanner/cli.py",
+        "docs/CLI.md"
+      ],
+      "tests": [
+        "tests/test_scanner.py::Cli::test_exit_codes"
+      ],
+      "command": "python -m pytest -q tests/test_scanner.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP03-12",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/scanner/fixtures.py"
+      ],
+      "tests": [
+        "tests/test_scanner.py::KnownAnswers::test_negatives_are_not_flagged",
+        "tests/test_scanner.py::Cli::test_scan_fixture_is_the_no_setup_first_report"
+      ],
+      "command": "python -m pytest -q tests/test_scanner.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP03-13",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "benchmarks/scanner_throughput.py",
+        "research/results/cp03-scanner-throughput.json",
+        "docs/SCANNER_THROUGHPUT.md"
+      ],
+      "tests": [
+        "tests/test_scanner.py::ResumeAndIncremental::test_cancel_then_resume_matches_a_full_scan"
+      ],
+      "command": "python -m pytest -q tests/test_scanner.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP04-01",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/blast_radius.py"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py::Identity",
+        "tests/test_blast_radius.py::Impact::test_the_tiers"
+      ],
+      "command": "python -m pytest -q tests/test_blast_radius.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP04-02",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/blast_radius.py"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py::Identity::test_unknown_edge_kinds_are_rejected",
+        "tests/test_blast_radius.py::Impact::test_the_tiers"
+      ],
+      "command": "python -m pytest -q tests/test_blast_radius.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP04-03",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/blast_radius.py"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py::Impact::test_the_tiers",
+        "tests/test_blast_radius.py::Impact::test_unknown_is_never_empty_and_names_the_peer"
+      ],
+      "command": "python -m pytest -q tests/test_blast_radius.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP04-04",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/blast_radius.py"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py::Traversal"
+      ],
+      "command": "python -m pytest -q tests/test_blast_radius.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP04-05",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/blast_radius.py"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py::Identity"
+      ],
+      "command": "python -m pytest -q tests/test_blast_radius.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP04-06",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/blast_radius.py"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py::Impact::test_the_tiers",
+        "tests/test_blast_radius.py::Impact::test_the_affected_records_are_what_the_correction_does"
+      ],
+      "command": "python -m pytest -q tests/test_blast_radius.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP04-07",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/blast_radius.py",
+        "docs/INCIDENTS.md",
+        "docs/GATEWAY.md"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py"
+      ],
+      "command": "python -m pytest -q tests/test_blast_radius.py",
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at be996ccd6a, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP04-08",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/blast_radius.py"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py::Impact::test_a_late_event_makes_the_preview_stale",
+        "tests/test_blast_radius.py::Impact::test_impact_is_read_only"
+      ],
+      "command": "python -m pytest -q tests/test_blast_radius.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP04-09",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/observability/static/dashboard.html",
+        "src/memorygovfabric/observability/control.py",
+        "docs/CONTROL_CENTER.md",
+        "docs/INCIDENTS.md"
+      ],
+      "tests": [
+        "tests/test_control_center_ui.py",
+        "tests/test_control_center_browser.py",
+        "tests/test_redaction_surfaces.py"
+      ],
+      "command": "python -m pytest -q tests/test_control_center_browser.py tests/test_control_center_ui.py tests/test_redaction_surfaces.py",
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at be996ccd6a, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP04-10",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/blast_radius.py"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py::Traversal::test_matches_the_reference_on_random_graphs",
+        "tests/test_blast_radius.py::Traversal::test_diamond_visits_the_shared_child_once",
+        "tests/test_blast_radius.py::Traversal::test_a_cycle_terminates_and_is_reported",
+        "tests/test_blast_radius.py::Impact::test_a_deleted_descendant_is_not_counted_as_affected",
+        "tests/test_blast_radius.py::Impact::test_a_late_event_makes_the_preview_stale"
+      ],
+      "command": "python -m pytest -q tests/test_blast_radius.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP04-11",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "benchmarks/blast_radius_fanout.py",
+        "research/results/cp04-blast-radius-fanout.json",
+        "docs/INCIDENTS.md"
+      ],
+      "tests": [
+        "tests/test_blast_radius.py::Traversal::test_unbounded_traversal_is_refused"
+      ],
+      "command": "python -m pytest -q tests/test_blast_radius.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP05-01",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/incidents.py",
+        "docs/INCIDENTS.md",
+        "docs/SPEC.md"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Lifecycle::test_finding_to_verified_recovery"
+      ],
+      "command": "python -m pytest -q tests/test_incidents.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP05-02",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Lifecycle"
+      ],
+      "command": "python -m pytest -q tests/test_incidents.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP05-03",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Deduplication"
+      ],
+      "command": "python -m pytest -q tests/test_incidents.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP05-04",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/incidents.py",
+        "src/memorygovfabric/blast_radius.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Lifecycle::test_finding_to_verified_recovery"
+      ],
+      "command": "python -m pytest -q tests/test_incidents.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP05-05",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Safety::test_a_stale_preview_is_refused_per_memory",
+        "tests/test_incidents.py::Safety::test_mass_quarantine_needs_a_second_principal"
+      ],
+      "command": "python -m pytest -q tests/test_incidents.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP05-06",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Lifecycle::test_finding_to_verified_recovery"
+      ],
+      "command": "python -m pytest -q tests/test_incidents.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP05-07",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Lifecycle::test_finding_to_verified_recovery"
+      ],
+      "command": "python -m pytest -q tests/test_incidents.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP05-08",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Lifecycle::test_finding_to_verified_recovery"
+      ],
+      "command": "python -m pytest -q tests/test_incidents.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP05-09",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Lifecycle::test_finding_to_verified_recovery"
+      ],
+      "command": "python -m pytest -q tests/test_incidents.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP05-10",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Lifecycle::test_finding_to_verified_recovery"
+      ],
+      "command": "python -m pytest -q tests/test_incidents.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP05-11",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Safety::test_a_retried_step_is_recorded_once",
+        "tests/test_incidents.py::Safety::test_a_crash_mid_workflow_replays_from_the_log",
+        "tests/test_incidents.py::Lifecycle::test_false_alarm_close_and_reopen"
+      ],
+      "command": "python -m pytest -q tests/test_incidents.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP05-12",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/observability/incident_view.py",
+        "src/memorygovfabric/observability/incident_export.py",
+        "docs/INCIDENTS.md",
+        "docs/CONTROL_CENTER.md"
+      ],
+      "tests": [
+        "tests/test_incidents.py",
+        "tests/test_incident_view.py",
+        "tests/test_control_center_ui.py"
+      ],
+      "command": "python -m pytest -q tests/test_control_center_ui.py tests/test_incident_view.py tests/test_incidents.py",
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at be996ccd6a, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP05-13",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "experiments/cp05_incident_scenarios.py",
+        "research/results/cp05-incident-scenarios.json",
+        "tests/test_cp05_incident_scenarios.py",
+        "docs/INCIDENTS.md"
+      ],
+      "tests": [
+        "tests/test_incidents.py",
+        "tests/test_cp05_incident_scenarios.py"
+      ],
+      "command": "python -m pytest -q tests/test_cp05_incident_scenarios.py tests/test_incidents.py",
+      "verified_sha": "0f290eaabf3f96e20dcd0b6e22e85abefa6187f2",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 0f290eaabf, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP05-14",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/incidents.py"
+      ],
+      "tests": [
+        "tests/test_incidents.py::Lifecycle::test_finding_to_verified_recovery"
+      ],
+      "command": "python -m pytest -q tests/test_incidents.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP06-01",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/gateway/providers.py",
+        "src/memorygovfabric/gateway/contract.py"
+      ],
+      "tests": [
+        "tests/test_gateway.py::ContractObjects",
+        "tests/test_gateway_qdrant.py::QdrantAdapter"
+      ],
+      "command": "python -m pytest -q tests/test_gateway.py tests/test_gateway_qdrant.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP06-02",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/gateway/gateway.py",
+        "src/memorygovfabric/gateway/contract.py"
+      ],
+      "tests": [
+        "tests/test_gateway.py::FailureHandling::test_enforce_is_refused_without_required_capabilities",
+        "tests/test_gateway_qdrant.py::QdrantAdapter::test_declares_what_it_supports_and_not_cas"
+      ],
+      "command": "python -m pytest -q tests/test_gateway.py tests/test_gateway_qdrant.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP06-03",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/gateway/mem0_provider.py",
+        "src/memorygovfabric/gateway/graphiti_provider.py",
+        "src/memorygovfabric/gateway/letta_provider.py",
+        "deploy/letta/server-0.16.8.txt",
+        "docs/GATEWAY.md",
+        ".github/workflows/ci.yml"
+      ],
+      "tests": [
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_qdrant.py::QdrantContract",
+        "tests/test_gateway_mem0.py::Mem0Contract",
+        "tests/test_gateway_graphiti.py::GraphitiContract",
+        "tests/test_gateway_letta.py::LettaContract"
+      ],
+      "command": "python -m pytest -q tests/test_gateway.py tests/test_gateway_graphiti.py tests/test_gateway_letta.py tests/test_gateway_mem0.py tests/test_gateway_qdrant.py",
+      "verified_sha": "0f9c3c7ec71e7e5e172b34276911465b96849458",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 0f9c3c7ec7, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP06-04",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "tests/gateway_contract.py",
+        ".github/workflows/ci.yml"
+      ],
+      "tests": [
+        "tests/test_gateway.py",
+        "tests/test_gateway_qdrant.py"
+      ],
+      "command": "python -m pytest -q tests/test_gateway.py tests/test_gateway_qdrant.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP06-05",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/gateway/gateway.py"
+      ],
+      "tests": [
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_qdrant.py::QdrantContract"
+      ],
+      "command": "python -m pytest -q tests/test_gateway.py tests/test_gateway_qdrant.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP06-06",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/gateway/gateway.py"
+      ],
+      "tests": [
+        "tests/test_gateway.py::FailureHandling::test_screened_write_is_not_forwarded_in_enforce",
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_qdrant.py::QdrantContract"
+      ],
+      "command": "python -m pytest -q tests/test_gateway.py tests/test_gateway_qdrant.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP06-07",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/gateway/gateway.py"
+      ],
+      "tests": [
+        "tests/test_gateway.py::FailureHandling::test_provider_down_fails_protected_actions_closed",
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_qdrant.py::QdrantContract"
+      ],
+      "command": "python -m pytest -q tests/test_gateway.py tests/test_gateway_qdrant.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP06-08",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/gateway/serving.py",
+        "src/memorygovfabric/observability/static/dashboard.html",
+        "src/memorygovfabric/gateway/cli.py",
+        "docs/GATEWAY.md"
+      ],
+      "tests": [
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_serving.py::Snapshot",
+        "tests/test_gateway_serving.py::Cli"
+      ],
+      "command": "python -m pytest -q tests/test_gateway.py tests/test_gateway_serving.py",
+      "verified_sha": "0f9c3c7ec71e7e5e172b34276911465b96849458",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 0f9c3c7ec7, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP06-09",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/gateway/gateway.py",
+        "docs/GATEWAY.md"
+      ],
+      "tests": [
+        "tests/test_gateway.py::FailureHandling"
+      ],
+      "command": "python -m pytest -q tests/test_gateway.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP06-10",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/gateway/gateway.py"
+      ],
+      "tests": [
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_qdrant.py::QdrantContract"
+      ],
+      "command": "python -m pytest -q tests/test_gateway.py tests/test_gateway_qdrant.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP06-11",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/gateway/gateway.py"
+      ],
+      "tests": [
+        "tests/test_gateway.py::FailureHandling::test_incomplete_reconcile_says_so",
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_qdrant.py::QdrantContract"
+      ],
+      "command": "python -m pytest -q tests/test_gateway.py tests/test_gateway_qdrant.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP06-12",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/gateway/gateway.py",
+        "docs/GATEWAY.md"
+      ],
+      "tests": [
+        "tests/test_gateway.py::LocalProviderContract",
+        "tests/test_gateway_qdrant.py::QdrantContract"
+      ],
+      "command": "python -m pytest -q tests/test_gateway.py tests/test_gateway_qdrant.py",
+      "verified_sha": "31cbe93f7652d0916a39770f30ec04006280b691",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 31cbe93f76, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP06-13",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/gateway/serving.py",
+        "examples/gateway_http_mcp.py",
+        "tools/fresh_machine.py",
+        "docs/GATEWAY.md"
+      ],
+      "tests": [
+        "tests/test_gateway_serving.py::Http",
+        "tests/test_gateway_serving.py::Mcp",
+        "tests/test_gateway_serving.py::Cli",
+        "tests/test_examples_run.py"
+      ],
+      "command": "python -m pytest -q tests/test_examples_run.py tests/test_gateway_serving.py",
+      "verified_sha": "0f9c3c7ec71e7e5e172b34276911465b96849458",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 0f9c3c7ec7, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP06-14",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "benchmarks/gateway_latency.py",
+        "research/results/cp06-gateway-latency.json",
+        "docs/GATEWAY_LATENCY.md"
+      ],
+      "tests": [
+        "tests/test_gateway.py::LatencyBenchmark"
+      ],
+      "command": "python -m pytest -q tests/test_gateway.py",
+      "verified_sha": "b1cbc055b4d76135b2303f5f348ea3b0514a33bf",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b1cbc055b4, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP07-01",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/policy_code.py",
+        "src/memorygovfabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ],
+      "tests": [
+        "tests/test_policy_code.py::Validation"
+      ],
+      "command": "python -m pytest -q tests/test_policy_code.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP07-02",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/policy_code.py",
+        "src/memorygovfabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ],
+      "tests": [
+        "tests/test_policy_code.py::Equivalence",
+        "tests/test_policy_code.py::WithTheGate"
+      ],
+      "command": "python -m pytest -q tests/test_policy_code.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP07-03",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/policy_code.py",
+        "src/memorygovfabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ],
+      "tests": [
+        "tests/test_policy_code.py::Validation"
+      ],
+      "command": "python -m pytest -q tests/test_policy_code.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP07-04",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/policy_code.py",
+        "src/memorygovfabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ],
+      "tests": [
+        "tests/test_policy_code.py::DenyOverrides"
+      ],
+      "command": "python -m pytest -q tests/test_policy_code.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP07-05",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/policy_code.py",
+        "src/memorygovfabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ],
+      "tests": [
+        "tests/test_policy_code.py::Lifecycle",
+        "tests/test_policy_code.py::WithTheGate::test_simulation_replays_recorded_decisions_under_a_new_policy"
+      ],
+      "command": "python -m pytest -q tests/test_policy_code.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP07-06",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/policy_code.py",
+        "src/memorygovfabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ],
+      "tests": [
+        "tests/test_policy_code.py::WithTheGate"
+      ],
+      "command": "python -m pytest -q tests/test_policy_code.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP07-07",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/policy_code.py",
+        "src/memorygovfabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ],
+      "tests": [
+        "tests/test_policy_code.py::Lifecycle",
+        "tests/test_policy_code.py::Equivalence"
+      ],
+      "command": "python -m pytest -q tests/test_policy_code.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP07-08",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/policy_code.py",
+        "src/memorygovfabric/policy_cli.py",
+        "src/memorygovfabric/observability/server.py",
+        "docs/POLICY_AS_CODE.md"
+      ],
+      "tests": [
+        "tests/test_policy_code.py::CommandLine",
+        "tests/test_policy_code.py::DashboardView",
+        "tests/test_policy_code.py::Examples",
+        "tests/test_policy_editor.py",
+        "tests/test_control_center_browser.py"
+      ],
+      "command": "python -m pytest -q tests/test_control_center_browser.py tests/test_policy_code.py tests/test_policy_editor.py",
+      "verified_sha": "39120a5beb0f9cd978595b1c61c3a287d696c93e",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 39120a5beb, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP07-09",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/policy_code.py",
+        "src/memorygovfabric/policy_cli.py",
+        "docs/POLICY_AS_CODE.md"
+      ],
+      "tests": [
+        "tests/test_policy_code.py"
+      ],
+      "command": "python -m pytest -q tests/test_policy_code.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP08-01",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/chaos.py",
+        "src/memorygovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ],
+      "tests": [
+        "tests/test_chaos.py::Reproducibility",
+        "tests/test_chaos.py::Sandbox"
+      ],
+      "command": "python -m pytest -q tests/test_chaos.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP08-02",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/chaos.py",
+        "src/memorygovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ],
+      "tests": [
+        "tests/test_chaos.py::Sandbox"
+      ],
+      "command": "python -m pytest -q tests/test_chaos.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP08-03",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/chaos.py",
+        "src/memorygovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ],
+      "tests": [
+        "tests/test_chaos.py::BuiltInScenarios"
+      ],
+      "command": "python -m pytest -q tests/test_chaos.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP08-04",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/chaos.py",
+        "src/memorygovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ],
+      "tests": [
+        "tests/test_chaos.py::BuiltInScenarios",
+        "tests/test_chaos.py::BrokenControls"
+      ],
+      "command": "python -m pytest -q tests/test_chaos.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP08-05",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/chaos.py",
+        "src/memorygovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ],
+      "tests": [
+        "tests/test_chaos.py::BuiltInScenarios::test_the_arms_see_the_same_world"
+      ],
+      "command": "python -m pytest -q tests/test_chaos.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP08-06",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/chaos.py",
+        "src/memorygovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ],
+      "tests": [
+        "tests/test_chaos.py::Reproducibility::test_the_report_records_versions_and_a_trace"
+      ],
+      "command": "python -m pytest -q tests/test_chaos.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP08-07",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/chaos.py",
+        "src/memorygovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ],
+      "tests": [
+        "tests/test_chaos.py::CommandLine"
+      ],
+      "command": "python -m pytest -q tests/test_chaos.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP08-08",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/chaos.py",
+        "src/memorygovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ],
+      "tests": [
+        "tests/test_chaos.py::Authoring"
+      ],
+      "command": "python -m pytest -q tests/test_chaos.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP08-09",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/chaos.py",
+        "src/memorygovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ],
+      "tests": [
+        "tests/test_chaos.py::BrokenControls"
+      ],
+      "command": "python -m pytest -q tests/test_chaos.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP08-10",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/chaos.py",
+        "src/memorygovfabric/chaos_cli.py",
+        "experiments/chaos_matrix.py",
+        "docs/CHAOS.md",
+        "docs/research/results/chaos-matrix.md"
+      ],
+      "tests": [
+        "tests/test_chaos.py::BrokenControls"
+      ],
+      "command": "python -m pytest -q tests/test_chaos.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP09-01",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/time_machine.py",
+        "src/memorygovfabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ],
+      "tests": [
+        "tests/test_time_machine.py::Reconstruct"
+      ],
+      "command": "python -m pytest -q tests/test_time_machine.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP09-02",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/time_machine.py",
+        "src/memorygovfabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ],
+      "tests": [
+        "tests/test_time_machine.py::Clocks"
+      ],
+      "command": "python -m pytest -q tests/test_time_machine.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP09-03",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/time_machine.py",
+        "src/memorygovfabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ],
+      "tests": [
+        "tests/test_time_machine.py::Reconstruct"
+      ],
+      "command": "python -m pytest -q tests/test_time_machine.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP09-04",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/time_machine.py",
+        "src/memorygovfabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ],
+      "tests": [
+        "tests/test_time_machine.py::AfterChanges"
+      ],
+      "command": "python -m pytest -q tests/test_time_machine.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP09-05",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/time_machine.py",
+        "src/memorygovfabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ],
+      "tests": [
+        "tests/test_time_machine.py::AfterChanges",
+        "tests/test_time_machine.py::Reconstruct"
+      ],
+      "command": "python -m pytest -q tests/test_time_machine.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP09-06",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/time_machine.py",
+        "src/memorygovfabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ],
+      "tests": [
+        "tests/test_time_machine.py::AcrossReopen",
+        "tests/test_time_machine.py::AfterChanges"
+      ],
+      "command": "python -m pytest -q tests/test_time_machine.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP09-07",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/time_machine.py",
+        "src/memorygovfabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ],
+      "tests": [
+        "tests/test_time_machine.py::Timeline",
+        "tests/test_time_machine.py::CommandLine",
+        "tests/test_time_machine.py::Reconstruct"
+      ],
+      "command": "python -m pytest -q tests/test_time_machine.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP09-08",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/time_machine.py",
+        "src/memorygovfabric/time_machine_cli.py",
+        "docs/TIME_MACHINE.md"
+      ],
+      "tests": [
+        "tests/test_time_machine.py"
+      ],
+      "command": "python -m pytest -q tests/test_time_machine.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP10-01",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/memory_prs.py",
+        "src/memorygovfabric/memory_prs_cli.py",
+        "src/memorygovfabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ],
+      "tests": [
+        "tests/test_memory_prs.py::BeforeApproval"
+      ],
+      "command": "python -m pytest -q tests/test_memory_prs.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP10-02",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/memory_prs.py",
+        "src/memorygovfabric/memory_prs_cli.py",
+        "src/memorygovfabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ],
+      "tests": [
+        "tests/test_memory_prs.py::BeforeApproval"
+      ],
+      "command": "python -m pytest -q tests/test_memory_prs.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP10-03",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/memory_prs.py",
+        "src/memorygovfabric/memory_prs_cli.py",
+        "src/memorygovfabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ],
+      "tests": [
+        "tests/test_memory_prs.py::SeparationOfDuties"
+      ],
+      "command": "python -m pytest -q tests/test_memory_prs.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP10-04",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/memory_prs.py",
+        "src/memorygovfabric/memory_prs_cli.py",
+        "src/memorygovfabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ],
+      "tests": [
+        "tests/test_memory_prs.py::Merge"
+      ],
+      "command": "python -m pytest -q tests/test_memory_prs.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP10-05",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/memory_prs.py",
+        "src/memorygovfabric/memory_prs_cli.py",
+        "src/memorygovfabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ],
+      "tests": [
+        "tests/test_memory_prs.py::BeforeApproval"
+      ],
+      "command": "python -m pytest -q tests/test_memory_prs.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP10-06",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/memory_prs.py",
+        "src/memorygovfabric/memory_prs_cli.py",
+        "src/memorygovfabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ],
+      "tests": [
+        "tests/test_memory_prs.py::Merge"
+      ],
+      "command": "python -m pytest -q tests/test_memory_prs.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP10-07",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/memory_prs.py",
+        "src/memorygovfabric/memory_prs_cli.py",
+        "src/memorygovfabric/branching.py",
+        "docs/MEMORY_PRS.md"
+      ],
+      "tests": [
+        "tests/test_memory_prs.py::Lifecycle"
+      ],
+      "command": "python -m pytest -q tests/test_memory_prs.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP10-08",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/MEMORY_PRS.md",
+        "src/memorygovfabric/branching.py",
+        "src/memorygovfabric/memory_prs.py",
+        "src/memorygovfabric/memory_prs_cli.py",
+        "src/memorygovfabric/observability/server.py",
+        "src/memorygovfabric/observability/static/dashboard.html"
+      ],
+      "tests": [
+        "tests/test_memory_prs.py",
+        "tests/test_memory_pr_delivery.py"
+      ],
+      "command": "python -m pytest -q tests/test_memory_pr_delivery.py tests/test_memory_prs.py",
+      "verified_sha": "69e71ccf59389cb97c5d5468571ccad03e9ea8dd",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 69e71ccf59, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP11-01",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/knowledge_map.py",
+        "src/memorygovfabric/observability/server.py",
+        "src/memorygovfabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ],
+      "tests": [
+        "tests/test_knowledge_map.py::Leakage::test_the_dashboard_route_is_tenant_scoped"
+      ],
+      "command": "python -m pytest -q tests/test_knowledge_map.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP11-02",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/knowledge_map.py",
+        "src/memorygovfabric/observability/server.py",
+        "src/memorygovfabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ],
+      "tests": [
+        "tests/test_knowledge_map.py::Knowledge"
+      ],
+      "command": "python -m pytest -q tests/test_knowledge_map.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP11-03",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/knowledge_map.py",
+        "src/memorygovfabric/observability/server.py",
+        "src/memorygovfabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ],
+      "tests": [
+        "tests/test_knowledge_map.py::Bounds"
+      ],
+      "command": "python -m pytest -q tests/test_knowledge_map.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP11-04",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/knowledge_map.py",
+        "src/memorygovfabric/observability/server.py",
+        "src/memorygovfabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ],
+      "tests": [
+        "tests/test_knowledge_map.py::Knowledge"
+      ],
+      "command": "python -m pytest -q tests/test_knowledge_map.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP11-05",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/knowledge_map.py",
+        "src/memorygovfabric/observability/server.py",
+        "src/memorygovfabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ],
+      "tests": [
+        "tests/test_knowledge_map.py::Knowledge::test_exposure_permission_and_model_state_stay_distinct"
+      ],
+      "command": "python -m pytest -q tests/test_knowledge_map.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP11-06",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/knowledge_map.py",
+        "src/memorygovfabric/observability/server.py",
+        "src/memorygovfabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ],
+      "tests": [
+        "tests/test_knowledge_map.py::Bounds",
+        "tests/test_knowledge_map.py::Leakage"
+      ],
+      "command": "python -m pytest -q tests/test_knowledge_map.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP11-07",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/knowledge_map.py",
+        "src/memorygovfabric/observability/server.py",
+        "src/memorygovfabric/observability/static/dashboard.html",
+        "docs/KNOWLEDGE_MAP.md"
+      ],
+      "tests": [
+        "tests/test_knowledge_map.py::Leakage",
+        "tests/test_knowledge_map.py::Bounds"
+      ],
+      "command": "python -m pytest -q tests/test_knowledge_map.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP12-01",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/passport.py",
+        "src/memorygovfabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ],
+      "tests": [
+        "tests/test_passport.py::Envelope"
+      ],
+      "command": "python -m pytest -q tests/test_passport.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP12-02",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/passport.py",
+        "src/memorygovfabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ],
+      "tests": [
+        "tests/test_passport.py::Envelope",
+        "tests/test_passport.py::Verify"
+      ],
+      "command": "python -m pytest -q tests/test_passport.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP12-03",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/passport.py",
+        "src/memorygovfabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ],
+      "tests": [
+        "tests/test_passport.py::Verify",
+        "tests/test_passport.py::Import",
+        "tests/test_passport.py::Files"
+      ],
+      "command": "python -m pytest -q tests/test_passport.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP12-04",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/passport.py",
+        "src/memorygovfabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ],
+      "tests": [
+        "tests/test_passport.py::Envelope"
+      ],
+      "command": "python -m pytest -q tests/test_passport.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP12-05",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/passport.py",
+        "src/memorygovfabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ],
+      "tests": [
+        "tests/test_passport.py::Verify"
+      ],
+      "command": "python -m pytest -q tests/test_passport.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP12-06",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/passport.py",
+        "src/memorygovfabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ],
+      "tests": [
+        "tests/test_passport.py::Import"
+      ],
+      "command": "python -m pytest -q tests/test_passport.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP12-07",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/passport.py",
+        "src/memorygovfabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json",
+        "experiments/passport_interop.py",
+        "tools/gen_passport_vectors.py"
+      ],
+      "tests": [
+        "tests/test_passport.py::Vectors",
+        "tests/test_passport.py::Schema",
+        "tests/test_passport.py::Interop"
+      ],
+      "command": "python -m pytest -q tests/test_passport.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP12-08",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/passport.py",
+        "src/memorygovfabric/passport_cli.py",
+        "docs/PASSPORT.md",
+        "docs/passport/schema.json",
+        "docs/passport/test-vectors.json"
+      ],
+      "tests": [
+        "tests/test_passport.py"
+      ],
+      "command": "python -m pytest -q tests/test_passport.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP13-01",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/ONBOARDING.md"
+      ],
+      "tests": [
+        "tests/test_onboarding.py",
+        "tests/test_scanner.py::HostileImports::test_a_scan_that_read_no_record_is_not_clean"
+      ],
+      "command": "python -m pytest -q tests/test_onboarding.py tests/test_scanner.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP13-02",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/CONTROL_CENTER.md"
+      ],
+      "tests": [
+        "tests/test_control_center_ui.py::TestAuditAndStatus",
+        "tests/test_control_center_browser.py"
+      ],
+      "command": "python -m pytest -q tests/test_control_center_browser.py tests/test_control_center_ui.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP13-03",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/CONTROL_CENTER.md"
+      ],
+      "tests": [
+        "tests/test_control_center_ui.py::TestAuditAndStatus",
+        "tests/test_control_center_browser.py"
+      ],
+      "command": "python -m pytest -q tests/test_control_center_browser.py tests/test_control_center_ui.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP13-04",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "examples/flagship_incident.py",
+        "docs/INCIDENTS.md"
+      ],
+      "tests": [
+        "tests/test_flagship_incident.py::Flagship",
+        "tests/test_examples_run.py"
+      ],
+      "command": "python -m pytest -q tests/test_examples_run.py tests/test_flagship_incident.py",
+      "verified_sha": "6456a04c071291f80f47414d9ccfe7ff9d49c56d",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 6456a04c07, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP13-05",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/ERROR_CONTRACT_MATRIX.md",
+        "src/memorygovfabric/request_id.py"
+      ],
+      "tests": [
+        "tests/test_request_id.py"
+      ],
+      "command": "python -m pytest -q tests/test_request_id.py",
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 0af778a435, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP13-06",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/cli.py"
+      ],
+      "tests": [
+        "tests/test_first_incident.py"
+      ],
+      "command": "python -m pytest -q tests/test_first_incident.py",
+      "verified_sha": "0af778a4357dbf1024f13831f920d2ab012bee25",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 0af778a435, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP13-07",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/observability/roles.py",
+        "docs/CONTROL_CENTER.md",
+        "docs/DEPLOYMENT.md"
+      ],
+      "tests": [
+        "tests/test_control_center_browser.py",
+        "tests/test_dashboard_roles.py"
+      ],
+      "command": "python -m pytest -q tests/test_control_center_browser.py tests/test_dashboard_roles.py",
+      "verified_sha": "39120a5beb0f9cd978595b1c61c3a287d696c93e",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 39120a5beb, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP13-08",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/FIRST_INCIDENT.md",
+        "docs/MIGRATION.md",
+        "docs/GATEWAY.md",
+        "docs/DEPLOYMENT.md",
+        "docs/TROUBLESHOOTING.md"
+      ],
+      "tests": [
+        "tests/test_first_incident.py"
+      ],
+      "command": "python -m pytest -q tests/test_first_incident.py",
+      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9dc5dee10d, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP13-09",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "BLOCKED_EXTERNAL",
+      "prerequisites": [],
+      "evidence": [],
+      "tests": [],
+      "command": null,
+      "verified_sha": null,
+      "environment": null,
+      "result": "not run: blocked",
+      "blocker": "needs unfamiliar external developers; AI walkthroughs do not count"
+    },
+    {
+      "id": "CP14-01",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "SECURITY.md",
+        "tests/test_gateway_qdrant_transport.py",
+        "src/memorygovfabric/scanner/adapters.py"
+      ],
+      "tests": [
+        "tests/test_threat_model.py::ThreatTable",
+        "tests/test_gateway_qdrant_transport.py::Redirects",
+        "tests/test_gateway_qdrant_transport.py::UrlAndKey",
+        "tests/test_scanner.py::HostileImports",
+        "tests/test_security_ast_scan.py"
+      ],
+      "command": "python -m pytest -q tests/test_gateway_qdrant_transport.py tests/test_scanner.py tests/test_security_ast_scan.py tests/test_threat_model.py",
+      "verified_sha": "6456a04c071291f80f47414d9ccfe7ff9d49c56d",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 6456a04c07, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP14-02",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/gateway/tenants.py",
+        "src/memorygovfabric/gateway/qdrant.py",
+        "SECURITY.md",
+        "docs/GATEWAY.md",
+        ".github/workflows/ci.yml"
+      ],
+      "tests": [
+        "tests/test_gateway_tenants.py::Routing",
+        "tests/test_gateway_tenants.py::QdrantTenantContract",
+        "tests/test_gateway_tenants.py::Egress",
+        "tests/test_gateway_qdrant_transport.py::UrlAndKey"
+      ],
+      "command": "python -m pytest -q tests/test_gateway_qdrant_transport.py tests/test_gateway_tenants.py",
+      "verified_sha": "31cbe93f7652d0916a39770f30ec04006280b691",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 31cbe93f76, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP14-03",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/limits.py",
+        "src/memorygovfabric/agent_api.py"
+      ],
+      "tests": [
+        "tests/test_limits.py",
+        "tests/test_request_shape_limits.py",
+        "tests/test_overload.py",
+        "tests/test_operational_budgets.py"
+      ],
+      "command": "python -m pytest -q tests/test_limits.py tests/test_operational_budgets.py tests/test_overload.py tests/test_request_shape_limits.py",
+      "verified_sha": "3d4ae7176f64789cbd901076bb1d243430c61668",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 3d4ae7176f, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP14-04",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/CRYPTOGRAPHY.md",
+        "docs/DEPLOYMENT.md",
+        "docs/RETENTION_AND_AUDIT_PRESERVATION.md"
+      ],
+      "tests": [
+        "tests/test_cipher.py",
+        "tests/test_crypto_profile.py",
+        "tests/test_backup_custody.py",
+        "tests/test_backup_restore_qualification.py",
+        "tests/test_backup_runbook.py",
+        "tests/test_erasure_key_destroy.py",
+        "tests/test_restore_erasure_reconciliation.py",
+        "tests/test_retention_boundaries.py",
+        "tests/test_erasure_residue.py"
+      ],
+      "command": "python -m pytest -q tests/test_backup_custody.py tests/test_backup_restore_qualification.py tests/test_backup_runbook.py tests/test_cipher.py tests/test_crypto_profile.py tests/test_erasure_key_destroy.py tests/test_erasure_residue.py tests/test_restore_erasure_reconciliation.py tests/test_retention_boundaries.py",
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at be996ccd6a, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP14-05",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/API_INVENTORY.json"
+      ],
+      "tests": [
+        "tests/test_public_path_credentials.py",
+        "tests/test_dashboard_credential_grid.py",
+        "tests/test_cross_tenant_surface_matrix.py",
+        "tests/test_access_matrix.py",
+        "tests/test_transport_auth.py",
+        "tests/test_federation_reconcile_auth.py",
+        "tests/test_mcp_identity_grid.py"
+      ],
+      "command": "python -m pytest -q tests/test_access_matrix.py tests/test_cross_tenant_surface_matrix.py tests/test_dashboard_credential_grid.py tests/test_federation_reconcile_auth.py tests/test_mcp_identity_grid.py tests/test_public_path_credentials.py tests/test_transport_auth.py",
+      "verified_sha": "9c7a536fd69df0607e3f46a5b1e7e08b3468ec01",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 9c7a536fd6, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP14-06",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/CRASH_BOUNDARY_MATRIX.md"
+      ],
+      "tests": [
+        "tests/test_disk_exhaustion.py",
+        "tests/test_gateway.py",
+        "tests/test_federation_faults.py",
+        "tests/test_action_fence_typed.py",
+        "tests/test_multiprocess_crash.py",
+        "tests/test_correction_restart.py",
+        "tests/test_clock_skew.py"
+      ],
+      "command": "python -m pytest -q tests/test_action_fence_typed.py tests/test_clock_skew.py tests/test_correction_restart.py tests/test_disk_exhaustion.py tests/test_federation_faults.py tests/test_gateway.py tests/test_multiprocess_crash.py",
+      "verified_sha": "3d4ae7176f64789cbd901076bb1d243430c61668",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 3d4ae7176f, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP14-07",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/observability/metrics.py",
+        "src/memorygovfabric/gateway/serving.py",
+        "src/memorygovfabric/agent_api.py",
+        "src/memorygovfabric/adapters/mcp.py",
+        "docs/OPERATIONS.md"
+      ],
+      "tests": [
+        "tests/test_metrics.py",
+        "tests/test_gateway_metrics.py",
+        "tests/test_agent_metrics.py"
+      ],
+      "command": "python -m pytest -q tests/test_agent_metrics.py tests/test_gateway_metrics.py tests/test_metrics.py",
+      "verified_sha": "69e71ccf59389cb97c5d5468571ccad03e9ea8dd",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 69e71ccf59, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP14-08",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "src/memorygovfabric/killswitch.py",
+        "docs/RUNBOOKS.md",
+        "docs/RUNBOOK_DRILLS.md",
+        ".github/workflows/ci.yml",
+        "research/results/candidates/8877976591ab23fd7adff6adc2d05c21d8c14ce3.md"
+      ],
+      "tests": [
+        "tests/test_killswitch.py"
+      ],
+      "command": "python -m pytest -q tests/test_killswitch.py",
+      "verified_sha": "8877976591ab23fd7adff6adc2d05c21d8c14ce3",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 8877976591, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP14-09",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "IN_PROGRESS",
+      "prerequisites": [],
+      "evidence": [
+        "tools/sbom.py",
+        "research/results/cp16-03-artifact-qualification.json",
+        "uv.lock"
+      ],
+      "tests": [
+        "tests/test_sbom.py::Sbom"
+      ],
+      "command": "python -m pytest -q tests/test_sbom.py",
+      "verified_sha": null,
+      "environment": null,
+      "result": "open: SBOM from uv.lock (106 components, 0 required), pinned lock, unsigned SLSA provenance in the release bundle, findings triage via tools/security_scan_triage.py and the CodeQL triage; artifact signing not done: needs a publisher signing identity from the owner",
+      "blocker": null
+    },
+    {
+      "id": "CP14-10",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "BLOCKED_EXTERNAL",
+      "prerequisites": [],
+      "evidence": [],
+      "tests": [],
+      "command": null,
+      "verified_sha": null,
+      "environment": null,
+      "result": "not run: blocked",
+      "blocker": "independent security assessment (O7); internal AI review is not independent"
+    },
+    {
+      "id": "CP15-01",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "IN_PROGRESS",
+      "prerequisites": [],
+      "evidence": [
+        "docs/CP15_COMPARISON.md",
+        "experiments/cp15_comparison.py",
+        "experiments/cp15_v2.py",
+        "experiments/cp15_v2_containment.py",
+        "research/prereg/cp15-v2-lineage-free.md",
+        "research/results/cp15-baselines.json",
+        "research/results/cp15-v2-baselines.json",
+        "research/results/cp15-v2-confirm.json",
+        "research/results/cp15-v2-containment.json",
+        "research/results/cp15-v2-protocol.json",
+        "research/results/cp15-v2.md"
+      ],
+      "tests": [
+        "tests/test_cp15_comparison.py",
+        "tests/test_cp15_v2.py"
+      ],
+      "command": "python -m pytest -q tests/test_cp15_comparison.py tests/test_cp15_v2.py",
+      "verified_sha": null,
+      "environment": null,
+      "result": "open: v1 world (recorded lineage): manual tombstones reach the oracle, no claim (docs/CP15_COMPARISON.md). v2 lineage-free world registered and run (research/results/cp15-v2.md): value-aware manual code reaches the oracle on dev, so no Fabric claim; on held-out fabric 0.859 vs vector 0.400, provider_native 0.650, manual_lineage 0.750, manual_value 1.000. Open: a provider-plus-MemoryGovFabric arm and comparison against real provider-native features are not built (provider_native is simulated update/delete by id)",
+      "blocker": null
+    },
+    {
+      "id": "CP15-02",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "research/prereg/cp15-v2-lineage-free.md",
+        "experiments/cp15_v2.py",
+        "experiments/cp15_v2_containment.py",
+        "research/results/cp15-v2-baselines.json",
+        "research/results/cp15-v2-protocol.json",
+        "research/results/cp15-v2-confirm.json",
+        "research/results/cp15-v2-containment.json",
+        "research/results/cp15-v2.md",
+        "docs/CP15_COMPARISON.md"
+      ],
+      "tests": [
+        "tests/test_cp15_v2.py",
+        "tests/test_copy_with_context.py",
+        "tests/test_correction.py",
+        "tests/test_cp15_comparison.py"
+      ],
+      "command": "python -m pytest -q tests/test_copy_with_context.py tests/test_correction.py tests/test_cp15_comparison.py tests/test_cp15_v2.py",
+      "verified_sha": "3a5b516528403765529c371ef038f2cb006a780d",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 3a5b516528, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP15-03",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "research/prereg/cp15-v2-lineage-free.md",
+        "experiments/cp15_v2.py",
+        "experiments/cp15_v2_containment.py",
+        "research/results/cp15-v2-baselines.json",
+        "research/results/cp15-v2-protocol.json",
+        "research/results/cp15-v2-confirm.json",
+        "research/results/cp15-v2-containment.json",
+        "research/results/cp15-v2.md",
+        "docs/CP15_COMPARISON.md"
+      ],
+      "tests": [
+        "tests/test_cp15_v2.py",
+        "tests/test_copy_with_context.py",
+        "tests/test_correction.py",
+        "tests/test_cp15_comparison.py"
+      ],
+      "command": "python -m pytest -q tests/test_copy_with_context.py tests/test_correction.py tests/test_cp15_comparison.py tests/test_cp15_v2.py",
+      "verified_sha": "3a5b516528403765529c371ef038f2cb006a780d",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 3a5b516528, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP15-04",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "research/prereg/cp15-v2-lineage-free.md",
+        "experiments/cp15_v2.py",
+        "experiments/cp15_v2_containment.py",
+        "research/results/cp15-v2-baselines.json",
+        "research/results/cp15-v2-protocol.json",
+        "research/results/cp15-v2-confirm.json",
+        "research/results/cp15-v2-containment.json",
+        "research/results/cp15-v2.md",
+        "docs/CP15_COMPARISON.md"
+      ],
+      "tests": [
+        "tests/test_cp15_v2.py",
+        "tests/test_copy_with_context.py",
+        "tests/test_correction.py",
+        "tests/test_cp15_comparison.py"
+      ],
+      "command": "python -m pytest -q tests/test_copy_with_context.py tests/test_correction.py tests/test_cp15_comparison.py tests/test_cp15_v2.py",
+      "verified_sha": "3a5b516528403765529c371ef038f2cb006a780d",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 3a5b516528, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP15-05",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "research/prereg/cp15-v2-lineage-free.md",
+        "experiments/cp15_v2.py",
+        "experiments/cp15_v2_containment.py",
+        "research/results/cp15-v2-baselines.json",
+        "research/results/cp15-v2-protocol.json",
+        "research/results/cp15-v2-confirm.json",
+        "research/results/cp15-v2-containment.json",
+        "research/results/cp15-v2.md",
+        "docs/CP15_COMPARISON.md"
+      ],
+      "tests": [
+        "tests/test_cp15_v2.py",
+        "tests/test_copy_with_context.py",
+        "tests/test_correction.py",
+        "tests/test_cp15_comparison.py"
+      ],
+      "command": "python -m pytest -q tests/test_copy_with_context.py tests/test_correction.py tests/test_cp15_comparison.py tests/test_cp15_v2.py",
+      "verified_sha": "3a5b516528403765529c371ef038f2cb006a780d",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 3a5b516528, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP15-06",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "research/prereg/cp15-v2-lineage-free.md",
+        "experiments/cp15_v2.py",
+        "experiments/cp15_v2_containment.py",
+        "research/results/cp15-v2-baselines.json",
+        "research/results/cp15-v2-protocol.json",
+        "research/results/cp15-v2-confirm.json",
+        "research/results/cp15-v2-containment.json",
+        "research/results/cp15-v2.md",
+        "docs/CP15_COMPARISON.md"
+      ],
+      "tests": [
+        "tests/test_cp15_v2.py",
+        "tests/test_copy_with_context.py",
+        "tests/test_correction.py",
+        "tests/test_cp15_comparison.py"
+      ],
+      "command": "python -m pytest -q tests/test_copy_with_context.py tests/test_correction.py tests/test_cp15_comparison.py tests/test_cp15_v2.py",
+      "verified_sha": "3a5b516528403765529c371ef038f2cb006a780d",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 3a5b516528, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP15-07",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "tools/hard_fixture_gates.py",
+        "research/results/hard-fixture-gates.json"
+      ],
+      "tests": [
+        "tests/test_hard_fixture_gates.py"
+      ],
+      "command": "python -m pytest -q tests/test_hard_fixture_gates.py",
+      "verified_sha": "be996ccd6a8c6d62196fe8ba9fc28488d49db06a",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at be996ccd6a, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP15-08",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "BLOCKED_EXTERNAL",
+      "prerequisites": [],
+      "evidence": [],
+      "tests": [],
+      "command": null,
+      "verified_sha": null,
+      "environment": null,
+      "result": "not run: blocked",
+      "blocker": "targets must be measured with external users"
+    },
+    {
+      "id": "CP15-09",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "research/prereg/cp15-09-performance-v1.md",
+        "experiments/cp15_09_perf.py",
+        "research/results/cp15-09-performance.md",
+        "research/results/cp15-09-performance.json"
+      ],
+      "tests": [
+        "tests/test_cp15_09_perf.py",
+        "tests/test_consensus_index.py",
+        "tests/test_eligible_count.py"
+      ],
+      "command": "python -m pytest -q tests/test_consensus_index.py tests/test_cp15_09_perf.py tests/test_eligible_count.py",
+      "verified_sha": "8f9ce5c4490d9614f1fe7620cd23aeb886047bfe",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 8f9ce5c449, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP15-10",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "BLOCKED_EXTERNAL",
+      "prerequisites": [],
+      "evidence": [],
+      "tests": [],
+      "command": null,
+      "verified_sha": null,
+      "environment": null,
+      "result": "not run: blocked",
+      "blocker": "needs consenting design partners"
+    },
+    {
+      "id": "CP15-11",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "BLOCKED_EXTERNAL",
+      "prerequisites": [],
+      "evidence": [],
+      "tests": [],
+      "command": null,
+      "verified_sha": null,
+      "environment": null,
+      "result": "not run: blocked",
+      "blocker": "needs real users and demand evidence"
+    },
+    {
+      "id": "CP16-01",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "BLOCKED_EXTERNAL",
+      "prerequisites": [],
+      "evidence": [],
+      "tests": [],
+      "command": null,
+      "verified_sha": null,
+      "environment": null,
+      "result": "not run: blocked",
+      "blocker": "licensing, package names and publisher accounts need the owner's approval"
+    },
+    {
+      "id": "CP16-02",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DEFERRED",
+      "prerequisites": [
+        "CP15-11"
+      ],
+      "evidence": [],
+      "tests": [],
+      "command": null,
+      "verified_sha": null,
+      "environment": null,
+      "result": "not run: deferred",
+      "blocker": null
+    },
+    {
+      "id": "CP16-03",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "IN_PROGRESS",
+      "prerequisites": [],
+      "evidence": [
+        "research/results/cp16-03-artifact-qualification.json",
+        "tools/fresh_machine.py",
+        "tools/package_parity.py"
+      ],
+      "tests": [
+        "tests/test_sbom.py::Sbom"
+      ],
+      "command": "python -m pytest -q tests/test_sbom.py",
+      "verified_sha": null,
+      "environment": null,
+      "result": "open: wheel and sdist built from clean 6456a04c0712: twine strict, fresh-machine outside checkout, sdist/wheel parity and release-bundle checks pass; CI at 32612c60 builds and runs the container image and passes the v0.11.0 upgrade/rollback drill; nothing is signed and the image is not published",
+      "blocker": null
+    },
+    {
+      "id": "CP16-04",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "BLOCKED_EXTERNAL",
+      "prerequisites": [],
+      "evidence": [],
+      "tests": [],
+      "command": null,
+      "verified_sha": null,
+      "environment": null,
+      "result": "not run: blocked",
+      "blocker": "real multi-host staging needs physical hosts"
+    },
+    {
+      "id": "CP16-05",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "BLOCKED_EXTERNAL",
+      "prerequisites": [],
+      "evidence": [],
+      "tests": [],
+      "command": null,
+      "verified_sha": null,
+      "environment": null,
+      "result": "not run: blocked",
+      "blocker": "authorized sign-off, independent review and pilot"
+    },
+    {
+      "id": "CP16-06",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "BLOCKED_EXTERNAL",
+      "prerequisites": [],
+      "evidence": [],
+      "tests": [],
+      "command": null,
+      "verified_sha": null,
+      "environment": null,
+      "result": "not run: blocked",
+      "blocker": "publication follows CP16-05 and the release gates"
+    },
+    {
+      "id": "CP16-07",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "docs/SUPPORT.md",
+        "docs/VERSIONING.md",
+        "SECURITY.md"
+      ],
+      "tests": [
+        "tests/test_support_policy.py::SupportPolicy"
+      ],
+      "command": "python -m pytest -q tests/test_support_policy.py",
+      "verified_sha": "6456a04c071291f80f47414d9ccfe7ff9d49c56d",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 6456a04c07, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP18-01",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "IN_PROGRESS",
+      "prerequisites": [],
+      "evidence": [],
+      "tests": [],
+      "command": null,
+      "verified_sha": null,
+      "environment": null,
+      "result": "open: in progress",
+      "blocker": null
+    },
+    {
+      "id": "CP18-02",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "tools/completion_ledger.py"
+      ],
+      "tests": [
+        "tests/test_completion_ledger.py",
+        "tests/test_standing_constraints.py::LedgerRules"
+      ],
+      "command": "python -m pytest -q tests/test_completion_ledger.py tests/test_standing_constraints.py",
+      "verified_sha": "161697c9e5fc9e23c104468efc2429f3f24f4724",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 161697c9e5, the commit recorded as verifying it",
+      "blocker": null
+    },
+    {
+      "id": "CP18-03",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "IN_PROGRESS",
+      "prerequisites": [],
+      "evidence": [],
+      "tests": [],
+      "command": null,
+      "verified_sha": null,
+      "environment": null,
+      "result": "open: standing process rule",
+      "blocker": null
+    },
+    {
+      "id": "CP18-04",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "IN_PROGRESS",
+      "prerequisites": [],
+      "evidence": [],
+      "tests": [],
+      "command": null,
+      "verified_sha": null,
+      "environment": null,
+      "result": "open: standing process rule",
+      "blocker": null
+    },
+    {
+      "id": "CP18-05",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "IN_PROGRESS",
+      "prerequisites": [],
+      "evidence": [],
+      "tests": [],
+      "command": null,
+      "verified_sha": null,
+      "environment": null,
+      "result": "open: standing process rule",
+      "blocker": null
+    },
+    {
+      "id": "CP18-06",
+      "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+      "status": "DONE",
+      "prerequisites": [],
+      "evidence": [
+        "tools/gate_report.py",
+        "docs/product/completion/GATE_REPORT.md"
+      ],
+      "tests": [
+        "tests/test_gate_report.py::GateReport"
+      ],
+      "command": "python -m pytest -q tests/test_gate_report.py",
+      "verified_sha": "31cbe93f7652d0916a39770f30ec04006280b691",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 31cbe93f76, the commit recorded as verifying it",
+      "blocker": null
+    }
+  ]
+}

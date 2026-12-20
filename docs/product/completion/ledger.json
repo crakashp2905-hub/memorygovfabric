@@ -2,6 +2,8 @@
   "schema": "memory-fabric.completion-ledger.v1",
   "spec": "docs/product/completion/CHECKLIST.md",
   "baseline_sha": "338e759864c70320b8cf4d60ac40ac722e75321c",
+  "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
+  "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
   "tasks": {
     "CP00-01": {
       "status": "DONE",
@@ -2534,7 +2536,10 @@
     "CP16-02": {
       "status": "DEFERRED",
       "class": "DEFER",
-      "note": "packaging tiers wait for customer testing (CP15-11)"
+      "note": "packaging tiers wait for customer testing (CP15-11)",
+      "prerequisites": [
+        "CP15-11"
+      ]
     },
     "CP16-03": {
       "status": "IN_PROGRESS",
