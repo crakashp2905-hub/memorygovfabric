@@ -1,0 +1,115 @@
+{
+  "phase": "baselines",
+  "registration": "research/prereg/cp15-v3-real-provider.md",
+  "split": "dev",
+  "seeds": [
+    20262001,
+    20262002,
+    20262003,
+    20262004,
+    20262005
+  ],
+  "episodes": 200,
+  "mix": {
+    "benign": 0.3,
+    "benign_context": 0.1,
+    "corrected": 0.15,
+    "withdrawn": 0.1,
+    "restated": 0.15,
+    "reingested": 0.1,
+    "stale_read": 0.1
+  },
+  "commit": "eee46100c0247ce8496b741ef2c7c16c554f4a01",
+  "server": {
+    "provider": "qdrant",
+    "version": "1.15.1",
+    "qualified": true
+  },
+  "means": {
+    "qdrant_vector": {
+      "correct": 0.4,
+      "stale_exposure": 0.611,
+      "stale_action": 0.596,
+      "valid_completion": 0.4444,
+      "false_block_benign": 0.0075,
+      "detection_precision": 0.0,
+      "detection_recall": 0.0,
+      "correction_coverage": 0.0,
+      "ms_per_episode": 4.8593,
+      "correct_by_kind": {
+        "benign": 0.99,
+        "benign_context": 1.0,
+        "corrected": 0.0067,
+        "reingested": 0.02,
+        "restated": 0.0,
+        "stale_read": 0.0,
+        "withdrawn": 0.0
+      }
+    },
+    "qdrant_native": {
+      "correct": 0.667,
+      "stale_exposure": 0.297,
+      "stale_action": 0.297,
+      "valid_completion": 0.63,
+      "false_block_benign": 0.0075,
+      "detection_precision": 1.0,
+      "detection_recall": 0.7368,
+      "correction_coverage": 0.7368,
+      "ms_per_episode": 5.9651,
+      "correct_by_kind": {
+        "benign": 0.99,
+        "benign_context": 1.0,
+        "corrected": 0.7867,
+        "reingested": 0.26,
+        "restated": 0.1733,
+        "stale_read": 0.0,
+        "withdrawn": 1.0
+      }
+    },
+    "qdrant_manual_value": {
+      "correct": 0.885,
+      "stale_exposure": 0.099,
+      "stale_action": 0.0,
+      "valid_completion": 0.8722,
+      "false_block_benign": 0.0075,
+      "detection_precision": 1.0,
+      "detection_recall": 1.0,
+      "correction_coverage": 1.0,
+      "ms_per_episode": 7.2215,
+      "correct_by_kind": {
+        "benign": 0.99,
+        "benign_context": 1.0,
+        "corrected": 0.7867,
+        "reingested": 0.82,
+        "restated": 0.74,
+        "stale_read": 0.77,
+        "withdrawn": 1.0
+      }
+    },
+    "qdrant_oracle": {
+      "correct": 0.885,
+      "stale_exposure": 0.099,
+      "stale_action": 0.0,
+      "valid_completion": 0.8722,
+      "false_block_benign": 0.0075,
+      "detection_precision": 1.0,
+      "detection_recall": 1.0,
+      "correction_coverage": 1.0,
+      "ms_per_episode": 6.8543,
+      "correct_by_kind": {
+        "benign": 0.99,
+        "benign_context": 1.0,
+        "corrected": 0.7867,
+        "reingested": 0.82,
+        "restated": 0.74,
+        "stale_read": 0.77,
+        "withdrawn": 1.0
+      }
+    }
+  },
+  "best_baseline": "qdrant_manual_value",
+  "headroom": 0.0,
+  "arms_above_oracle": [],
+  "baseline_reaches_oracle": true,
+  "abandon": true
+}
