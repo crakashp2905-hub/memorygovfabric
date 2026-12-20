@@ -2379,12 +2379,15 @@
       "blocked_on": "independent security assessment (O7); internal AI review is not independent"
     },
     "CP15-01": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "NEW",
-      "note": "v1 world (recorded lineage): manual tombstones reach the oracle, no claim (docs/CP15_COMPARISON.md). v2 lineage-free world registered and run (research/results/cp15-v2.md): value-aware manual code reaches the oracle on dev, so no Fabric claim; on held-out fabric 0.859 vs vector 0.400, provider_native 0.650, manual_lineage 0.750, manual_value 1.000. Open: a provider-plus-MemoryGovFabric arm and comparison against real provider-native features are not built (provider_native is simulated update/delete by id)",
+      "note": "Matched comparison built and run on actual supported configurations: v1 (recorded lineage) and v2 (lineage-free, in process: vector, simulated provider_native, manual_lineage, manual_value) and v3 (research/prereg/cp15-v3-real-provider.md): v2's world on a real Qdrant 1.15.1 server, every arm storing into and searching the same server with the same embedder and k: plain Qdrant, Qdrant's native delete-by-id, hand-written identifier/value rule over Qdrant scroll, the MemoryGovFabric gateway over the same Qdrant in enforce mode, and an oracle. Held-out (research/results/cp15-v3.md): gateway 0.881 = oracle = manual_value; +0.210 [0.200, 0.219] over native delete, +0.477 over plain Qdrant; false-block gate passes. Rule 1 applied on dev (headroom 0: hand-written rules reach the oracle), so no Fabric advantage over hand-written governance is claimed. No absent capability invented: the gateway gaps found (share, correct basis) were built and tested in the product. Verified at 17722668, all 46 CI jobs green including the real-Qdrant job",
       "tests": [
         "tests/test_cp15_comparison.py",
-        "tests/test_cp15_v2.py"
+        "tests/test_cp15_v2.py",
+        "tests/test_cp15_v3.py",
+        "tests/test_gateway_correct_basis.py",
+        "tests/test_gateway_share.py"
       ],
       "evidence": [
         "docs/CP15_COMPARISON.md",
@@ -2392,13 +2395,19 @@
         "experiments/cp15_v2.py",
         "experiments/cp15_v2_containment.py",
         "research/prereg/cp15-v2-lineage-free.md",
+        "research/prereg/cp15-v3-real-provider.md",
         "research/results/cp15-baselines.json",
         "research/results/cp15-v2-baselines.json",
         "research/results/cp15-v2-confirm.json",
         "research/results/cp15-v2-containment.json",
         "research/results/cp15-v2-protocol.json",
-        "research/results/cp15-v2.md"
-      ]
+        "research/results/cp15-v2.md",
+        "research/results/cp15-v3-baselines.json",
+        "research/results/cp15-v3-confirm.json",
+        "research/results/cp15-v3-protocol.json",
+        "research/results/cp15-v3.md"
+      ],
+      "verified_sha": "1772266895246e68837f3d17d90b30d22b5f8f54"
     },
     "CP15-02": {
       "status": "DONE",
