@@ -252,7 +252,7 @@ and [schema](docs/SPEC.md).
 
 ## Built to be trusted
 
-- **Tested in the open.** **4820 tests** (see [the current baseline](docs/VALIDATION.md#current-baseline)),
+- **Tested in the open.** **4833 tests** (see [the current baseline](docs/VALIDATION.md#current-baseline)),
   a multi-store fault matrix and an adversarial release gate run in CI on
   Linux, macOS and Windows, across Python 3.11 to 3.13.
 - **Measured, not promised.** One store sustains **130 memory operations a

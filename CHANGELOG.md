@@ -45,6 +45,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   stays in the review queue. `health_every_s=0` runs them every cycle, as
   before.
 
+### Added (research integrity)
+
+- **Registrations are locked once a result cites them.**
+  `tools/prereg_lock.py` hashes every cited registration into
+  `research/prereg/LOCKED.json`, and CI fails if one changes or disappears.
+  A change of plan is a new registration file. `--audit-history` checks the
+  past: 3 of 97 registrations changed numbers after being cited, each only by
+  adding, each a disclosed amendment
+  (`research/results/cp18-04-standing-rules.md`).
+- **`tests/test_standing_rules.py`** fails if CI loses any of these: a
+  real-provider job's no-skip guard, the Trivy CRITICAL gate, pip-audit,
+  bandit, the secret scan, or CodeQL. It also fails on any test skipped
+  without a condition.
+
 ### Added (gateway)
 
 - **`MemoryGateway.share`** widens a memory's scope through the firewall,
