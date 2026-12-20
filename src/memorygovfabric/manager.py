@@ -101,7 +101,7 @@ class MemoryManager:
     def __init__(self, fabric: "MemoryFabric", *, interval_s: float = 60.0,
                  transport: "Transport | None" = None, checkpoint_dir: str | None = None,
                  holder: str | None = None, clock: Callable[[], float] = time.time,
-                 allow_delete: bool = False) -> None:
+                 allow_delete: bool = False, health_every_s: float = 600.0) -> None:
         self.fabric = fabric
         self.interval_s = interval_s
         self.transport = transport
@@ -111,6 +111,13 @@ class MemoryManager:
         self.allow_delete = allow_delete
         self.cycle = 0
         self.state = {t: TaskState() for t in TASKS}
+        # The health task replays the whole log and walks the whole hash
+        # chain: 6.2 s of a 13.8 s cycle at 100,000 memories (CP15-09). It
+        # runs at most every `health_every_s`, and a cycle in between carries
+        # the last result forward, so `findings()` still sees its problems.
+        self.health_every_s = health_every_s
+        self._health_at: float | None = None
+        self._health_last: dict[str, Any] | None = None
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
 
@@ -143,22 +150,26 @@ class MemoryManager:
         return last
 
     def run_once(self) -> ManagerReport:
-        # The whole cycle holds the store's lock. A server shares one database
+        # Every step holds the store's lock. A server shares one database
         # connection between its request threads and this one, and parts of a
         # cycle read the log directly; unlocked, that is F1 again (concurrent
         # statements on one SQLite connection). Found when CI's MCP test
         # crashed at shutdown with the manager mid-call.
+        #
+        # The lock is held per task, not for the whole cycle. Held for the
+        # cycle, it stalled every request for the cycle's length: 13.8 s at
+        # 100,000 memories, and at 1M the requests queued behind it timed out
+        # (CP15-09). Writes that land between two tasks are not lost: the
+        # cycle records the head it started from, and the next one begins
+        # there.
         with self.fabric.lock:
-            return self._run_once_locked()
-
-    def _run_once_locked(self) -> ManagerReport:
-        if callable(getattr(self.fabric, "refresh", None)):
-            self.fabric.refresh()
-        if not self.acquire():
-            return ManagerReport(leader=False)
-        self.cycle += 1
-        since = self._since()
-        until = self.fabric.log.head_seq
+            if callable(getattr(self.fabric, "refresh", None)):
+                self.fabric.refresh()
+            if not self.acquire():
+                return ManagerReport(leader=False)
+            self.cycle += 1
+            since = self._since()
+            until = self.fabric.log.head_seq
         report: dict[str, Any] = {}
         for task in TASKS:
             st = self.state[task]
@@ -166,7 +177,8 @@ class MemoryManager:
                 report[task] = {"skipped": f"backing off after {st.failures} failure(s)"}
                 continue
             try:
-                report[task] = getattr(self, f"_task_{task}")(since)
+                with self.fabric.lock:
+                    report[task] = getattr(self, f"_task_{task}")(since)
                 st.failures = 0
             except Exception as exc:  # noqa: BLE001 - one task never stops the others
                 st.failures += 1
@@ -183,8 +195,9 @@ class MemoryManager:
                 "since_seq": since, "until_seq": until,
                 "errors": sorted(t for t, r in report.items()
                                  if isinstance(r, dict) and "error" in r)}})
-        self.fabric._emit(ev.maintenance_ran(ts=self.fabric.now(), holder=self.holder,
-                                             since_seq=since, until_seq=until, tasks=report))
+        with self.fabric.lock:
+            self.fabric._emit(ev.maintenance_ran(ts=self.fabric.now(), holder=self.holder,
+                                                 since_seq=since, until_seq=until, tasks=report))
         return ManagerReport(leader=True, tasks=report)
 
     # --- tasks ---------------------------------------------------------------
@@ -303,6 +316,15 @@ class MemoryManager:
         return out
 
     def _task_health(self, since: int) -> dict[str, Any]:
+        now = self.clock()
+        if (self._health_last is not None and self._health_at is not None
+                and now - self._health_at < self.health_every_s):
+            return {**self._health_last, "carried_from_s_ago": round(now - self._health_at, 1)}
+        result = self._health_now()
+        self._health_at, self._health_last = now, result
+        return result
+
+    def _health_now(self) -> dict[str, Any]:
         from .cli import DOCTOR_CHECKS
 
         levels: dict[str, int] = {}

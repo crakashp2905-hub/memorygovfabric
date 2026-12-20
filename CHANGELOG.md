@@ -21,6 +21,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   or 403 is now answered after its body has been read. Before, a refusal sent
   with the body unread was a connection reset on Windows.
 
+- **The maintenance cycle no longer holds the store lock from start to
+  finish.** It takes the lock for each task in turn, so a request waits for
+  one task at most rather than the whole cycle. Holding it for the cycle
+  stalled every request for 13.8 s at 100,000 memories (CP15-09). Writes that
+  land between two tasks go into the next cycle, which starts from the head
+  this one recorded. `tests/test_manager_lock_and_cadence.py` checks that each
+  task takes the lock again.
+- **Whole-log health checks run on a cadence.** `MemoryManager(health_every_s=600)`
+  runs the doctor checks at most once per interval. Between runs the cycle
+  carries forward the last result, marked `carried_from_s_ago`, so a problem
+  stays in the review queue. `health_every_s=0` runs them every cycle, as
+  before.
+
 ### Fixed (deployment)
 
 - **The Helm chart starts its pod.** The image named its user (`USER fabric`)
