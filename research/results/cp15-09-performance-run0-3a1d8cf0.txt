@@ -1,0 +1,7 @@
+[cp15-09] growing to 10,000
+[cp15-09] 10,000: recovered in 2.2960371789995406
+[cp15-09] 10,000 x 1: 37.3 ops/s recall p99 73 ms passed=True
+[cp15-09] 10,000 x 10: 36.8 ops/s recall p99 442 ms passed=True
+[cp15-09] 10,000 x 50: 33.9 ops/s recall p99 8471 ms passed=False
+[cp15-09] growing to 100,000
+[cp15-09] 100,000: recovered in 34.7369815280008
