@@ -242,13 +242,14 @@ def judge(size: int, clients: int, trials: list[dict[str, Any]],
 
 
 def run(sizes: tuple[int, ...], clients: tuple[int, ...], trials: int,
-        checkpoint: Any = None) -> dict[str, Any]:
+        checkpoint: Any = None,
+        registration: str = "research/prereg/cp15-09-performance-v1.md") -> dict[str, Any]:
     import psutil
 
     machine = machine_profile()
     budgeted = machine["profile"] == PROFILE
     ram = machine["ram_bytes"]
-    out: dict[str, Any] = {"registration": "research/prereg/cp15-09-performance-v1.md",
+    out: dict[str, Any] = {"registration": registration,
                            "machine": machine, "budgeted": budgeted, "sizes": []}
     with tempfile.TemporaryDirectory() as tmp:
         db = os.path.join(tmp, "perf.db")
@@ -313,6 +314,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--quick", action="store_true", help="print only; write nothing")
     ap.add_argument("--grow", nargs=2, metavar=("DB", "TOTAL"), help=argparse.SUPPRESS)
     ap.add_argument("--out", default=str(ROOT / "research/results/cp15-09-performance.json"))
+    ap.add_argument("--registration", default="research/prereg/cp15-09-performance-v1.md")
     args = ap.parse_args(argv)
     if args.grow:
         print(json.dumps(grow(args.grow[0], 0, int(args.grow[1]))))
@@ -328,7 +330,8 @@ def main(argv: list[str] | None = None) -> int:
             Path(args.out).write_text(text + "\n", encoding="utf-8")
         return text
 
-    result = run(tuple(args.sizes), tuple(args.clients), args.trials, checkpoint=write)
+    result = run(tuple(args.sizes), tuple(args.clients), args.trials, checkpoint=write,
+                 registration=args.registration)
     text = write(result, complete=True)
     print(text if args.quick else f"wrote {args.out}")
     return 0
