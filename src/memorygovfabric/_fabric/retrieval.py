@@ -82,6 +82,23 @@ class Eligible(AbcSet):  # type: ignore[type-arg]
     def __len__(self) -> int:
         return len(self._list())
 
+    def count_upto(self, limit: int) -> int:
+        """`min(limit, len(self))`, stopping at `limit` instead of listing every memory.
+
+        `retrieve` needs only whether the pool fills; building the full list
+        to count it was half of a query's cost at 100,000 memories (CP15-09
+        profile).
+        """
+        if self._listed is not None:
+            return min(limit, len(self._listed))
+        n = 0
+        for m in self._memories.values():
+            if all(p(m) for p in self._predicates):
+                n += 1
+                if n >= limit:
+                    break
+        return n
+
     def narrow(self, predicate: Callable[[Memory], bool]) -> "Eligible":
         return Eligible(self._memories, self._predicates + (predicate,))
 
@@ -545,7 +562,8 @@ class RetrievalMixin(FabricCore):
                         if isinstance(eligible, Eligible)
                         else {m for m in eligible
                               if objective.admits(self.state.memories[m].context)})
-        search_limit = max(1, min(pool_size, len(eligible)))
+        search_limit = max(1, eligible.count_upto(pool_size) if isinstance(eligible, Eligible)
+                           else min(pool_size, len(eligible)))
         while True:
             hits = self._search(query, search_limit, eligible, min_relevance, method=method)
             search_exhausted = len(hits) < search_limit

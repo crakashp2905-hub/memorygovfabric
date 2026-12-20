@@ -14,6 +14,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   API's time (profiled while running CP15-09). `tests/test_consensus_index.py`
   checks the indexed path against the full scan across revisions, erasure,
   tenants and another process's writes.
+- **A retrieval no longer lists every eligible memory to count them.** It
+  needs only whether the candidate pool fills, so it counts up to the pool
+  size and stops (`Eligible.count_upto`).
 - **Gateway refusals reach Windows clients.** A POST refused with 404, 405
   or 403 is now answered after its body has been read. Before, a refusal sent
   with the body unread was a connection reset on Windows.
