@@ -1,0 +1,23 @@
+{
+  "registration": "research/prereg/cp15-v2-lineage-free.md",
+  "baselines_commit": "fb64b281b5b2cba64d408072e6b0b2162a00172f",
+  "frozen_at_commit": "fb64b281b5b2cba64d408072e6b0b2162a00172f",
+  "best_baseline": "manual_value",
+  "headroom": 0.0,
+  "abandon": true,
+  "threshold_share_of_headroom": 0.5,
+  "false_block_margin": 0.01,
+  "bootstrap_seed": 7,
+  "heldout_seeds": [
+    20262101,
+    20262102,
+    20262103,
+    20262104,
+    20262105,
+    20262106,
+    20262107,
+    20262108,
+    20262109,
+    20262110
+  ]
+}
