@@ -1759,18 +1759,21 @@
       ]
     },
     "CP10-08": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "NEW",
-      "verified_sha": "9dc5dee10d0593ceb47708cc14a20bb148adb0fc",
-      "note": "CLI (pr open/show/review/resolve/merge/close/revert/list) and SDK; concurrent proposals, stale approvals, unauthorized reviewers and erased dependencies are tested. Not done: no dashboard view, and notification is an in-process callback only (no webhook/email)",
+      "verified_sha": "69e71ccf59389cb97c5d5468571ccad03e9ea8dd",
+      "note": "CLI (pr open/show/review/resolve/merge/close/revert/list), SDK (ProposalLedger) and a read-only dashboard tab (serve --pr-registry, /api/memory-prs); notification through a signed webhook (WebhookNotifier, pr --webhook: HMAC-SHA256, allowlisted fields only, off the review path, tried once with failures counted); concurrent proposals, stale approvals, unauthorized reviewers and erased dependencies are tested. Email is not built in: point the webhook at a relay",
       "tests": [
-        "tests/test_memory_prs.py"
+        "tests/test_memory_prs.py",
+        "tests/test_memory_pr_delivery.py"
       ],
       "evidence": [
+        "docs/MEMORY_PRS.md",
+        "src/memorygovfabric/branching.py",
         "src/memorygovfabric/memory_prs.py",
         "src/memorygovfabric/memory_prs_cli.py",
-        "src/memorygovfabric/branching.py",
-        "docs/MEMORY_PRS.md"
+        "src/memorygovfabric/observability/server.py",
+        "src/memorygovfabric/observability/static/dashboard.html"
       ]
     },
     "CP11-01": {
@@ -2256,20 +2259,25 @@
       "verified_sha": "3d4ae7176f64789cbd901076bb1d243430c61668"
     },
     "CP14-07": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "src/memorygovfabric/observability/metrics.py"
       ],
-      "note": "store metrics cover operations, corrections, refusals, actions and withdrawals (tests/test_metrics.py); the gateway now exports provider health, outbox depth, staleness, coverage counts and per-operation request latency without content or ids (tests/test_gateway_metrics.py); agent-API request latency and scanner coverage are not yet exported",
+      "note": "store metrics cover operations, corrections, refusals, gate (policy) decisions and withdrawals (tests/test_metrics.py); the gateway exports provider health, outbox depth, staleness, coverage counts and per-operation latency (tests/test_gateway_metrics.py); the agent API serves request counts and a latency histogram per operation and outcome on loopback-only GET /v1/metrics, both MCP servers keep the same per tool, and scanner_coverage exports stores scanned, checks run or not applicable per rule, findings by kind and last run (tests/test_agent_metrics.py). No metric carries memory content, memory, agent or tenant ids, credentials or file names",
       "tests": [
         "tests/test_metrics.py",
-        "tests/test_gateway_metrics.py"
+        "tests/test_gateway_metrics.py",
+        "tests/test_agent_metrics.py"
       ],
       "evidence": [
         "src/memorygovfabric/observability/metrics.py",
-        "src/memorygovfabric/gateway/serving.py"
-      ]
+        "src/memorygovfabric/gateway/serving.py",
+        "src/memorygovfabric/agent_api.py",
+        "src/memorygovfabric/adapters/mcp.py",
+        "docs/OPERATIONS.md"
+      ],
+      "verified_sha": "69e71ccf59389cb97c5d5468571ccad03e9ea8dd"
     },
     "CP14-08": {
       "status": "NOT_STARTED",
