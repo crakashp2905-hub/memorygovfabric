@@ -445,6 +445,24 @@ class Api:
                     return {"configured": False,
                             "detail": f"policy registry unreadable: {detail}"}
 
+            case ["memory-prs"]:
+                # The memory pull-request registry, opened read-only. Opening,
+                # reviewing and merging happen with `memorygovfabric pr`.
+                import os
+
+                from ..memory_prs import snapshot as pr_snapshot
+
+                path = os.environ.get("MEMORY_FABRIC_PR_REGISTRY")
+                if not path:
+                    return {"configured": False,
+                            "detail": "No memory PR registry is configured for this dashboard. "
+                                      "Start it with `serve --pr-registry PATH`."}
+                try:
+                    return {"configured": True,
+                            **pr_snapshot(path, _one(params, "tenant") or DEFAULT_TENANT)}
+                except (OSError, sqlite3.Error) as exc:
+                    return {"configured": False, "detail": f"memory PR registry unreadable: {exc}"}
+
             case ["blast", raw] | ["blast", raw, "export"]:
                 # Read-only, content-free: ids, versions, reasons. Copies the gateway
                 # delivered to a provider are joined when a gateway is configured.

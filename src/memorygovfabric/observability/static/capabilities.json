@@ -493,7 +493,7 @@
       "id": "chaos.sandbox",
       "title": "Seeded sandbox chaos scenarios with matched baseline arms and an independent oracle",
       "status": "experimental",
-      "user_problem": "Before trusting memory governance I need to see it catch wrong, copied, late-corrected and compromised memory \u2014 and see the check fail when a protection is removed.",
+      "user_problem": "Before trusting memory governance I need to see it catch wrong, copied, late-corrected and compromised memory — and see the check fail when a protection is removed.",
       "modules": [
         "src/memorygovfabric/chaos.py",
         "src/memorygovfabric/chaos_cli.py"
@@ -548,17 +548,19 @@
         "src/memorygovfabric/branching.py"
       ],
       "tests": [
-        "tests/test_memory_prs.py",
-        "tests/test_branching.py"
+        "tests/test_branching.py",
+        "tests/test_memory_pr_delivery.py",
+        "tests/test_memory_prs.py"
       ],
       "surfaces": {
         "sdk": "memory_prs.ProposalLedger",
         "mcp": null,
         "cli": "pr",
-        "dashboard": null
+        "dashboard": "memory-prs"
       },
       "limitations": [
-        "Notifications are an in-process callback; no webhook or email delivery is built in.",
+        "The dashboard view is read-only and shows titles, states and approval counts, not review comments; reviewing and merging are CLI/SDK operations.",
+        "Webhook notifications are tried once each, off the review path; a failed or dropped delivery is counted, not retried, and email is not built in.",
         "Proposal records live in a separate SQLite registry beside the store, not in the store's event log.",
         "Only branches of main are supported, as in branching."
       ]

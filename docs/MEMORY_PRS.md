@@ -123,8 +123,34 @@ records it (`recovered`) without applying anything twice.
 ## Notifications
 
 `ProposalLedger(..., notify=callable)` calls `callable` with every record as
-it is appended. A failing callback never blocks the review. No webhook or
-email delivery is built in.
+it is appended. A failing callback never blocks the review.
+
+**Webhook.** `WebhookNotifier(url, signing_key)` is such a callable, and
+`memorygovfabric pr ... --webhook URL` uses it, with the secret read from
+`$MEMORY_FABRIC_PR_WEBHOOK_SECRET` (at least 16 bytes). Each step is POSTed
+as JSON carrying only the event, proposal id, actor, time, tenant, branch,
+verdict, required approvals and expiry (`WEBHOOK_FIELDS`). Titles, review
+comments, the memory ids in scope and cited evidence are not sent. The body is
+signed with HMAC-SHA256 under the secret, in
+`X-MemoryGovFabric-Signature: sha256=<hex>`; a receiver recomputes it over
+the raw body and rejects a mismatch. The event name is also in
+`X-MemoryGovFabric-Event`.
+
+Delivery runs on a background thread with a bounded queue, so a slow or down
+receiver never delays a review or a merge. Each event is tried once: a failed
+or dropped delivery is counted (`failed`, `dropped`) and the CLI says so on
+stderr, but it is not retried. The registry stays the record. Plain http is
+accepted only to this machine; anything else must be https. Email is not built
+in: point the webhook at a mail or chat relay.
+
+## Dashboard
+
+`serve --pr-registry PATH` adds a read-only **Memory PRs** tab
+(`GET /api/memory-prs?tenant=`). It shows each proposal's id, title, branch,
+proposer, state, approvals against the number required, and the last step,
+and whether the registry's record chain verifies. It opens the file read-only
+and does not show review comments or memory content; `pr show` gives the full
+review view to a named actor.
 
 ## Tests
 
@@ -147,6 +173,10 @@ email delivery is built in.
 - tenant isolation;
 - the command line.
 
+`tests/test_memory_pr_delivery.py` covers the webhook (signature, allowlisted
+fields, a down receiver, a full queue, unsafe configuration, the `--webhook`
+option) and the read-only dashboard view.
+
 `tests/test_branching.py::Merge::test_an_erased_branch_change_is_never_merged`
 covers the merge fix found while writing these.
 
@@ -156,4 +186,5 @@ covers the merge fix found while writing these.
   log. Back them up with the store.
 - Branches of branches are not supported, and nothing merges into anything
   but main.
-- There is no dashboard view yet. Use `pr show`.
+- The dashboard view is read-only. Reviewing and merging use `pr` or the SDK.
+- Webhook deliveries are not retried.

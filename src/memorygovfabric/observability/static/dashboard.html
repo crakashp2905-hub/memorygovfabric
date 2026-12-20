@@ -490,6 +490,7 @@ section[aria-busy="true"] > h2::after { content:" · loading…"; font-weight:40
     <button data-tab="posture" aria-selected="false"><i aria-hidden="true">⛨</i>Posture</button>
     <button data-tab="gateway" aria-selected="false"><i aria-hidden="true">⇌</i>Gateway<span class="count" id="c-gateway"></span></button>
     <button data-tab="policies" aria-selected="false"><i aria-hidden="true">§</i>Policies<span class="count" id="c-policies"></span></button>
+    <button data-tab="memory-prs" aria-selected="false"><i aria-hidden="true">⇄</i>Memory PRs<span class="count" id="c-memory-prs"></span></button>
     <button data-tab="scan" aria-selected="false"><i aria-hidden="true">✚</i>Health scan<span class="count" id="c-scan"></span></button>
     <button data-tab="blast" aria-selected="false"><i aria-hidden="true">◎</i>Blast radius</button>
     <button data-tab="incidents" aria-selected="false"><i aria-hidden="true">⚑</i>Incidents<span class="count" id="c-incidents"></span></button>
@@ -778,6 +779,17 @@ section[aria-busy="true"] > h2::after { content:" · loading…"; font-weight:40
     <div class="cap-limits" data-capability="policy.code"></div>
     <label>Tenant <input id="policies-tenant" placeholder="global" size="16"></label>
     <div id="policies-body"></div>
+  </section>
+
+  <section id="tab-memory-prs" hidden>
+    <h2>Memory pull requests</h2>
+    <div class="note">Proposals to merge a memory branch, read from the PR registry read-only:
+      state, approvals and the last step. Titles are shown; review comments and memory content
+      are not. Reviewing and merging happen with <code>memorygovfabric pr</code>, by a named
+      reviewer who did not author the branch.</div>
+    <div class="cap-limits" data-capability="memory.pull_requests"></div>
+    <label>Tenant <input id="memory-prs-tenant" placeholder="global" size="16"></label>
+    <div id="memory-prs-body"></div>
   </section>
 
   <section id="tab-scan" hidden>
@@ -1171,6 +1183,37 @@ async function loadPolicies() {
     <table><thead><tr><th>Bundle</th><th>Status</th><th>Proposer</th><th>Approver</th><th>Digest</th></tr></thead><tbody>
     ${(p.history || []).map((r) => `<tr><td>${esc(r.name)}@${r.revision}</td><td>${esc(r.status)}</td><td>${esc(r.proposer)}</td><td>${esc(r.approver || "")}</td><td><code>${esc(r.digest.slice(0, 12))}</code></td></tr>`).join("")}
     </tbody></table>`;
+}
+
+/* ---------- memory pull requests ---------- */
+
+async function loadMemoryPrs() {
+  const tenant = ($("memory-prs-tenant").value || "").trim();
+  const p = await api("/api/memory-prs" + (tenant ? "?tenant=" + encodeURIComponent(tenant) : ""));
+  const body = $("memory-prs-body");
+  if (!p.configured) {
+    body.innerHTML = `<div class="card"><div class="card-detail">${esc(String(p.detail))}</div></div>`;
+    return;
+  }
+  const open = (p.states || {}).open || 0;
+  $("c-memory-prs").textContent = open ? String(open) : "";
+  const chain = p.chain_intact
+    ? `<div class="sub">Record chain verified.</div>`
+    : `<div class="card high"><div class="card-head">${badge("chain broken", "high")}
+        <span class="card-title">The registry's record chain does not verify</span></div>
+        <div class="card-detail">A record was altered or removed outside the ledger. Treat the
+        states below as unverified.</div></div>`;
+  const rows = (p.proposals || []).map((x) => `<tr><td><code>${esc(x.proposal_id)}</code></td>
+      <td>${esc(x.title)}</td><td><code>${esc(x.branch)}</code></td><td>${esc(x.proposer)}</td>
+      <td>${badge(x.state, x.state === "open" ? "medium" : (x.state === "merged" ? "active" : "low"))}</td>
+      <td>${x.approvals} / ${x.required_approvals}</td><td>${esc(x.last_event)}</td>
+      <td>${esc(new Date(x.last_at_ms).toISOString())}</td></tr>`).join("");
+  body.innerHTML = `${chain}
+    <h3>Proposals (${(p.proposals || []).length})</h3>
+    ${rows ? `<table><thead><tr><th>Id</th><th>Title</th><th>Branch</th><th>Proposer</th><th>State</th>
+      <th>Approvals</th><th>Last step</th><th>At</th></tr></thead><tbody>${rows}</tbody></table>`
+      : `<div class="sub">None.</div>`}
+    <div class="sub">Full review view: <code>memorygovfabric pr show &lt;id&gt; --actor …</code></div>`;
 }
 
 /* ---------- health scan ---------- */
@@ -2266,7 +2309,7 @@ $("amap-form").addEventListener("submit", (ev) => { ev.preventDefault(); loadAge
 
 /* ---------- wiring ---------- */
 
-const TABS = ["value", "start", "notifications", "attention", "review", "memories", "episodes", "search", "lifecycle", "posture", "gateway", "policies", "scan", "blast", "incidents",
+const TABS = ["value", "start", "notifications", "attention", "review", "memories", "episodes", "search", "lifecycle", "posture", "gateway", "policies", "memory-prs", "scan", "blast", "incidents",
   "changes", "context", "replay", "actions", "capabilities", "proof", "graph", "agents", "studio", "compare", "quality", "howto", "audit"];
 const LOADERS = {
   value: loadValue,
@@ -2293,6 +2336,7 @@ const LOADERS = {
   agents: loadAgents,
   gateway: loadGateway,
   policies: loadPolicies,
+  "memory-prs": loadMemoryPrs,
   scan: loadScan,
   blast: loadBlast,
   incidents: loadIncidents,
@@ -2348,6 +2392,7 @@ async function loadAudit(before) {
 }
 
 $("policies-tenant").addEventListener("change", () => loadPolicies());
+$("memory-prs-tenant").addEventListener("change", () => loadMemoryPrs());
 
 // Each product view states the registered limits of the capability behind it
 // (product/capabilities.json), so a limitation is read where the feature is used.
@@ -2809,12 +2854,12 @@ const TAB_LABELS = { value: "Your impact", start: "Get started", notifications: 
   context: "Agent context", episodes: "Episodes", lifecycle: "Lifecycle", posture: "Posture",
   changes: "Changes", capabilities: "Capabilities & limits", studio: "Agent Studio",
   compare: "With vs without", quality: "Quality scorecard", howto: "How to use", proof: "Proof & benchmarks",
-  gateway: "Gateway", policies: "Policies", scan: "Health scan", blast: "Blast radius", incidents: "Incidents" };
+  gateway: "Gateway", policies: "Policies", "memory-prs": "Memory PRs", scan: "Health scan", blast: "Blast radius", incidents: "Incidents" };
 
 const ROLE_TABS = {
   individual: ["value", "start", "notifications", "memories", "graph", "agents", "studio", "replay", "context", "compare", "quality", "proof", "howto"],
   lead: ["value", "notifications", "attention", "review", "memories", "graph", "agents", "replay", "actions", "incidents", "context", "episodes", "quality", "compare", "proof", "howto"],
-  reviewer: ["value", "notifications", "attention", "review", "memories", "search", "replay", "actions", "lifecycle", "changes", "quality", "proof", "howto"],
+  reviewer: ["value", "notifications", "attention", "review", "memories", "search", "replay", "actions", "lifecycle", "changes", "memory-prs", "quality", "proof", "howto"],
   security: ["value", "notifications", "attention", "actions", "replay", "lifecycle", "posture", "gateway", "policies", "scan", "blast", "incidents", "capabilities", "compare", "quality", "proof", "howto"],
   developer: TABS,
 };

@@ -288,10 +288,11 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 
 `memory.pull_requests` — A correction to shared memory should be proposed, reviewed by someone other than its author, and merged only as reviewed, with a record of who approved what.
 
-- **Surfaces:** sdk: `memory_prs.ProposalLedger`, cli: `pr`
+- **Surfaces:** sdk: `memory_prs.ProposalLedger`, cli: `pr`, dashboard: `memory-prs`
 - **Code:** `src/memorygovfabric/memory_prs.py`, `src/memorygovfabric/memory_prs_cli.py`, `src/memorygovfabric/branching.py`
-- **Tests:** `tests/test_memory_prs.py`, `tests/test_branching.py`
-- **Limitation:** Notifications are an in-process callback; no webhook or email delivery is built in.
+- **Tests:** `tests/test_branching.py`, `tests/test_memory_pr_delivery.py`, `tests/test_memory_prs.py`
+- **Limitation:** The dashboard view is read-only and shows titles, states and approval counts, not review comments; reviewing and merging are CLI/SDK operations.
+- **Limitation:** Webhook notifications are tried once each, off the review path; a failed or dropped delivery is counted, not retried, and email is not built in.
 - **Limitation:** Proposal records live in a separate SQLite registry beside the store, not in the store's event log.
 - **Limitation:** Only branches of main are supported, as in branching.
 

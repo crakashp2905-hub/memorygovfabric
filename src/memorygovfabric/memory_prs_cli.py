@@ -11,6 +11,7 @@ from typing import Any
 from .identity import DEFAULT_TENANT
 
 ENV_REGISTRY = "MEMORY_FABRIC_PR_REGISTRY"
+ENV_WEBHOOK_SECRET = "MEMORY_FABRIC_PR_WEBHOOK_SECRET"
 
 
 def add_parsers(add: Any) -> None:
@@ -36,6 +37,9 @@ def add_parsers(add: Any) -> None:
                    help="resolve: INDEX=take_branch|keep_main for each content conflict")
     p.add_argument("--key", help="merge: idempotency key")
     p.add_argument("--state", help="list: only proposals in this state")
+    p.add_argument("--webhook", metavar="URL",
+                   help="POST each step to this URL, signed with HMAC-SHA256 under "
+                        f"${ENV_WEBHOOK_SECRET} (https, or http to this machine only)")
 
 
 def _emit(obj: Any) -> None:
@@ -52,10 +56,35 @@ def _registry(fabric: Any, args: Any) -> str:
 
 
 def cmd_pr(fabric: Any, args: Any) -> int:
-    from .memory_prs import ProposalLedger, ProposalRefused
+    from .memory_prs import WebhookNotifier
 
     t = args.tenant
-    with ProposalLedger(fabric, _registry(fabric, args)) as ledger:
+    notifier = None
+    if getattr(args, "webhook", None):
+        key_bytes = os.environ.get(ENV_WEBHOOK_SECRET, "").encode()
+        try:
+            notifier = WebhookNotifier(args.webhook, key_bytes)
+        except ValueError as exc:
+            _emit({"refused": {"code": "invalid",
+                               "message": f"{exc} (the secret is read from ${ENV_WEBHOOK_SECRET})"}})
+            return 2
+    try:
+        return _run(fabric, args, t, notifier)
+    finally:
+        if notifier is not None:
+            notifier.close()
+            if notifier.failed or notifier.dropped:
+                import sys
+
+                print(f"pr: {notifier.failed + notifier.dropped} webhook notification(s) "
+                      "were not delivered; the registry still records the step",
+                      file=sys.stderr)
+
+
+def _run(fabric: Any, args: Any, t: str, notifier: Any) -> int:
+    from .memory_prs import ProposalLedger, ProposalRefused
+
+    with ProposalLedger(fabric, _registry(fabric, args), notify=notifier) as ledger:
         try:
             if args.action == "list":
                 _emit([p.to_json() for p in ledger.proposals(t, args.state)])

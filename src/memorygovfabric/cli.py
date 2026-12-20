@@ -841,6 +841,9 @@ def cmd_serve(fabric: MemoryFabric, args: argparse.Namespace) -> int:
     if args.policy_registry:
         # Read by the dashboard's /api/policies route, opened read-only.
         os.environ["MEMORY_FABRIC_POLICY_REGISTRY"] = os.path.abspath(args.policy_registry)
+    if getattr(args, "pr_registry", None):
+        # Read by the dashboard's /api/memory-prs route, opened read-only.
+        os.environ["MEMORY_FABRIC_PR_REGISTRY"] = os.path.abspath(args.pr_registry)
     manager = _start_manager(fabric, args)
     try:
         serve(fabric, host=args.host, port=args.port, quiet=args.quiet, auth=config,
@@ -3305,6 +3308,9 @@ def build_parser() -> argparse.ArgumentParser:
                    help="show this policy registry's active policy, history and pending "
                         "proposals in the Policies tab (read-only; the signing key comes "
                         "from $MEMORY_FABRIC_POLICY_KEY_FILE)")
+    p.add_argument("--pr-registry", default=None,
+                   help="show this memory pull-request registry in the Memory PRs tab "
+                        "(read-only)")
     p.add_argument(
         "--token",
         help=f"fixed session token; a random one is generated if omitted. "

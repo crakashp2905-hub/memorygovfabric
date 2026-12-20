@@ -25,6 +25,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   `render_scanner_coverage` summarise scan reports: stores scanned, checks run or not
   applicable per rule, findings by kind, last run. No content, ids, credentials or file
   names (`tests/test_agent_metrics.py`; docs/OPERATIONS.md §4c).
+- **Memory PR notifications and dashboard.** `WebhookNotifier` (and `pr --webhook URL`) POSTs
+  each proposal step, signed with HMAC-SHA256, carrying ids, actor, time and verdict only.
+  Delivery is off the review path, tried once, and failures are counted. `serve --pr-registry`
+  adds a read-only Memory PRs tab (`/api/memory-prs`). `ProposalLedger(read_only=True)` opens a
+  registry so it cannot be written (`tests/test_memory_pr_delivery.py`; docs/MEMORY_PRS.md).
 
 ## [0.21.0] - 2026-12-19
 

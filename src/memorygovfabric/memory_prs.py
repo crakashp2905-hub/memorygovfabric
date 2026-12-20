@@ -142,13 +142,23 @@ class ProposalLedger:
 
     def __init__(self, fabric: "MemoryFabric", path: str | Path, *,
                  notify: Callable[[dict[str, Any]], None] | None = None,
-                 clock: Callable[[], int] | None = None) -> None:
+                 clock: Callable[[], int] | None = None,
+                 read_only: bool = False) -> None:
         self.fabric = fabric
         self.path = str(path)
         self.notify = notify
+        self.read_only = read_only
         self._clock = clock or (lambda: int(time.time() * 1000))
         # One connection shared by request threads, serialised by a lock.
         self._lock = threading.RLock()
+        if read_only:
+            # A viewer (the dashboard) opens the registry so that it cannot
+            # write, and a missing file is an error rather than a new registry.
+            uri = Path(self.path).resolve().as_uri() + "?mode=ro"
+            self._db = sqlite3.connect(uri, uri=True, timeout=5.0, isolation_level=None,
+                                       check_same_thread=False)
+            self._db.execute("SELECT 1 FROM pr_records LIMIT 1").fetchall()
+            return
         self._db = sqlite3.connect(self.path, timeout=5.0, isolation_level=None,
                                    check_same_thread=False)
         self._db.execute("CREATE TABLE IF NOT EXISTS pr_records ("
@@ -169,6 +179,8 @@ class ProposalLedger:
     # --- records ---------------------------------------------------------
 
     def _append(self, proposal_id: str, kind: str, actor: str, body: dict[str, Any]) -> dict[str, Any]:
+        if self.read_only:
+            raise ProposalRefused(NOT_PERMITTED, "this registry was opened read-only")
         at = self._clock()
         with self._lock:
             self._append_locked(proposal_id, kind, actor, at, body)
@@ -530,3 +542,145 @@ def affected_decisions(fabric: "MemoryFabric", tenant_id: str,
 
 __all__ = ["SCHEMA", "Proposal", "ProposalLedger", "ProposalRefused", "ResolvedPolicy",
            "affected_decisions", "VERDICTS", "RESOLUTIONS"]
+
+
+def _approvals(p: Proposal) -> int:
+    latest: dict[str, str] = {}
+    for r in p.reviews:
+        latest[str(r.get("actor"))] = str(r.get("verdict"))
+    return sum(1 for v in latest.values() if v == "approve")
+
+
+def snapshot(path: str | Path, tenant_id: str = DEFAULT_TENANT) -> dict[str, Any]:
+    """The registry for a read-only viewer: proposals, their state and review counts.
+
+    Opens the file read-only and never touches the store, so it carries ids,
+    titles and counts, never memory content. Review comments are left out;
+    `memorygovfabric pr show` gives the full review view to a named actor.
+    """
+    # Folding records needs no store; a read-only ledger never reaches it.
+    with ProposalLedger(None, path, read_only=True) as ledger:  # type: ignore[arg-type]
+        rows = sorted(ledger.proposals(tenant_id), key=lambda p: p.history[0]["at_ms"],
+                      reverse=True)
+        intact = ledger.verify_chain()
+    states: dict[str, int] = {}
+    out = []
+    for p in rows:
+        states[p.state] = states.get(p.state, 0) + 1
+        out.append({"proposal_id": p.proposal_id, "branch": p.branch, "proposer": p.proposer,
+                    "title": p.title, "state": p.state, "approvals": _approvals(p),
+                    "required_approvals": p.required_approvals,
+                    "reviews": len(p.reviews),
+                    "opened_at_ms": p.history[0]["at_ms"], "last_at_ms": p.history[-1]["at_ms"],
+                    "last_event": p.history[-1]["kind"], "expires_at_ms": p.expires_at_ms,
+                    "scope": len(p.scope)})
+    return {"tenant_id": tenant_id, "chain_intact": intact, "states": states,
+            "proposals": out}
+
+
+WEBHOOK_FIELDS = ("schema", "event", "proposal_id", "actor", "at_ms", "tenant_id", "branch",
+                  "verdict", "required_approvals", "expires_at_ms")
+SIGNATURE_HEADER = "X-MemoryGovFabric-Signature"
+EVENT_HEADER = "X-MemoryGovFabric-Event"
+
+
+class WebhookNotifier:
+    """Posts each proposal event to a URL, signed, off the review path.
+
+    Pass it as `ProposalLedger(notify=...)`. Each event becomes a small JSON
+    body of allowlisted fields (`WEBHOOK_FIELDS`): the event, the proposal id,
+    the actor, the time, the branch and a verdict. Titles, review comments,
+    memory ids in scope and cited evidence are not sent. The body is signed
+    with HMAC-SHA256 over its bytes under a shared secret, in
+    ``X-MemoryGovFabric-Signature: sha256=<hex>``, so a receiver can reject a
+    forged event.
+
+    Delivery runs on a background thread with a bounded queue, so a slow or
+    down receiver never blocks a review or a merge. Each event is tried once;
+    a failure or a full queue is counted (`failed`, `dropped`), not retried,
+    and the ledger stays the record. Plain http is accepted only to a loopback
+    host.
+    """
+
+    def __init__(self, url: str, signing_key: bytes, *, timeout: float = 5.0,
+                 max_queue: int = 1000,
+                 opener: Callable[..., Any] | None = None) -> None:
+        import queue
+        import urllib.request
+        from urllib.parse import urlsplit
+
+        from .urls import require_http_url
+
+        require_http_url(url, "webhook URL")
+        parts = urlsplit(url)
+        if parts.scheme == "http" and parts.hostname not in ("127.0.0.1", "localhost", "::1"):
+            raise ValueError("a webhook off this machine must use https")
+        if len(signing_key) < 16:
+            raise ValueError("the webhook secret must be at least 16 bytes")
+        self.url = url
+        self._key = bytes(signing_key)
+        self._timeout = timeout
+        self._open = opener or urllib.request.urlopen
+        self._queue: "queue.Queue[dict[str, Any] | None]" = queue.Queue(max_queue)
+        self.delivered = 0
+        self.failed = 0
+        self.dropped = 0
+        self._thread = threading.Thread(target=self._run, name="pr-webhook", daemon=True)
+        self._thread.start()
+
+    @staticmethod
+    def payload(event: dict[str, Any]) -> dict[str, Any]:
+        return {k: event[k] for k in WEBHOOK_FIELDS if k in event}
+
+    def sign(self, body: bytes) -> str:
+        import hmac
+
+        return "sha256=" + hmac.new(self._key, body, hashlib.sha256).hexdigest()
+
+    def __call__(self, event: dict[str, Any]) -> None:
+        import queue
+
+        try:
+            self._queue.put_nowait(self.payload(event))
+        except queue.Full:
+            self.dropped += 1
+
+    def _run(self) -> None:
+        import urllib.request
+
+        while True:
+            item = self._queue.get()
+            try:
+                if item is None:
+                    return
+                body = json.dumps(item, sort_keys=True, separators=(",", ":")).encode()
+                request = urllib.request.Request(
+                    self.url, data=body, method="POST",
+                    headers={"Content-Type": "application/json",
+                             SIGNATURE_HEADER: self.sign(body),
+                             EVENT_HEADER: str(item.get("event", ""))})
+                try:
+                    with self._open(request, timeout=self._timeout) as response:  # nosec B310 - scheme checked in __init__
+                        ok = 200 <= int(getattr(response, "status", 200)) < 300
+                except Exception:  # noqa: BLE001 - a receiver's failure is counted, never raised
+                    ok = False
+                if ok:
+                    self.delivered += 1
+                else:
+                    self.failed += 1
+            finally:
+                self._queue.task_done()
+
+    def flush(self, timeout: float = 10.0) -> bool:
+        """Wait until queued events have been tried; False if `timeout` passed first."""
+        deadline = time.monotonic() + timeout
+        while self._queue.unfinished_tasks:
+            if time.monotonic() >= deadline:
+                return False
+            time.sleep(0.01)
+        return True
+
+    def close(self, timeout: float = 10.0) -> None:
+        self.flush(timeout)
+        self._queue.put(None)
+        self._thread.join(timeout)

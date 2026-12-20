@@ -519,6 +519,7 @@ Memory pull requests: open, show, review, resolve, merge, close, revert, list (W
 - `--resolve`: resolve: INDEX=take_branch|keep_main for each content conflict
 - `--key`: merge: idempotency key
 - `--state`: list: only proposals in this state
+- `--webhook`: POST each step to this URL, signed with HMAC-SHA256 under $MEMORY_FABRIC_PR_WEBHOOK_SECRET (https, or http to this machine only)
 
 ### `quarantine`
 
@@ -645,6 +646,7 @@ Start the read-only web dashboard
 - `--scan-report`: browse this `memorygovfabric scan` JSON report in the Health scan tab (read-only)
 - `--scan-triage`: the triage file kept with --scan-report, for status and history
 - `--policy-registry`: show this policy registry's active policy, history and pending proposals in the Policies tab (read-only; the signing key comes from $MEMORY_FABRIC_POLICY_KEY_FILE)
+- `--pr-registry`: show this memory pull-request registry in the Memory PRs tab (read-only)
 - `--token`: fixed session token; a random one is generated if omitted. Also read from $MEMORY_FABRIC_TOKEN, which keeps it out of the process list.
 - `--no-auth`: serve without authentication; refused unless bound to loopback
 - `--allowed-host`: extra Host header value to accept; repeatable. Needed when reaching the server by a name or address other than localhost.
