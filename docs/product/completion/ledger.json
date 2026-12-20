@@ -2660,12 +2660,24 @@
     "CP18-03": {
       "status": "IN_PROGRESS",
       "class": "NEW",
-      "note": "standing process rule"
+      "note": "Standing per-batch workflow. Parts are enforced: a DONE entry needs existing tests, evidence and a verified CI sha (tools/completion_ledger.py --check), generated docs and registers must be current (regeneration tests), registrations and results are locked (CP18-04). Not mechanically checkable: 'inspect existing code' and 'review diff' are judgment steps with no executable evidence, so this stays open rather than being marked done"
     },
     "CP18-04": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "NEW",
-      "note": "standing process rule"
+      "note": "Each clause is held by a check CI runs (research/results/cp18-04-standing-rules.md): tests: full collection plus no unconditional skips; thresholds: every registration a result cites is sha256-locked (tools/prereg_lock.py, research/prereg/LOCKED.json, 97 locked), and a history audit found 3 of 97 changed numbers after citation, each only by adding and each a disclosed amendment; real-provider calls: the qdrant/mem0/graphiti/letta jobs fail on any skip and the Qdrant image must be a qualified version; security checks: Trivy CRITICAL gate, pip-audit, bandit, secret scan and CodeQL are asserted present by tests/test_standing_rules.py. Verified at d0d03684, all 46 CI jobs green",
+      "tests": [
+        "tests/test_prereg_lock.py",
+        "tests/test_standing_rules.py",
+        "tests/test_suite_hygiene.py",
+        "tests/test_release_guards.py"
+      ],
+      "evidence": [
+        "research/results/cp18-04-standing-rules.md",
+        "research/prereg/LOCKED.json",
+        "tools/prereg_lock.py"
+      ],
+      "verified_sha": "d0d036848c9b3ce5c22b73c1645e5df558deaf7a"
     },
     "CP18-05": {
       "status": "DONE",

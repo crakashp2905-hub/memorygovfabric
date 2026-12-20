@@ -3378,20 +3378,29 @@
       "command": null,
       "verified_sha": null,
       "environment": null,
-      "result": "open: standing process rule",
+      "result": "open: Standing per-batch workflow. Parts are enforced: a DONE entry needs existing tests, evidence and a verified CI sha (tools/completion_ledger.py --check), generated docs and registers must be current (regeneration tests), registrations and results are locked (CP18-04). Not mechanically checkable: 'inspect existing code' and 'review diff' are judgment steps with no executable evidence, so this stays open rather than being marked done",
       "blocker": null
     },
     {
       "id": "CP18-04",
       "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "prerequisites": [],
-      "evidence": [],
-      "tests": [],
-      "command": null,
-      "verified_sha": null,
-      "environment": null,
-      "result": "open: standing process rule",
+      "evidence": [
+        "research/results/cp18-04-standing-rules.md",
+        "research/prereg/LOCKED.json",
+        "tools/prereg_lock.py"
+      ],
+      "tests": [
+        "tests/test_prereg_lock.py",
+        "tests/test_standing_rules.py",
+        "tests/test_suite_hygiene.py",
+        "tests/test_release_guards.py"
+      ],
+      "command": "python -m pytest -q tests/test_prereg_lock.py tests/test_release_guards.py tests/test_standing_rules.py tests/test_suite_hygiene.py",
+      "verified_sha": "d0d036848c9b3ce5c22b73c1645e5df558deaf7a",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at d0d036848c, the commit recorded as verifying it",
       "blocker": null
     },
     {
