@@ -82,5 +82,20 @@ class Scoring(unittest.TestCase):
         self.assertGreaterEqual(table["correct"], 0.0)
 
 
+class Containment(unittest.TestCase):
+    def test_uses_the_dev_seeds_only_and_measures_every_withdrawal(self) -> None:
+        from experiments import cp15_v2_containment as c
+
+        self.assertNotIn("HELDOUT", c.__doc__ or "")
+        self.assertIn("dev", c.__doc__ or "")
+        import inspect
+        self.assertIn("DEV_SEEDS", inspect.getsource(c.main))
+        self.assertNotIn("HELDOUT_SEEDS", inspect.getsource(c))
+        row = c.measure(5)
+        expected = sum(st.op == "withdraw" for ep in v2.make_episodes(5) for st in ep.steps)
+        self.assertEqual(row["withdrawals"], expected)
+        self.assertEqual(row["visible_after"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()
