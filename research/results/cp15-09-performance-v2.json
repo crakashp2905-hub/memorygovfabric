@@ -1,0 +1,187 @@
+{
+  "budgeted": true,
+  "commit": "d2b33e08d3e235186083051e0a5fde87fe33799f",
+  "complete": false,
+  "machine": {
+    "cpus": 4,
+    "machine": "x86_64",
+    "profile": "container-4cpu-16g",
+    "python": "3.13.18",
+    "ram_bytes": 16868483072,
+    "system": "Linux"
+  },
+  "registration": "research/prereg/cp15-09-performance-v2.md",
+  "sizes": [
+    {
+      "build": {
+        "builder_rss_bytes": 144363520,
+        "records_written": 10000,
+        "seconds": 7.6594292469999345,
+        "writes_per_s": 1305.5803086002559
+      },
+      "cells": [
+        {
+          "checks": {
+            "fetch+verify_p95": true,
+            "fetch+verify_p99": true,
+            "no_lost_operations": true,
+            "recall_p95": true,
+            "recall_p99": true,
+            "remember_p95": true,
+            "remember_p99": true
+          },
+          "clients": 1,
+          "latency_ms": {
+            "fetch+verify": {
+              "mean": 1.6902630735885786,
+              "n": 163,
+              "p50": 1.6349569996236823,
+              "p95": 2.0383949995448347,
+              "p99": 2.335386998311151
+            },
+            "recall": {
+              "mean": 6.445254649301688,
+              "n": 459,
+              "p50": 5.714771999919321,
+              "p95": 7.818198999302695,
+              "p99": 9.40900400019018
+            },
+            "remember": {
+              "mean": 1.911717485540158,
+              "n": 278,
+              "p50": 1.8162609994760714,
+              "p95": 2.431803000945365,
+              "p99": 3.856679999444168
+            }
+          },
+          "lost": 0,
+          "ops_per_s_by_trial": [
+            158.5716515979789,
+            300.60617294994097,
+            341.6417104990376
+          ],
+          "ops_per_s_mean": 266.93984501565245,
+          "passed": true,
+          "requests": 900,
+          "server_rss_peak_bytes": 163086336,
+          "shed_retries": 0,
+          "size": 10000,
+          "trials": 3
+        },
+        {
+          "checks": {
+            "fetch+verify_p95": true,
+            "fetch+verify_p99": true,
+            "no_lost_operations": true,
+            "recall_p95": true,
+            "recall_p99": true,
+            "remember_p95": true,
+            "remember_p99": true,
+            "throughput": true
+          },
+          "clients": 10,
+          "latency_ms": {
+            "fetch+verify": {
+              "mean": 45.82738689423422,
+              "n": 170,
+              "p50": 45.940986998175504,
+              "p95": 67.4633710004855,
+              "p99": 73.19898399873637
+            },
+            "recall": {
+              "mean": 27.493177798792853,
+              "n": 462,
+              "p50": 27.237367998168338,
+              "p95": 41.52446599982795,
+              "p99": 44.973959997150814
+            },
+            "remember": {
+              "mean": 25.31959166790601,
+              "n": 268,
+              "p50": 25.341237997054122,
+              "p95": 37.93580700221355,
+              "p99": 43.34653199839522
+            }
+          },
+          "lost": 0,
+          "ops_per_s_by_trial": [
+            347.3768503526535,
+            320.6618484493726,
+            293.17202987444796
+          ],
+          "ops_per_s_mean": 320.40357622549135,
+          "passed": true,
+          "requests": 900,
+          "server_rss_peak_bytes": 159457280,
+          "shed_retries": 0,
+          "size": 10000,
+          "trials": 3
+        },
+        {
+          "checks": {
+            "fetch+verify_p95": true,
+            "fetch+verify_p99": true,
+            "no_lost_operations": true,
+            "recall_p95": true,
+            "recall_p99": true,
+            "remember_p95": true,
+            "remember_p99": true,
+            "throughput": true
+          },
+          "clients": 50,
+          "latency_ms": {
+            "fetch+verify": {
+              "mean": 104.67640870089522,
+              "n": 137,
+              "p50": 142.52149000094505,
+              "p95": 219.85204000156955,
+              "p99": 225.4407740001625
+            },
+            "recall": {
+              "mean": 158.18291700001694,
+              "n": 494,
+              "p50": 84.95600599781028,
+              "p95": 1153.4702490025666,
+              "p99": 1445.2714350009046
+            },
+            "remember": {
+              "mean": 137.92709819714204,
+              "n": 269,
+              "p50": 80.41554999726941,
+              "p95": 1115.7220130007772,
+              "p99": 1423.253504002787
+            }
+          },
+          "lost": 0,
+          "ops_per_s_by_trial": [
+            196.89906071450912,
+            202.99716627708426,
+            181.91159651013993
+          ],
+          "ops_per_s_mean": 193.93594116724444,
+          "passed": true,
+          "requests": 900,
+          "server_rss_peak_bytes": 166645760,
+          "shed_retries": 55,
+          "size": 10000,
+          "trials": 3
+        }
+      ],
+      "checks": {
+        "disk": true,
+        "recovery": true,
+        "rss": true
+      },
+      "disk_bytes": 11698176,
+      "disk_bytes_per_record": 1169.8176,
+      "records_added_by_load": 815,
+      "recovery": {
+        "recovery_s": 1.0630411880010797,
+        "rss_after_open_bytes": 161665024
+      },
+      "server_rss_peak_bytes": 166645760,
+      "server_rss_share_of_ram": 0.009879119496916432,
+      "size": 10000
+    }
+  ]
+}
