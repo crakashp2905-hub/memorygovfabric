@@ -21,6 +21,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   or 403 is now answered after its body has been read. Before, a refusal sent
   with the body unread was a connection reset on Windows.
 
+### Fixed (copies)
+
+- **A copy is recognised when memories carry context.** The copy index stored
+  content plus context while lookups used content alone, so no memory written
+  with a `context` was ever recognised as a re-ingestion. The index now holds
+  content only, live and after replay (`tests/test_copy_with_context.py`).
+  Found while building the CP15 v2 harness.
+- **Withdrawing a copy for a secret no longer contests the original.** A copy
+  is decided on terms, so it can be a superset of the original with a
+  credential appended. Quarantining it with basis `sensitive_data` used to
+  contest the original too, although the original holds no secret. Other
+  bases still propagate across copies.
+- **The correction preview names what a copy's descendants lose.** A live
+  withdrawal recomputes the descendants of every copy it contests; the preview
+  now walks them too, so it names the same memories.
+
 ### Changed
 - **Withdrawal treats an exposed author as dependent.** When a premise is withdrawn, a
   memory whose author had been shown that premise (or anything resting on it, or a copy

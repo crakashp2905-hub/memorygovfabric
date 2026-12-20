@@ -196,7 +196,16 @@ class LifecycleMixin(FabricCore):
             # while one written before it stayed active. The same two memories
             # and the same finding, with opposite results depending on which
             # arrived first.
-            for copy_id in self._copy_closure(memory_id):
+            #
+            # Except for a secret. "Same document" is decided on terms, so a
+            # copy can be a *superset* of the original -- the same sentence
+            # with a credential appended -- and withdrawing it for that
+            # credential says nothing about the original, which does not
+            # contain it. A copy that does contain the secret is found by the
+            # detector on its own scan, so nothing is lost by not walking.
+            closure = ([] if basis_value == WithdrawalBasis.SENSITIVE_DATA.value
+                       else self._copy_closure(memory_id))
+            for copy_id in closure:
                 copy = self.state.memories.get(copy_id)
                 if copy is None or copy.lifecycle_state in (
                     LifecycleState.QUARANTINED,

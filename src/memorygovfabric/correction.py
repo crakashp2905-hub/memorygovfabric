@@ -101,7 +101,13 @@ def preview(fabric: "MemoryFabric", memory_id: str) -> CorrectionPreview:
     copies = sorted(_copy_component(state, memory_id) - {memory_id})
     result = CorrectionPreview(memory_id, copies=copies, stores=_stores(fabric, memory_id))
     memo: dict[str, bool] = {}
-    for other in sorted(_descendants(state, memory_id) | set(copies)):
+    # A copy's own descendants are recomputed by the live withdrawal too, so
+    # they are previewed with it.
+    reach = _descendants(state, memory_id) | set(copies)
+    for copy_id in copies:
+        reach |= _descendants(state, copy_id)
+    reach.discard(memory_id)
+    for other in sorted(reach):
         if state.memories[other].lifecycle_state is not LifecycleState.ACTIVE:
             continue
         if supported(state, other, lost, memo,

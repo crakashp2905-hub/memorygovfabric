@@ -504,7 +504,7 @@ class FabricCore:
                 if memory_id in self.state.erased:
                     self.copy_index.remove(memory_id)
                 elif changed and self.recognise_copies:
-                    self.copy_index.add(memory_id, text)
+                    self.copy_index.add(memory_id, memory.content)
                 continue
             if changed or not present:
                 self._index(memory_id, text)
@@ -577,7 +577,7 @@ class FabricCore:
                 if (self.recognise_copies
                         and memory.lifecycle_state is not LifecycleState.DELETED
                         and memory.id not in self.state.erased):
-                    self.copy_index.add(memory.id, self._index_text(memory))
+                    self.copy_index.add(memory.id, memory.content)
         # Read before the rebuild: an event appended during it is picked up by
         # the next `refresh` rather than counted as seen and never folded.
         self._seen_seq = head

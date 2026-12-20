@@ -402,7 +402,12 @@ class RetrievalMixin(FabricCore):
         self.index.add(memory_id, text)
         self.lexical.add(memory_id, text)
         if self.recognise_copies:
-            self.copy_index.add(memory_id, text)
+            # Content only: a lookup tokenises the incoming *content*, so an
+            # entry that also held the context's words could never be a
+            # subset of it, and no memory written with context was ever
+            # recognised as re-ingested (found by the CP15 v2 harness).
+            memory = self.state.memories.get(memory_id)
+            self.copy_index.add(memory_id, memory.content if memory is not None else text)
         # Chain terms, cached for the same reason the IDF is: `reconstruct`
         # tokenised every candidate on every call, so a question over 413
         # turns cost 38.8 ms **before the search expanded a single node**.
