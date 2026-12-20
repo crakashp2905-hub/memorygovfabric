@@ -72,6 +72,35 @@ class LineageGraph:
         """Memories derived from this one, transitively. The retraction set."""
         return _walk(self._state.children, [memory_id], self._state)
 
+    def descendants_in_order(self, memory_id: str) -> list[LineageNode]:
+        """`descendants`, ordered so every premise comes before what rests on it.
+
+        Shortest depth is not that order. A conclusion one edge from the
+        withdrawn memory can also rest on a premise three edges away, and
+        sorted by depth it was judged while that premise still stood and never
+        judged again once it fell: the live cascade left it justified while
+        the correction preview, which computes the settled answer, called it
+        contested. Ordered by dependency, each verdict is computed after every
+        verdict it can depend on. Ties break by depth, then id; a cycle (which
+        supports nothing) is appended in that same order.
+        """
+        nodes = self.descendants(memory_id)
+        by_id = {n.memory_id: n for n in nodes}
+        waiting = {m: {p for p in self._state.parents.get(m, ()) if p in by_id}
+                   for m in by_id}
+        out: list[LineageNode] = []
+        while waiting:
+            ready = sorted((m for m, deps in waiting.items() if not deps),
+                           key=lambda m: (by_id[m].depth, m))
+            if not ready:  # a cycle: nothing more can be ordered by dependency
+                ready = sorted(waiting, key=lambda m: (by_id[m].depth, m))
+            for m in ready:
+                out.append(by_id[m])
+                del waiting[m]
+            for deps in waiting.values():
+                deps.difference_update(ready)
+        return out
+
     def view(self, memory_id: str) -> LineageView:
         memory = self._state.memories.get(memory_id)
         return LineageView(

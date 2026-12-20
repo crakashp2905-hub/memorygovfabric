@@ -386,10 +386,10 @@ class JustificationGraph:
         )
 
     def recompute_descendants(self, memory_id: str) -> list[SupportVerdict]:
-        """Every descendant, nearest first, so a verdict is computed after the
+        """Every descendant, premises first, so a verdict is computed after the
         verdicts it may depend on."""
         graph = self.fabric.lineage_graph
-        nodes = sorted(graph.descendants(memory_id), key=lambda n: n.depth)
+        nodes = graph.descendants_in_order(memory_id)
         return [self.recompute(node.memory_id) for node in nodes]
 
 

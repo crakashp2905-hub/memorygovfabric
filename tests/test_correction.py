@@ -34,7 +34,9 @@ def random_graph(fabric: MemoryFabric, rng: random.Random) -> list[str]:
 class ThePreviewIsTheOutcome(unittest.TestCase):
     def test_over_random_graphs(self) -> None:
         checked = 0
-        for seed in range(40):
+        # 400 graphs: at 40, two disagreements (one from cascade order, one
+        # from a copy of a lost premise) were never drawn.
+        for seed in range(400):
             rng = random.Random(seed)
             fabric = MemoryFabric(":memory:", auto_activate=True)
             try:
@@ -59,7 +61,59 @@ class ThePreviewIsTheOutcome(unittest.TestCase):
                 checked += 1
             finally:
                 fabric.close()
-        self.assertGreater(checked, 30)
+        self.assertGreater(checked, 300)
+
+
+def _alt(*parents: str) -> dict:
+    return justification_context([(p, JustificationKind.ALTERNATIVE) for p in parents])
+
+
+def _req(*parents: str) -> dict:
+    return justification_context([(p, JustificationKind.REQUIRED) for p in parents])
+
+
+class PreviewAndLiveAgree(unittest.TestCase):
+    """The two disagreements found by widening the random graphs, pinned."""
+
+    def _check(self, fabric: MemoryFabric, target: str, ids: list[str]) -> set[str]:
+        before = {m: fabric.state.memories[m].lifecycle_state for m in ids}
+        predicted = preview(fabric, target)
+        apply(fabric, target, reason="wrong", actor="carol")
+        changed = {m for m in ids if m != target and before[m] is LifecycleState.ACTIVE
+                   and fabric.state.memories[m].lifecycle_state is not LifecycleState.ACTIVE}
+        self.assertEqual(changed, set(predicted.would_contest))
+        return changed
+
+    def test_a_near_conclusion_resting_on_a_far_premise_is_judged_after_it(self) -> None:
+        # c rests on the target directly (depth 1), on d, which falls only at
+        # depth 2, and on o, which d was derived from. Judged by depth, c saw d
+        # still standing and kept o as independent support; once d is known
+        # lost, o is shared evidence with it, as the preview computes.
+        f = MemoryFabric(":memory:", auto_activate=True)
+        self.addCleanup(f.close)
+        t = f.remember("a0", "observation t: unit 1 at 2 bar", scope="team")
+        o = f.remember("a1", "observation o: unit 5 at 3 bar", scope="team")
+        mid = f.derive("a0", "midway finding about unit one", parents=[t], scope="team",
+                       context=_req(t))
+        d = f.derive("a0", "deep finding resting on the midway one", parents=[mid, o],
+                     scope="team", context=_req(mid, o))
+        c = f.derive("a0", "near conclusion with three routes", parents=[t, d, o],
+                     scope="team", context=_alt(t, d, o))
+        changed = self._check(f, t, [t, o, mid, d, c])
+        self.assertIn(c, changed)
+
+    def test_a_copy_of_a_lost_premise_is_not_independent_support(self) -> None:
+        f = MemoryFabric(":memory:", auto_activate=True)
+        self.addCleanup(f.close)
+        t = f.remember("a0", "observation t: unit 7 at 4 bar", scope="team")
+        p = f.derive("a0", "premise drawn for pump nine", parents=[t], scope="team",
+                     context=_req(t))
+        copy = f.remember("a2", "premise drawn for pump nine", scope="team")
+        self.assertEqual(f.state.copy_of.get(copy), p)
+        c = f.derive("a0", "conclusion with the premise or its copy", parents=[p, copy],
+                     scope="team", context=_alt(p, copy))
+        changed = self._check(f, t, [t, p, copy, c])
+        self.assertIn(c, changed)
 
 
 class IndependentSupportSurvives(unittest.TestCase):

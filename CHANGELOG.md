@@ -36,6 +36,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 - **The correction preview names what a copy's descendants lose.** A live
   withdrawal recomputes the descendants of every copy it contests; the preview
   now walks them too, so it names the same memories.
+- **The withdrawal cascade judges each conclusion after its premises.**
+  Descendants were recomputed in shortest-depth order, so a conclusion one
+  edge from the withdrawn memory, which also rested on a premise further
+  away, was judged while that premise still stood and was never judged again.
+  They are now recomputed in dependency order
+  (`LineageGraph.descendants_in_order`).
+- **The correction preview no longer counts a copy of a lost premise as
+  independent support.** Its independence test compared lineage only. It now
+  also treats two memories that resolve to the same original as one piece of
+  evidence, as the live rule does. Preview and live withdrawal agree on all
+  2,000 random graphs checked (`tests/test_correction.py` runs 400).
 
 ### Changed
 - **Withdrawal treats an exposed author as dependent.** When a premise is withdrawn, a

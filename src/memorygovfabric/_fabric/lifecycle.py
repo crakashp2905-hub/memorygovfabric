@@ -135,15 +135,15 @@ class LifecycleMixin(FabricCore):
             self._emit(*emitted)
             emitted = []
 
-            # Nearest first, recomputing each one *after* the previous
+            # Premises first, recomputing each one *after* the previous
             # transition has been emitted. Batching the verdicts against a
             # single snapshot looked equivalent and was not: a grandchild was
             # evaluated while its parent was still active, so it stayed
-            # justified and the cascade stopped one level short. The lineage
-            # walk is already ordered by depth, so one pass suffices.
-            for node in sorted(
-                self.lineage_graph.descendants(memory_id), key=lambda n: n.depth
-            ):
+            # justified and the cascade stopped one level short. Depth order
+            # had the same flaw one step removed (a conclusion one edge away
+            # resting on a premise three edges away), so the walk is in
+            # dependency order and one pass suffices.
+            for node in self.lineage_graph.descendants_in_order(memory_id):
                 descendant = self.state.memories.get(node.memory_id)
                 if descendant is None:
                     continue
@@ -221,10 +221,7 @@ class LifecycleMixin(FabricCore):
                     basis_value,
                 ))
                 contested.append(copy_id)
-                for node in sorted(
-                    self.lineage_graph.descendants(copy_id),
-                    key=lambda n: n.depth,
-                ):
+                for node in self.lineage_graph.descendants_in_order(copy_id):
                     downstream = self.state.memories.get(node.memory_id)
                     if downstream is None or downstream.lifecycle_state in (
                         LifecycleState.QUARANTINED,

@@ -110,10 +110,48 @@ def _ancestors(state: Any, memory_id: str) -> set[str]:
     return out
 
 
+def _origin(state: Any, memory_id: str) -> object:
+    """`independence.global_ref` over a projection: the original observation
+    this memory is evidence from, following recognised copies and lineage
+    roots alternately, then an import back to the store it came from."""
+    seen: set[str] = set()
+    current = memory_id
+    while current not in seen:
+        seen.add(current)
+        original = state.copy_of.get(current)
+        if original is not None and original not in seen:
+            current = original
+            continue
+        roots = [a for a in _ancestors(state, current) if not state.parents.get(a)]
+        if not roots:
+            break
+        candidate = min(roots)
+        if candidate == current or candidate in seen:
+            current = candidate
+            break
+        current = candidate
+    from .independence import ORIGIN_KEY
+
+    memory = state.memories.get(current)
+    origin = memory.context.get(ORIGIN_KEY) if memory is not None else None
+    if isinstance(origin, dict):
+        named = origin.get("root")
+        first = named if isinstance(named, dict) else origin
+        store, original = first.get("store"), first.get("memory_id")
+        if isinstance(store, str) and isinstance(original, str):
+            return (store, original)
+    return ("local", current)
+
+
 def _independent(state: Any, a: str, b: str) -> bool:
-    """`LineageGraph.evidence_is_independent` for two memories: no shared
-    ancestor, counting each memory as its own ancestor."""
-    return not ((_ancestors(state, a) | {a}) & (_ancestors(state, b) | {b}))
+    """`JustificationGraph.independent_support`'s test for two memories: no
+    shared ancestor (each its own ancestor) **and** not the same original.
+
+    Lineage alone called a recognised copy of a lost premise independent of
+    it, so the preview kept a conclusion the live withdrawal contested."""
+    if (_ancestors(state, a) | {a}) & (_ancestors(state, b) | {b}):
+        return False
+    return _origin(state, a) != _origin(state, b)
 
 
 def _copy_component(state: Any, memory_id: str) -> set[str]:
