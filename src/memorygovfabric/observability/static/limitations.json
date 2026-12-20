@@ -51,6 +51,11 @@
  },
  {
   "area": "Security",
+  "limitation": "When a premise is withdrawn, an author who had been shown it counts as dependent on it. Their note, however worded, no longer keeps a conclusion alive, which closes paraphrase laundering. An exposed author who really did observe it independently is contested along with the copies; in testing that was about a quarter of genuine second reports. Influence outside the store leaves no exposure record and is not caught.",
+  "what_to_do": "A contested conclusion is kept for review, not deleted: confirm it to restore it. MemoryFabric(exposed_authors_dependent=False) restores lineage-only independence for withdrawal."
+ },
+ {
+  "area": "Security",
   "limitation": "Strict evidence independence blocks some genuinely independent evidence along with false corroboration.",
   "what_to_do": "Off by default; turn it on only where corroboration is the main risk."
  },

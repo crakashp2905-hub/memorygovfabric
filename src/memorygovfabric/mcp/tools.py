@@ -448,6 +448,10 @@ class MemoryTools:
         establish. `full` is the library's original rendering, kept for a host
         whose model is shown to read the labels without cost."""
         self.episodes: dict[str, Episode] = {}
+        from ..observability.metrics import RequestLatency
+
+        self.latency = RequestLatency("mcp", TOOLS_BY_NAME)
+        """Counts and latency per tool and outcome; no arguments, content or ids."""
 
     # --- registration -----------------------------------------------------
 
@@ -483,17 +487,28 @@ class MemoryTools:
         if tool is None:
             raise McpError(INVALID_PARAMS, f"unknown tool: {name!r}")
         arguments = params.get("arguments") or {}
-        # Validation failures are protocol errors: the client sent something
-        # the advertised schema forbids, and that is not the model's to
-        # recover from by reasoning.
-        _validate(arguments, tool["inputSchema"])
+        started = time.perf_counter()
+        outcome = "error"
         try:
-            structured, text = getattr(self, "_" + tool["name"])(arguments)
-        except _ToolFailure as failure:
-            # Failures of the *operation* are results, so the model sees them.
-            return Handled(_tool_result(failure.message, None, ctx,
-                                        is_error=True))
-        return Handled(_tool_result(text, structured, ctx))
+            # Validation failures are protocol errors: the client sent something
+            # the advertised schema forbids, and that is not the model's to
+            # recover from by reasoning.
+            try:
+                _validate(arguments, tool["inputSchema"])
+            except McpError:
+                outcome = "refused"
+                raise
+            try:
+                structured, text = getattr(self, "_" + tool["name"])(arguments)
+            except _ToolFailure as failure:
+                # Failures of the *operation* are results, so the model sees them.
+                outcome = "refused"
+                return Handled(_tool_result(failure.message, None, ctx,
+                                            is_error=True))
+            outcome = "ok"
+            return Handled(_tool_result(text, structured, ctx))
+        finally:
+            self.latency.record(tool["name"], outcome, time.perf_counter() - started)
 
     def _memory_begin_episode(self, args: Mapping[str, Any]):
         handle = "ep_" + secrets.token_hex(12)

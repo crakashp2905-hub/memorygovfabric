@@ -51,6 +51,14 @@ or an import whose author's exposures were never recorded here, is *unknown*.
 It is reported, and it never counts towards a certificate's
 `min_independent_sources` (`certificates.py`, reason `independence_unknown`).
 Retrieval and the firewall still do not call this.
+
+Withdrawal goes further. When a premise is withdrawn, the project owner chose
+to treat an exposed author as dependent, so a paraphrase written after being
+shown the premise does not keep a conclusion alive (`exposure_dependence.py`,
+used by `justification.py` and the read-only `incident.supported`). That
+accepts the quarter of real second reports above as contested rather than
+lost; `MemoryFabric(exposed_authors_dependent=False)` restores lineage-only
+independence for withdrawal.
 """
 
 from __future__ import annotations

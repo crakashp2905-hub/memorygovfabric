@@ -29,6 +29,12 @@
    "inventory_sha256": "254e9665ca6642f2e8aeeef425fac9a8be127ff08ca4c5f1b2de50e07d8f8204",
    "justification": "naming and version, not behaviour: no signature, output shape or test expectation changed except module paths and the version string. Requested by the project owner.",
    "test_or_threat": "CHANGELOG.md [0.21.0], Changed; docs/RELEASE_NOTES_0.21.0.md; AGENTS.md principle 10 (schema and data identifiers are unchanged, so no migration is needed)"
+  },
+  {
+   "change": "MemoryFabric gains exposed_authors_dependent=True: when a premise is withdrawn, an author shown it before writing is not independent support (new beta module exposure_dependence); McpServer and AgentApi gain a latency recorder and observability.metrics gains RequestLatency, scanner_coverage and render_scanner_coverage",
+   "inventory_sha256": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
+   "justification": "additive keyword argument with a default and additive functions; the default changes withdrawal outcomes for paraphrases by exposed authors, a decision the project owner made to close exposure laundering (cost measured in S2), and False restores the previous behaviour",
+   "test_or_threat": "tests/test_exposure_dependence.py; tests/test_agent_metrics.py; SECURITY.md T5; CHANGELOG.md Unreleased"
   }
  ],
  "freeze_base_sha": "4c3ed1ff70806f08ee1bc04ce64bac1157fce306",

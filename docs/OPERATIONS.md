@@ -373,6 +373,34 @@ Worth alerting on: a rising `mf_actions_total{allowed="false"}` (agents
 trying to act on evidence that no longer holds) and any
 `mf_refusals_total{reason="wrong_tenant"}`.
 
+### Agent-facing latency and scanner coverage
+
+`agent-api` answers `GET /v1/metrics` with request counts and a latency
+histogram per operation (`recall`, `fetch`, `verify`, `remember`) and outcome
+(`ok`, `refused`, `error`). It answers only a loopback peer, so scrape it from
+the same host or from the TLS terminator in front of it. The MCP server keeps
+the same counters per tool on `McpServer.latency` (`render()` gives the text
+format); over stdio there is no route to scrape.
+
+| metric | what |
+|---|---|
+| `mf_agent_requests_total{surface,op,outcome}` | agent API requests or MCP tool calls |
+| `mf_agent_request_seconds{surface,op}` | latency histogram (`_bucket`, `_sum`, `_count`) |
+
+An operation name outside the served set is counted as `unknown`, so a caller
+cannot add labels. Refused credentials count under the operation they named.
+
+`observability.metrics.scanner_coverage(reports)` folds scan reports into a
+coverage summary, and `render_scanner_coverage` gives it in the text format:
+distinct stores scanned (`mf_scanner_stores_scanned`), scans by status, records
+read, per rule whether it ran, could not apply to the source, or did not run
+because the scan read nothing (`mf_scanner_checks_total{rule,result}`),
+findings by kind, and the reference time of the latest scan
+(`mf_scanner_last_scan_seconds`).
+
+Neither carries memory content, memory, agent or tenant ids, credentials, file
+names or finding text (`tests/test_agent_metrics.py`).
+
 ## 5. Rollback
 
 - **Code only, same schema:** reinstall the previous wheel. Safe.

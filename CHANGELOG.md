@@ -5,6 +5,27 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 
 ## [Unreleased]
 
+### Changed
+- **Withdrawal treats an exposed author as dependent.** When a premise is withdrawn, a
+  memory whose author had been shown that premise (or anything resting on it, or a copy
+  of it) before writing no longer counts as independent support, however it is worded.
+  This closes paraphrase laundering: a reworded note no longer keeps a conclusion alive
+  after its source is withdrawn. The live engine (`justification.py`), the correction
+  preview and incident reconstruction (`incident.supported`) apply the same rule
+  (`exposure_dependence.py`, `tests/test_exposure_dependence.py`). Cost, measured in S2
+  (`docs/research/results/s2-launder-sim.md`, blocked independent 0.250): about a quarter
+  of genuine second reports by exposed authors are contested with the copies. They are
+  contested, not deleted. `MemoryFabric(exposed_authors_dependent=False)` restores
+  lineage-only independence.
+
+### Added
+- **Agent-facing request metrics and scanner coverage.** `agent-api` serves `GET /v1/metrics`
+  (loopback only): request counts and a latency histogram per operation and outcome. The
+  MCP server keeps the same per tool (`McpServer.latency`). `scanner_coverage` and
+  `render_scanner_coverage` summarise scan reports: stores scanned, checks run or not
+  applicable per rule, findings by kind, last run. No content, ids, credentials or file
+  names (`tests/test_agent_metrics.py`; docs/OPERATIONS.md §4c).
+
 ## [0.21.0] - 2026-12-19
 
 Tagged `v0.21.0`; notes in [docs/RELEASE_NOTES_0.21.0.md](docs/RELEASE_NOTES_0.21.0.md). No schema change (the schema stays at 0.20.0).

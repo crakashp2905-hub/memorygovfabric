@@ -131,7 +131,8 @@ def _copy_component(state: Any, memory_id: str) -> set[str]:
 
 
 def supported(state: Any, memory_id: str, lost: frozenset[str],
-              _memo: dict[str, bool] | None = None) -> bool:
+              _memo: dict[str, bool] | None = None,
+              exposed_authors_dependent: bool = True) -> bool:
     """Would `memory_id` be supported if every memory in `lost` were withdrawn?
 
     Read-only, over a projection, and mirroring `JustificationGraph.recompute`
@@ -172,7 +173,7 @@ def supported(state: Any, memory_id: str, lost: frozenset[str],
         recorded = state.parent_versions.get((memory_id, parent))
         current = state.memories.get(parent)
         moved = current is not None and recorded is not None and current.version != recorded
-        if supported(state, parent, lost, memo) and not moved:
+        if supported(state, parent, lost, memo, exposed_authors_dependent) and not moved:
             if kind is JustificationKind.REQUIRED:
                 required_ok += 1
             elif kind is JustificationKind.ALTERNATIVE:
@@ -183,6 +184,11 @@ def supported(state: Any, memory_id: str, lost: frozenset[str],
     for candidate in sorted(alternatives):
         if any(not _independent(state, candidate, gone) for gone in lost_parents):
             continue
+        if exposed_authors_dependent and lost_parents:
+            from .exposure_dependence import exposed_to
+
+            if exposed_to(state, candidate, lost_parents):
+                continue
         if all(_independent(state, candidate, other) for other in kept):
             kept.append(candidate)
     ok = required_ok == required_total and (required_total > 0 or bool(kept))
@@ -222,6 +228,7 @@ def reconstruct(fabric: Any, action_seq: int | None = None) -> IncidentReport:
         allowed=bool(p.get("allowed")), reason_codes=tuple(p.get("reason_codes") or ()),
         evidence=evidence)
     state = replay_until(fabric, int(action.seq))
+    exposure_rule = bool(getattr(fabric, "exposed_authors_dependent", True))
 
     # Walk evidence -> premises -> sources, breadth first, bounded.
     seen: set[str] = set()
@@ -258,7 +265,7 @@ def reconstruct(fabric: Any, action_seq: int | None = None) -> IncidentReport:
     # whether every piece of evidence would still be supported.
     for source in sorted(set(sources)):
         lost = frozenset({source})
-        still = all(supported(state, m, lost) for m, _ in evidence)
+        still = all(supported(state, m, lost, None, exposure_rule) for m, _ in evidence)
         writer = state.memories[source].provenance.created_by if source in state.memories else ""
         report.sources.append(SourceFinding(source, writer, necessary=not still))
 

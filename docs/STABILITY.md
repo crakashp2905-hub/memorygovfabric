@@ -77,7 +77,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memorygovfabric.txn`
 - `memorygovfabric.vectors`
 
-## Beta (100)
+## Beta (101)
 
 - `memorygovfabric.action_receipt`
 - `memorygovfabric.actions`
@@ -110,6 +110,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memorygovfabric.document_formats`
 - `memorygovfabric.evidence_state`
 - `memorygovfabric.evidence_status`
+- `memorygovfabric.exposure_dependence`
 - `memorygovfabric.extraction`
 - `memorygovfabric.freshness`
 - `memorygovfabric.governance.directive`

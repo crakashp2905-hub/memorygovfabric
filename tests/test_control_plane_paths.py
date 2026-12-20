@@ -24,7 +24,7 @@ class Surfaces(unittest.TestCase):
     def test_agent_api_operations(self) -> None:
         from memorygovfabric.agent_api import AgentApi
 
-        ops = _ops(inspect.getsource(AgentApi.handle), r'operation == "([a-z_]+)"')
+        ops = _ops(inspect.getsource(AgentApi._handle), r'operation == "([a-z_]+)"')
         self.assertEqual(ops, {"recall", "fetch", "verify", "remember"})
         for op in ops:
             self.assertIn(f"`{op}`", DOC)

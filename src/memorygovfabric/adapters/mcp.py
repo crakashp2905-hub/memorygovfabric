@@ -35,6 +35,7 @@ import copy
 import json
 import logging
 import sys
+import time
 from typing import Any, Callable, Mapping, TextIO
 
 from ..enforcement import ExposureToken, RiskLevel
@@ -418,6 +419,10 @@ class McpServer:
             "zoom": self._zoom,
             "nap": self._nap,
             })
+        from ..observability.metrics import RequestLatency
+
+        # Counts and latency per tool and outcome; no arguments, content or ids.
+        self.latency = RequestLatency("mcp", self._handlers)
 
     # --- protocol --------------------------------------------------------
 
@@ -501,13 +506,19 @@ class McpServer:
         return json.loads(result["content"][0]["text"]), bool(result.get("isError"))
 
     def _call(self, name: str, arguments: Mapping[str, Any]) -> dict[str, Any]:
+        started = time.perf_counter()
+        outcome = "error"
         try:
             payload = self._handlers[name](arguments)
+            outcome = "ok"
         except _ToolError as exc:
+            outcome = "refused"
             return _tool_result({"error": str(exc)}, is_error=True)
         except Exception as exc:  # a refused write is a result, not a crash
             logging.getLogger(__name__).warning("tool call refused", exc_info=exc)
             return _tool_result({"error": public_error(exc)}, is_error=True)
+        finally:
+            self.latency.record(name, outcome, time.perf_counter() - started)
         return _tool_result(payload)
 
     # --- tools -----------------------------------------------------------

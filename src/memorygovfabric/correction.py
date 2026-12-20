@@ -104,7 +104,8 @@ def preview(fabric: "MemoryFabric", memory_id: str) -> CorrectionPreview:
     for other in sorted(_descendants(state, memory_id) | set(copies)):
         if state.memories[other].lifecycle_state is not LifecycleState.ACTIVE:
             continue
-        if supported(state, other, lost, memo):
+        if supported(state, other, lost, memo,
+                     getattr(fabric, "exposed_authors_dependent", True)):
             result.would_survive.append(other)
         else:
             result.would_contest.append(other)

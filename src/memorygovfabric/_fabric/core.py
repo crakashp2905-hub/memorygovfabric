@@ -108,6 +108,7 @@ class FabricCore:
         crypto_profile: str | None = None,
         contest_restatements: bool = True,
         claim_checker: Any = None,
+        exposed_authors_dependent: bool = True,
     ) -> None:
         # On by default: cross-tenant refusal is indistinguishable from a
         # missing id, so it cannot confirm that the id exists elsewhere.
@@ -130,6 +131,11 @@ class FabricCore:
         # is withheld from retrieval and visible to an operator; nothing is
         # deleted, and a reviewer can resolve it.
         self.contest_restatements = contest_restatements
+        # S2 decision (docs/research/results/s2-launder-sim.md): an author
+        # shown a withdrawn premise before writing is not independent support
+        # for what that premise supported. Costs about a quarter of genuine
+        # second reports, which are contested for review, not deleted.
+        self.exposed_authors_dependent = exposed_authors_dependent
         # Checked at open, not at the first write: a production deployment
         # without the maintained library must fail to start, not fall back.
         from ..governance import cipher

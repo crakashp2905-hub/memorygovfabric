@@ -298,6 +298,10 @@ class AgentApi:
         self.trace_recorder = trace_recorder
         self.profile_recorder: Any = None
         self._request_stages: Any = None
+        from .observability.metrics import RequestLatency
+
+        # Counts and latency per operation and outcome; no content, ids or credentials.
+        self.latency = RequestLatency("agent_api", ("recall", "fetch", "verify", "remember"))
         limits = limits or RateLimit()
         self.request_limits = limits
         self.worker_budget = WorkerBudget(limits.max_workers)
@@ -358,6 +362,20 @@ class AgentApi:
 
     def handle(self, operation: str, bearer: str | None, body: Mapping[str, Any],
                remote: str = "") -> Any:
+        started = time.perf_counter()
+        outcome = "error"
+        try:
+            result = self._handle(operation, bearer, body, remote)
+            outcome = "ok"
+            return result
+        except _ApiError:
+            outcome = "refused"
+            raise
+        finally:
+            self.latency.record(operation, outcome, time.perf_counter() - started)
+
+    def _handle(self, operation: str, bearer: str | None, body: Mapping[str, Any],
+                remote: str = "") -> Any:
         # Two halves. Signature, expiry and the rate limit need no store and
         # run first, so a forged, expired or over-rate request never queues on
         # the store's lock. Revocation is a read on the store's one
@@ -723,6 +741,23 @@ def build_agent_server(api: AgentApi, host: str = "127.0.0.1", port: int = 8766,
                 return
             if self.path == "/v1/health":
                 self._reply(HTTPStatus.OK, {"ok": True})
+            elif self.path == "/v1/metrics":
+                # Counts and latency only, and only to this machine: a scraper
+                # runs beside the server or behind the same TLS terminator.
+                try:
+                    peer = ipaddress.ip_address(self.client_address[0])
+                except ValueError:
+                    peer = None
+                if peer is None or not peer.is_loopback:
+                    self._reply(HTTPStatus.NOT_FOUND, {"error": "not found"})
+                    return
+                text = api.latency.render().encode()
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", "text/plain; version=0.0.4; charset=utf-8")
+                self.send_header("Content-Length", str(len(text)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(text)
             else:
                 self._reply(HTTPStatus.METHOD_NOT_ALLOWED, {"error": "use POST"})
 

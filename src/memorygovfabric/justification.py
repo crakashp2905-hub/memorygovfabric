@@ -231,10 +231,20 @@ class JustificationGraph:
                     or not graph.evidence_is_independent([left, right]))
 
         tainted = list(tainted_by)
+        # S2 decision: an author shown a lost premise (or anything resting on
+        # it) before writing is not independent of it, however the note is
+        # worded (`exposure_dependence.py`). On by default; the fabric option
+        # `exposed_authors_dependent=False` restores lineage-only independence.
+        exposure_rule = bool(tainted) and getattr(self.fabric, "exposed_authors_dependent", True)
         kept: list[str] = []
         for candidate in sorted(memory_ids):
             if any(same_evidence(candidate, lost) for lost in tainted):
                 continue
+            if exposure_rule:
+                from .exposure_dependence import exposed_to
+
+                if exposed_to(self.fabric.state, candidate, tainted):
+                    continue
             if not any(same_evidence(candidate, existing) for existing in kept):
                 kept.append(candidate)
         return kept
