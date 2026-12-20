@@ -64,8 +64,12 @@ def record_text(rng: random.Random, i: int) -> str:
             f"was replaced on visit {i}; reading {rng.randrange(1000)}")
 
 
-def grow(db: str, start: int, stop: int, rng: random.Random) -> dict[str, Any]:
-    """Append records start..stop-1 in-process; report write rate and builder RSS."""
+def grow(db: str, start: int, stop: int, rng: random.Random | None = None) -> dict[str, Any]:
+    """Append records start..stop-1; report write rate and builder RSS.
+
+    With no `rng`, record i is drawn from `Random(i)`, so the text does not
+    depend on how the growth is split across processes.
+    """
     import psutil
 
     from memorygovfabric import MemoryFabric
@@ -77,12 +81,27 @@ def grow(db: str, start: int, stop: int, rng: random.Random) -> dict[str, Any]:
     start = max(start, len(fabric.state.memories))
     began = time.perf_counter()
     for i in range(start, stop):
-        fabric.remember(f"ag_seed{i % 13}", record_text(rng, i), scope="team")
+        fabric.remember(f"ag_seed{i % 13}",
+                        record_text(rng if rng is not None else random.Random(i), i),
+                        scope="team")
     took = time.perf_counter() - began
     rss = psutil.Process().memory_info().rss
     fabric.close()
     return {"records_written": stop - start, "seconds": took,
             "writes_per_s": (stop - start) / took if took else 0.0, "builder_rss_bytes": rss}
+
+
+def grow_in_child(db: str, stop: int) -> dict[str, Any]:
+    """`grow` in a child process, whose heap is freed when it exits.
+
+    Growing in the harness's own process kept about 8 GB of heap after a 1M
+    build. With the 1M server beside it, the kernel killed the harness for
+    lack of memory (run 2, bd078388).
+    """
+    out = subprocess.run([sys.executable, "-m", "experiments.cp15_09_perf", "--grow", db,
+                          str(stop)], capture_output=True, text=True, cwd=ROOT,
+                         env=subprocess_env(), check=True)
+    return json.loads(out.stdout.strip().splitlines()[-1])
 
 
 def headroom(size: int) -> int:
@@ -229,7 +248,6 @@ def run(sizes: tuple[int, ...], clients: tuple[int, ...], trials: int,
     machine = machine_profile()
     budgeted = machine["profile"] == PROFILE
     ram = machine["ram_bytes"]
-    rng = random.Random(0)
     out: dict[str, Any] = {"registration": "research/prereg/cp15-09-performance-v1.md",
                            "machine": machine, "budgeted": budgeted, "sizes": []}
     with tempfile.TemporaryDirectory() as tmp:
@@ -242,11 +260,9 @@ def run(sizes: tuple[int, ...], clients: tuple[int, ...], trials: int,
 
         MemoryFabric(db, auto_activate=True).close()
         bearers = issue(db, agents_file, max(clients))
-        have = 0
         for size in sizes:
             print(f"[cp15-09] growing to {size:,}", flush=True)
-            built = grow(db, have, size, rng)
-            have = size
+            built = grow_in_child(db, size)
             row: dict[str, Any] = {"size": size, "build": built, "disk_bytes": disk_bytes(db)}
             row["disk_bytes_per_record"] = row["disk_bytes"] / size
             server = Server(db, agents_file, headroom(size))
@@ -295,8 +311,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--clients", type=int, nargs="+", default=list(CLIENTS))
     ap.add_argument("--trials", type=int, default=TRIALS)
     ap.add_argument("--quick", action="store_true", help="print only; write nothing")
+    ap.add_argument("--grow", nargs=2, metavar=("DB", "TOTAL"), help=argparse.SUPPRESS)
     ap.add_argument("--out", default=str(ROOT / "research/results/cp15-09-performance.json"))
     args = ap.parse_args(argv)
+    if args.grow:
+        print(json.dumps(grow(args.grow[0], 0, int(args.grow[1]))))
+        return 0
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
                             cwd=ROOT).stdout.strip()
 

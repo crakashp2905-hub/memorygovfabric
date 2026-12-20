@@ -114,7 +114,9 @@ class TestTheCheck(EnforcementCase):
             basis=WithdrawalBasis.SENSITIVE_DATA,
         )
         decision = self.fabric.enforcer.check(self.memory_id)
-        rendered = str(decision.to_json())
+        # Ids are random and can contain any short string (one did contain
+        # "E01" and failed this check), so they are removed before looking.
+        rendered = str({k: v for k, v in decision.to_json().items() if k != "memory_id"})
         self.assertNotIn("swap the cable", rendered)
         self.assertNotIn("E01", rendered)
 

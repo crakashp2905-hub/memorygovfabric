@@ -93,7 +93,7 @@
  "result_status_counts": {
   "LEGACY_UNVERIFIED": 186,
   "PROMOTED": 5,
-  "RECORDED_WITH_COMMIT": 147
+  "RECORDED_WITH_COMMIT": 148
  },
  "results": [
   {
@@ -378,6 +378,19 @@
   {
    "file": "research/results/cp15-09-performance-run1-6aaf0eaa.json",
    "git_sha": "6aaf0eaa230e2b578903ecbab06b3198257505be",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash",
+    "seed"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/cp15-09-performance.json",
+   "git_sha": "bd078388bb468a2d6dba929f9f421d973c61f4bc",
    "missing": [
     "dataset_digest",
     "model_id",
