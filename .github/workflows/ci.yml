@@ -149,21 +149,11 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker build -t memorygovfabric:ci .
 
-      - name: Container scan (Trivy, full report kept)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: memorygovfabric:ci
-          format: json
-          output: trivy-image.json
-          exit-code: "0"
-      - name: Container scan gate (no fixable critical finding)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: memorygovfabric:ci
-          severity: CRITICAL
-          ignore-unfixed: true
-          exit-code: "1"
-          skip-setup-trivy: true
+      - name: Container scan (Trivy, full report kept; fails on a fixable critical finding)
+        run: |
+          trivy="docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v $PWD:/out -v $HOME/.cache/trivy:/root/.cache/trivy aquasec/trivy:0.58.1"
+          $trivy image --format json --output /out/trivy-image.json memorygovfabric:ci
+          $trivy image --severity CRITICAL --ignore-unfixed --exit-code 1 memorygovfabric:ci
       - uses: actions/upload-artifact@v4
         if: always()
         with:
