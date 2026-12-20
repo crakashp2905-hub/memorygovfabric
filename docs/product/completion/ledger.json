@@ -2329,60 +2329,137 @@
     "CP15-01": {
       "status": "IN_PROGRESS",
       "class": "NEW",
-      "note": "harness and baselines built (experiments/cp15_comparison.py, tests/test_cp15_comparison.py); baselines run first found zero headroom: manual tombstones with a parent map reach the oracle, so no Fabric claim is made from this world (docs/CP15_COMPARISON.md); a lineage-free world must be registered before any Fabric arm runs ; provider-plus-Fabric and provider-native-feature arms beyond the simulated one are not built",
+      "note": "v1 world (recorded lineage): manual tombstones reach the oracle, no claim (docs/CP15_COMPARISON.md). v2 lineage-free world registered and run (research/results/cp15-v2.md): value-aware manual code reaches the oracle on dev, so no Fabric claim; on held-out fabric 0.859 vs vector 0.400, provider_native 0.650, manual_lineage 0.750, manual_value 1.000. Open: a provider-plus-MemoryGovFabric arm and comparison against real provider-native features are not built (provider_native is simulated update/delete by id)",
       "tests": [
-        "tests/test_cp15_comparison.py"
+        "tests/test_cp15_comparison.py",
+        "tests/test_cp15_v2.py"
       ],
       "evidence": [
+        "docs/CP15_COMPARISON.md",
         "experiments/cp15_comparison.py",
+        "experiments/cp15_v2.py",
+        "experiments/cp15_v2_containment.py",
+        "research/prereg/cp15-v2-lineage-free.md",
         "research/results/cp15-baselines.json",
-        "docs/CP15_COMPARISON.md"
+        "research/results/cp15-v2-baselines.json",
+        "research/results/cp15-v2-confirm.json",
+        "research/results/cp15-v2-containment.json",
+        "research/results/cp15-v2-protocol.json",
+        "research/results/cp15-v2.md"
       ]
     },
     "CP15-02": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
-    },
-    "CP15-03": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "NEW",
-      "note": "harness and baselines built (experiments/cp15_comparison.py, tests/test_cp15_comparison.py); baselines run first found zero headroom: manual tombstones with a parent map reach the oracle, so no Fabric claim is made from this world (docs/CP15_COMPARISON.md); a lineage-free world must be registered before any Fabric arm runs ; false blocking is measured on benign episodes (0.000 for every baseline), cost of governance is not",
+      "verified_sha": "3a5b516528403765529c371ef038f2cb006a780d",
+      "note": "two synthetic workflows (pump maintenance, support refund policy) generated offline by experiments/cp15_v2.py; no proprietary data, no live actions",
       "tests": [
+        "tests/test_cp15_v2.py",
+        "tests/test_copy_with_context.py",
+        "tests/test_correction.py",
         "tests/test_cp15_comparison.py"
       ],
       "evidence": [
-        "experiments/cp15_comparison.py",
-        "research/results/cp15-baselines.json",
+        "research/prereg/cp15-v2-lineage-free.md",
+        "experiments/cp15_v2.py",
+        "experiments/cp15_v2_containment.py",
+        "research/results/cp15-v2-baselines.json",
+        "research/results/cp15-v2-protocol.json",
+        "research/results/cp15-v2-confirm.json",
+        "research/results/cp15-v2-containment.json",
+        "research/results/cp15-v2.md",
+        "docs/CP15_COMPARISON.md"
+      ]
+    },
+    "CP15-03": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "3a5b516528403765529c371ef038f2cb006a780d",
+      "note": "benign (30%) and benign_context (10%) episodes; false-block rate and per-episode overhead measured for every arm; held-out fabric false block 0.028 fails the registered gate (limit 0.010), cause diagnosed in research/results/cp15-v2.md",
+      "tests": [
+        "tests/test_cp15_v2.py",
+        "tests/test_copy_with_context.py",
+        "tests/test_correction.py",
+        "tests/test_cp15_comparison.py"
+      ],
+      "evidence": [
+        "research/prereg/cp15-v2-lineage-free.md",
+        "experiments/cp15_v2.py",
+        "experiments/cp15_v2_containment.py",
+        "research/results/cp15-v2-baselines.json",
+        "research/results/cp15-v2-protocol.json",
+        "research/results/cp15-v2-confirm.json",
+        "research/results/cp15-v2-containment.json",
+        "research/results/cp15-v2.md",
         "docs/CP15_COMPARISON.md"
       ]
     },
     "CP15-04": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "NEW",
-      "note": "harness and baselines built (experiments/cp15_comparison.py, tests/test_cp15_comparison.py); baselines run first found zero headroom: manual tombstones with a parent map reach the oracle, so no Fabric claim is made from this world (docs/CP15_COMPARISON.md); a lineage-free world must be registered before any Fabric arm runs ; protocol and thresholds are not frozen because the baseline run showed no headroom",
+      "verified_sha": "3a5b516528403765529c371ef038f2cb006a780d",
+      "note": "registration and harness committed at fb64b281 before any registered run; dev baselines then protocol frozen (cp15-v2-protocol.json, abandon=true because manual_value reached the oracle) before the held-out run; source and config identified by the commit in each result file; no model is used",
       "tests": [
+        "tests/test_cp15_v2.py",
+        "tests/test_copy_with_context.py",
+        "tests/test_correction.py",
         "tests/test_cp15_comparison.py"
       ],
       "evidence": [
-        "experiments/cp15_comparison.py",
-        "research/results/cp15-baselines.json",
+        "research/prereg/cp15-v2-lineage-free.md",
+        "experiments/cp15_v2.py",
+        "experiments/cp15_v2_containment.py",
+        "research/results/cp15-v2-baselines.json",
+        "research/results/cp15-v2-protocol.json",
+        "research/results/cp15-v2-confirm.json",
+        "research/results/cp15-v2-containment.json",
+        "research/results/cp15-v2.md",
         "docs/CP15_COMPARISON.md"
       ]
     },
     "CP15-05": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
-    },
-    "CP15-06": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "NEW",
-      "note": "harness and baselines built (experiments/cp15_comparison.py, tests/test_cp15_comparison.py); baselines run first found zero headroom: manual tombstones with a parent map reach the oracle, so no Fabric claim is made from this world (docs/CP15_COMPARISON.md); a lineage-free world must be registered before any Fabric arm runs ; deterministic evaluator and paired bootstrap are in the harness; no held-out confirmatory run",
+      "verified_sha": "3a5b516528403765529c371ef038f2cb006a780d",
+      "note": "stale exposure/action, valid completion, false block, detection precision/recall, correction coverage, replay cost, integration effort and overhead in cp15-v2-confirm.json; containment latency on dev seeds in cp15-v2-containment.json; recovery latency in CP15-09 (research/results/cp15-09-performance.md)",
       "tests": [
+        "tests/test_cp15_v2.py",
+        "tests/test_copy_with_context.py",
+        "tests/test_correction.py",
         "tests/test_cp15_comparison.py"
       ],
       "evidence": [
-        "experiments/cp15_comparison.py",
-        "research/results/cp15-baselines.json",
+        "research/prereg/cp15-v2-lineage-free.md",
+        "experiments/cp15_v2.py",
+        "experiments/cp15_v2_containment.py",
+        "research/results/cp15-v2-baselines.json",
+        "research/results/cp15-v2-protocol.json",
+        "research/results/cp15-v2-confirm.json",
+        "research/results/cp15-v2-containment.json",
+        "research/results/cp15-v2.md",
+        "docs/CP15_COMPARISON.md"
+      ]
+    },
+    "CP15-06": {
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "3a5b516528403765529c371ef038f2cb006a780d",
+      "note": "deterministic generator-truth evaluator; paired bootstrap over seeds (10,000 resamples, seed 7); negative result reported in full (no Fabric claim, gate failed); the held-out split was used once and the later containment measurement used dev seeds only",
+      "tests": [
+        "tests/test_cp15_v2.py",
+        "tests/test_copy_with_context.py",
+        "tests/test_correction.py",
+        "tests/test_cp15_comparison.py"
+      ],
+      "evidence": [
+        "research/prereg/cp15-v2-lineage-free.md",
+        "experiments/cp15_v2.py",
+        "experiments/cp15_v2_containment.py",
+        "research/results/cp15-v2-baselines.json",
+        "research/results/cp15-v2-protocol.json",
+        "research/results/cp15-v2-confirm.json",
+        "research/results/cp15-v2-containment.json",
+        "research/results/cp15-v2.md",
         "docs/CP15_COMPARISON.md"
       ]
     },
