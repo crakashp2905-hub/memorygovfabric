@@ -1,19 +1,19 @@
 {
  "generated_by": "tools/results_manifest.py",
- "results": 337,
+ "results": 338,
  "missing_field_counts": {
   "git_sha": 186,
-  "prereg": 177,
-  "dataset_digest": 332,
-  "model_id": 298,
-  "prompt_hash": 337,
-  "seed": 240,
-  "cost": 311,
-  "verdict": 252
+  "prereg": 178,
+  "dataset_digest": 333,
+  "model_id": 299,
+  "prompt_hash": 338,
+  "seed": 241,
+  "cost": 312,
+  "verdict": 253
  },
  "population_counts": {
   "synthetic_scripted": 15,
-  "unclassified": 322
+  "unclassified": 323
  },
  "rows": [
   {
@@ -567,6 +567,24 @@
    "prereg": null,
    "git_sha": null,
    "git_sha_source": null,
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
+   "config": null,
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp15-09-performance",
+   "file": "research/results/cp15-09-performance.json",
+   "file_sha256": "731a7608ad6992687e97b64577249190036226fc08a8b2f511af7cf2b21c2a6b",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "6aaf0eaa230e2b578903ecbab06b3198257505be",
+   "git_sha_source": "json",
    "dataset_digest": null,
    "model_id": null,
    "population": "unclassified",
