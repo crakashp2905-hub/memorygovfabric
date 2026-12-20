@@ -51,10 +51,16 @@ within 10 s / 60 s / 600 s.
   pruned or impact-ordered posting list is the open fix; it is not done.
 - **At 1M, something stalls requests for about 100 s.** One client saw a
   `remember` p99 of 99.9 s while its p95 was 7 ms. That is a periodic stall,
-  not queueing. It is consistent with the background manager's 60-second
-  pass, which runs doctor checks and an integrity checkpoint over the whole
-  store while holding the lock, but **it was not profiled at 1M**. It is the
-  first thing to measure next.
+  not queueing. The background manager runs every 60 s and holds the store's
+  lock for its whole cycle (`manager.py`, `run_once`). Timed separately on
+  stores built by the same generator (`MemoryManager.run_once`), one cycle
+  took 0.78 s at 10k and 13.8 s at 100k. At 100k the parts were `health`
+  6.2 s (the doctor's full replay 3.8 s and chain check 1.6 s), `conflicts`
+  3.0 s, `audit` 3.0 s and `retention` 0.9 s. The cycle grows faster than the
+  store, so at 1M it plausibly takes more than the observed stall. It was not
+  timed at 1M itself. The open fix: run the full-store checks less often, or
+  on their own read-only connection outside the lock. Either changes how
+  fresh health reports are, so it is a design decision, not done here.
 - **Memory.** About 11 KB of server heap per record (11 GiB at 1M). That is
   inside the RSS budget on this profile and leaves no room for two such
   processes.

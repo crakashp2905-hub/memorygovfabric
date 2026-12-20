@@ -415,13 +415,14 @@
       "reuses": [
         "docs/AGENT_SCALE_BENCHMARK.md"
       ],
-      "note": "Authenticated HTTP capacity measured at commit 3f0302d9: one agent-api process, 1 to 200 concurrent agents, three trials each, no lost operations (21,660 of 21,660), about 340 ops/s and a p99 of seconds above the 32-request admission limit; the bottleneck (one CPU-bound core and a per-process fabric lock; claim re-parsing was 94% of server CPU) was found and the parse memoised. Not done: this is a 4-CPU build host, not a named supported deployment profile; the 200-agent trials overlapped with other work on the machine; the record-count axis (10k to 1M) is not covered; the run is not pre-registered",
+      "note": "Authenticated HTTP capacity measured at commit 3f0302d9: one agent-api process, 1 to 200 concurrent agents, three trials each, no lost operations (21,660 of 21,660), about 340 ops/s and a p99 of seconds above the 32-request admission limit; the bottleneck (one CPU-bound core and a per-process fabric lock; claim re-parsing was 94% of server CPU) was found and the parse memoised. Not done: this is a 4-CPU build host, not a named supported deployment profile; the 200-agent trials overlapped with other work on the machine; the record-count axis (10k to 1M) is not covered; the run is not pre-registered; CP15-09 (research/results/cp15-09-performance.md) measured the same server at 10k/100k/1M records: it meets its registered budgets at 10k, at 100k up to 10 clients, and not at 1M; the open bottlenecks are the per-process lock, lexical scoring and the background manager cycle held under the lock",
       "tests": [
         "tests/test_p12b_api_load.py"
       ],
       "evidence": [
         "research/results/cp02-09-api-load.md",
-        "research/results/cp02-09-api-load.json"
+        "research/results/cp02-09-api-load.json",
+        "research/results/cp15-09-performance.md"
       ]
     },
     "CP02-10": {
@@ -2404,8 +2405,21 @@
       "blocked_on": "targets must be measured with external users"
     },
     "CP15-09": {
-      "status": "NOT_STARTED",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "8f9ce5c4490d9614f1fe7620cd23aeb886047bfe",
+      "note": "budgets registered before any run (research/prereg/cp15-09-performance-v1.md) for profile container-4cpu-16g; the registered run at 4f4f3979 measured p50/p95/p99 per request type, throughput, lost operations, peak server RSS, disk per record and recovery at 1/10/50 clients and 10k/100k/1M records. 10k passes every budget; 100k passes at 1 and 10 clients and fails p95/p99 at 50; 1M fails every latency budget, throughput at 10 and 50, and loses 184 requests at 50; disk (about 1.2 KB/record), RSS (68.5% of RAM at 1M) and recovery (213 s at 1M) pass everywhere. Two bottlenecks found by profiling were fixed during the exercise (corroboration parsing every memory; retrieval listing every eligible memory to count it); the remaining ones are named in the result: the per-process fabric lock, lexical scoring of common terms, and the manager cycle (13.8 s at 100k) held under that lock",
+      "tests": [
+        "tests/test_cp15_09_perf.py",
+        "tests/test_consensus_index.py",
+        "tests/test_eligible_count.py"
+      ],
+      "evidence": [
+        "research/prereg/cp15-09-performance-v1.md",
+        "experiments/cp15_09_perf.py",
+        "research/results/cp15-09-performance.md",
+        "research/results/cp15-09-performance.json"
+      ]
     },
     "CP15-10": {
       "status": "BLOCKED_EXTERNAL",
