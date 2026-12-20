@@ -14,6 +14,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   API's time (profiled while running CP15-09). `tests/test_consensus_index.py`
   checks the indexed path against the full scan across revisions, erasure,
   tenants and another process's writes.
+- **Lexical search stops inside a common term.** A term in more than 256
+  documents is scanned shortest document first, from a sorted list kept up
+  to date on write, and the scan stops once no longer document can reach the
+  top k. The result is unchanged. A recall whose only informative word is in
+  a sixth of a 100,000-memory store went from 64 ms to about 3 ms in process
+  (CP02-09).
+- **Lexical pruning no longer drops a tying document.** The bound that ends
+  a search was summed in a different order from the score it bounds. A
+  document whose score equalled the bound could come out a rounding error
+  above it and be cut, so 5 of 15,000 random queries ranked differently from
+  a full scan. The bound is now compared with a relative tolerance of 1e-9.
 - **A retrieval no longer lists every eligible memory to count them.** It
   needs only whether the candidate pool fills, so it counts up to the pool
   size and stops (`Eligible.count_upto`).

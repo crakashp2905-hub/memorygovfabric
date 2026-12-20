@@ -55,6 +55,83 @@ class TestPruning(unittest.TestCase):
                 self.assertEqual(index.search(query, k=k, restrict_to=allowed, min_relevance=0.0),
                                  brute(index, query, k, allowed), (seed, query, k))
 
+    def test_the_shortest_first_scan_matches_a_full_scan(self):
+        from unittest import mock
+
+        for threshold in (0, 4):
+            with self.subTest(threshold=threshold), \
+                    mock.patch("memorygovfabric.vectors.SORTED_POSTING_MIN", threshold):
+                self.test_matches_a_full_scan()
+                self.test_matches_a_full_scan_in_large_stores_too()
+
+    def test_sorted_postings_follow_writes(self):
+        from unittest import mock
+
+        with mock.patch("memorygovfabric.vectors.SORTED_POSTING_MIN", 2):
+            for seed in range(20):
+                rng = random.Random(1000 + seed)
+                vocab = [f"w{i}" for i in range(30)]
+                index = LexicalIndex()
+
+                def write(d: int) -> None:
+                    index.add(f"d{d:03d}", " ".join(rng.sample(vocab, rng.randrange(1, 10))))
+
+                for d in range(150):
+                    write(d)
+                for step in range(120):
+                    query = " ".join(rng.sample(vocab, rng.randrange(1, 4)))
+                    k = rng.choice((1, 3, 5))
+                    self.assertEqual(index.search(query, k=k, min_relevance=0.0),
+                                     brute(index, query, k), (seed, step))
+                    roll = rng.random()
+                    if roll < 0.4:
+                        write(rng.randrange(200))  # new, or re-added at another length
+                    elif roll < 0.7 and index._terms:
+                        index.remove(rng.choice(sorted(index._terms)))
+                # Every kept list is exactly the sorted posting it stands for.
+                for term, ordered in index._sorted.items():
+                    self.assertEqual(ordered, sorted((len(index._terms[key]), key)
+                                                     for key in index._postings[term]))
+
+    def test_a_large_common_term_stops_early(self):
+        index = LexicalIndex()
+        for i in range(3000):
+            # Ten documents are shorter than the rest; with k=5 only they and
+            # no longer document can be in the top five.
+            extra = "" if i % 300 == 0 else f" visit v{i} reading r{i}"
+            index.add(f"m{i:04d}", f"pump seal site{i % 7}{extra}")
+        scored: list[str] = []
+        real = index._terms.__class__.__getitem__
+
+        class Counting(dict):
+            def __getitem__(self, key):
+                scored.append(key)
+                return real(self, key)
+
+        hits = index.search("pump seal", k=5)
+        self.assertEqual(hits, brute(index, "pump seal", 5))
+        index._terms = Counting(index._terms)
+        self.assertEqual(index.search("pump seal", k=5), hits)
+        self.assertLess(len(scored), 100)
+
+    def test_a_score_equal_to_the_bound_is_kept(self):
+        # Found by test_sorted_postings_follow_writes: the bound was summed by
+        # subtraction, came out a rounding error below a tying document's
+        # score, and the strict comparison cut that document.
+        bad = []
+        for seed in range(300):
+            rng = random.Random(seed)
+            vocab = [f"w{i}" for i in range(30)]
+            index = LexicalIndex()
+            for d in range(150):
+                index.add(f"d{d:03d}", " ".join(rng.sample(vocab, rng.randrange(1, 10))))
+            for _ in range(50):
+                query = " ".join(rng.sample(vocab, rng.randrange(1, 4)))
+                k = rng.choice((1, 3, 5))
+                if index.search(query, k=k, min_relevance=0.0) != brute(index, query, k):
+                    bad.append((seed, query, k))
+        self.assertEqual(bad, [])
+
     def test_common_words_do_not_scan_the_store(self):
         index = LexicalIndex()
         for i in range(5000):

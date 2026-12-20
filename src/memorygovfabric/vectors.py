@@ -10,6 +10,7 @@ from __future__ import annotations
 
 __stability__ = "stable"
 
+import bisect
 import hashlib
 import heapq
 import math
@@ -45,6 +46,11 @@ UBIQUITOUS_SHARE = 0.9
 """A term in more than this share of documents does not nominate candidates
 (`LexicalIndex.search`). Applies from UBIQUITOUS_MIN_DOCS documents up."""
 UBIQUITOUS_MIN_DOCS = 2000
+
+SORTED_POSTING_MIN = 256
+"""A term with more documents than this is scanned shortest document first,
+from a (length, key) list kept for it once it has been queried
+(`LexicalIndex.search`)."""
 
 
 class LexicalIndex:
@@ -86,6 +92,15 @@ class LexicalIndex:
         # A lower bound on any document's term count, for the pruning bound in
         # `search`. Never raised on removal: a smaller bound is still valid.
         self._min_len = 1 << 30
+        # term -> sorted [(term count, key)], for the large terms that have been
+        # queried. Scanning shortest first lets a search stop inside a term:
+        # no document longer than L can score above the query's total weight
+        # over sqrt(L). Without it a query whose only informative word is in
+        # a sixth of the store scored every one of those documents: 16,700
+        # per recall at 100,000 memories, 64 ms (CP02-09). Built on first use
+        # and kept up to date on write, so the rare terms, most of the
+        # vocabulary, cost nothing.
+        self._sorted: dict[str, list[tuple[int, str]]] = {}
 
     def add(self, key: str, text: str) -> str:
         if key in self._terms:
@@ -96,6 +111,9 @@ class LexicalIndex:
             self._min_len = min(self._min_len, len(terms))
         for term in terms:
             self._postings.setdefault(term, set()).add(key)
+            ordered = self._sorted.get(term)
+            if ordered is not None:
+                bisect.insort(ordered, (len(terms), key))
         self._idf_cache = None
         return key
 
@@ -108,6 +126,13 @@ class LexicalIndex:
                     keys.discard(key)
                     if not keys:
                         del self._postings[term]
+                ordered = self._sorted.get(term)
+                if ordered is not None:
+                    i = bisect.bisect_left(ordered, (len(terms), key))
+                    if i < len(ordered) and ordered[i] == (len(terms), key):
+                        del ordered[i]
+                    if not ordered:
+                        del self._sorted[term]
             self._idf_cache = None
 
     def __len__(self) -> int:
@@ -116,6 +141,13 @@ class LexicalIndex:
     @staticmethod
     def _tokens(text: str) -> list[str]:
         return [t for t in _TOKEN.findall(text.lower()) if t not in _STOPWORDS]
+
+    def _ordered(self, term: str) -> list[tuple[int, str]]:
+        ordered = self._sorted.get(term)
+        if ordered is None:
+            ordered = sorted((len(self._terms[key]), key) for key in self._postings.get(term, ()))
+            self._sorted[term] = ordered
+        return ordered
 
     def _idf(self) -> dict[str, float]:
         if self._idf_cache is not None:
@@ -184,18 +216,49 @@ class LexicalIndex:
             # before: returning nothing would read as "nothing is known".
             order = sorted(query_terms, key=lambda t: (-weights.get(t, 0.0), t))
         remaining = sum(weights.get(t, 0.0) for t in order)
+        # Every query term, ubiquitous ones included: they count towards a
+        # score even though they nominate nothing.
+        total_weight = sum(weights.get(t, 0.0) for t in query_terms)
         seen: set[str] = set()
+
+        def kth() -> float:
+            # Lowered by a relative 1e-9 before any bound is compared with it.
+            # A bound is summed in a different order from the score it
+            # bounds, so a document whose score equals the bound could come
+            # out a rounding error above it. Compared strictly, it was cut:
+            # 5 of 15,000 random queries ranked differently from a full scan
+            # (tests/test_lexical_pruning.py).
+            best = heapq.nsmallest(k, scored, key=lambda pair: (-pair[1], pair[0]))[-1][1]
+            return best - 1e-9 * abs(best)
+
         for term in order:
             remaining -= weights.get(term, 0.0)
-            for key in self._postings.get(term, ()):
-                if key in seen:
-                    continue
-                seen.add(key)
-                if allowed is None or key in allowed:
-                    score(key)
+            posting = self._postings.get(term, ())
+            if len(posting) <= SORTED_POSTING_MIN:
+                for key in posting:
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    if allowed is None or key in allowed:
+                        score(key)
+            else:
+                # Shortest first. A document skipped here has score at most
+                # total_weight / sqrt(L) < the k-th score, and the k-th score
+                # only rises, so skipping it is exact; a strict bound keeps
+                # ties, which are broken by key, safe.
+                length = 0
+                for n, key in self._ordered(term):
+                    if n != length:
+                        length = n
+                        if len(scored) >= k and total_weight / math.sqrt(n) < kth():
+                            break
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    if allowed is None or key in allowed:
+                        score(key)
             if len(scored) >= k and remaining >= 0:
-                threshold = heapq.nsmallest(k, scored, key=lambda pair: (-pair[1], pair[0]))[-1][1]
-                if remaining / math.sqrt(self._min_len) < threshold:
+                if remaining / math.sqrt(self._min_len) < kth():
                     break
         # Top k without sorting every candidate; same order as a full sort.
         return heapq.nsmallest(k, scored, key=lambda pair: (-pair[1], pair[0]))
