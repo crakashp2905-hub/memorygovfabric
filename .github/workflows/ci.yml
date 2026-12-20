@@ -278,7 +278,7 @@ jobs:
           done
       - name: Gateway contract on Qdrant, shared and per-tenant credentials (no skips allowed)
         run: |
-          python -m unittest tests.test_gateway_qdrant tests.test_gateway_tenants -v 2>&1 | tee qdrant.log
+          python -m unittest tests.test_gateway_qdrant tests.test_gateway_tenants tests.test_cp15_v3 -v 2>&1 | tee qdrant.log
           if grep -q "skipped" qdrant.log; then echo "a Qdrant test was skipped" >&2; exit 1; fi
 
   mem0:

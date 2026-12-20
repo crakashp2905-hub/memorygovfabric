@@ -45,7 +45,7 @@ from .gateway import MemoryGateway, Mode
 MAX_BODY = 64 * 1024
 """Largest request body accepted, in bytes."""
 
-POST_OPS = ("write", "update", "correct", "search", "reconcile", "retry", "mode")
+POST_OPS = ("write", "update", "correct", "share", "search", "reconcile", "retry", "mode")
 GET_OPS = ("coverage", "outbox", "metrics")
 
 _REFUSAL_STATUS = {
@@ -54,6 +54,9 @@ _REFUSAL_STATUS = {
     "version_conflict": HTTPStatus.CONFLICT,
     "not_dead_letter": HTTPStatus.CONFLICT,
     "not_found": HTTPStatus.NOT_FOUND,
+    "invalid_basis": HTTPStatus.BAD_REQUEST,
+    "invalid_scope": HTTPStatus.BAD_REQUEST,
+    "firewall_refused": HTTPStatus.CONFLICT,
 }
 
 
@@ -182,8 +185,11 @@ class GatewayApi:
                             expected_version=_int(body, "expected_version"),
                             reason=_text(body, "reason"), request=request).to_json()
         if op == "correct":
+            basis = body.get("basis")
+            if basis is not None and not isinstance(basis, str):
+                raise _bad("'basis' must be a string")
             return g.correct(credential, _text(body, "memory_id"),
-                             reason=_text(body, "reason")).to_json()
+                             reason=_text(body, "reason"), basis=basis).to_json()
         if op == "search":
             limit = _int(body, "limit", 5)
             if not 1 <= limit <= 50:
@@ -196,6 +202,9 @@ class GatewayApi:
             return g.reconcile(credential, repair=repair).to_json()
         if op == "retry":
             return g.retry_dead_letter(credential, _int(body, "row")).to_json()
+        if op == "share":
+            return g.share(credential, _text(body, "memory_id"), _text(body, "scope"),
+                           reason=_text(body, "reason"))
         if op == "mode":
             return {"contract": CONTRACT_VERSION,
                     "mode": g.set_mode(credential, Mode(_text(body, "mode")),
@@ -382,7 +391,12 @@ GATEWAY_TOOLS: list[dict[str, Any]] = [
                      "properties": {"memory_id": {"type": "string", "minLength": 1,
                                                   "maxLength": 128},
                                     "reason": {"type": "string", "minLength": 1,
-                                               "maxLength": 2000}}}},
+                                               "maxLength": 2000},
+                                    "basis": {"type": "string",
+                                              "enum": ["sensitive_data", "contradicted",
+                                                       "contrastive_harm", "retracted_at_origin",
+                                                       "operator_judgement", "co_occurrence",
+                                                       "unstated"]}}}},
 ]
 
 

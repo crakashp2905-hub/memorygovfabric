@@ -33,8 +33,8 @@ class Surfaces(unittest.TestCase):
         from memorygovfabric.gateway.serving import GatewayApi
 
         ops = _ops(inspect.getsource(GatewayApi._dispatch), r'op == "([a-z_]+)"')
-        self.assertEqual(ops, {"write", "update", "correct", "search", "reconcile", "retry",
-                               "mode", "coverage", "metrics", "outbox"})
+        self.assertEqual(ops, {"write", "update", "correct", "share", "search", "reconcile",
+                               "retry", "mode", "coverage", "metrics", "outbox"})
         self.assertFalse({"guard_action", "authorize_action"} & ops)
         for op in ops:
             self.assertIn(f"`{op}`", DOC)

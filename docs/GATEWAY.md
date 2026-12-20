@@ -24,12 +24,18 @@ A runnable version is [examples/gateway_provider.py](../examples/gateway_provide
 |---|---|---|---|
 | `write` | `remember`: ingest screen, provenance, policy | upsert through the outbox | credential invalid or revoked; request sets an authority or identity field; in `enforce`, the screen quarantined it (recorded, not forwarded) |
 | `update` | `revise` with compare-and-swap on `expected_version` | upsert of the new version; older undelivered versions are superseded | version conflict; another tenant's memory (answered as not found) |
-| `correct` | `quarantine`; derived memories become contested | delete, confirmed by reading back absence where the provider supports it | caller lacks `correct` (`permission_denied`; agents do not have it) |
+| `correct` | `quarantine` with the optional `basis` (`sensitive_data`, `contradicted`, ...); derived memories become contested, and recognised copies are withdrawn too unless the basis is `sensitive_data` | delete, confirmed by reading back absence where the provider supports it | caller lacks `correct` (`permission_denied`; agents do not have it); unknown basis (`invalid_basis`) |
+| `share` | `share`: the firewall decides whether the memory may widen from `private` to `team` (or `federated`) and records its ruling either way | — (visibility is in the ledger, which every read checks) | caller lacks `administer` (`permission_denied`); unknown scope (`invalid_scope`); the firewall did not allow it (`firewall_refused`; `federated` needs value evidence) |
 | `search` | every hit is re-checked: tenant, version, content, lifecycle and authority (`MemoryFabric.use`) | similarity search | — (in `enforce`, failing hits are withheld and listed) |
 | `guard_action` | each cited `(memory_id, version)` must be current and usable at high risk | the provider copy must be reachable and at that version | anything fails, in `enforce` (fails closed when the provider is down) |
 | `authorize_action` | the protected-action proxy: the certificate must be the caller's own; its exact evidence goes through `guard_action`, then the certificate, tool and exact target and parameters through `ActionGate.authorize` (grant, approvals, authority) | as `guard_action` | either check fails, in `enforce`; in `observe`/`advisory` only the gate decides and the gateway verdict is reported. Returns a decision rather than raising |
 | `reconcile` | compares the namespace with the ledger | lists every record | — (reports unknown, stale, missing, withdrawn and out-of-band-modified records; repairs in `enforce` or with `repair=True`) |
 | `coverage` | — | health | — |
+
+A gateway write is private to its writer, as every new memory is. Another
+agent of the same tenant sees it only after an administrator shares it
+(`share`); until then its hits are withheld as `not_visible`. The writer
+cannot choose a wider scope itself.
 
 Search returns the **ledger's** content for an allowed hit, never the
 provider's text. A record the ledger does not know is reported as `ungoverned`

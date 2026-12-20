@@ -45,6 +45,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   stays in the review queue. `health_every_s=0` runs them every cycle, as
   before.
 
+### Added (gateway)
+
+- **`MemoryGateway.share`** widens a memory's scope through the firewall,
+  as an administrator. A gateway write is private to its writer, so agents
+  sharing a provider through the gateway could not read one another's
+  memories: every hit came back `not_visible`. Found while building the
+  CP15 v3 comparison. The firewall decides, and a refusal is raised
+  (`firewall_refused`, HTTP 409), so `federated` still needs value evidence.
+  It is an HTTP operation (`POST /share`) and not an MCP tool, like the
+  gateway's other administrative operations. `tests/test_gateway_share.py`.
+- **`MemoryGateway.correct` takes the withdrawal `basis`** (HTTP and MCP
+  too). Without it, a sensitive-data withdrawal also took correct copies of
+  the fact with it. `tests/test_gateway_correct_basis.py`.
+
 ### Fixed (deployment)
 
 - **The Helm chart starts its pod.** The image named its user (`USER fabric`)

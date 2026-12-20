@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "60ef65ae67cc37cbe0ae1ae78590d876e1ae5d70",
+    "commit": "ee7c5be99749c76c086ea85f47ad3275ac24c9de",
     "dirty": true
   },
   "summary": {
@@ -303,7 +303,7 @@
         "tests/test_status_at_head.py": "596b5b0045833d4de2342fea3e917bd74a3844761b67524b35659cb4efcad781",
         "tests/test_suite_hygiene.py": "6e32d4093c06e9e7dfd242c04704abf72851580642207cd309c068d6f469b0a2",
         "tests/test_capability_registry.py": "4019aae182aa218c64ab7cdb4f315e4224761e9a7f1e6a1f48a763d2be3915a2",
-        ".github/workflows/ci.yml": "4883e89222d16051712dd9020d5a642a04ae37f5fbe40d81f7ecad50c8b873f3",
+        ".github/workflows/ci.yml": "25589856047c77c2d9473f955b8c98be7a709d2f9e92f2b8af24b0ad935f404a",
         "research/results/e1-10-generated-status.json": "4bbbe9314be24195cf473396bf7cd873c1f2268ae5ea2f440acdd7bcb9ceb570",
         "research/results/e1-10-generated-status.txt": "0d9fc0283dfbfdf975853265e25bbb615a9cc8b170fb717a4bb978a2c1dcd83b"
       },
@@ -3115,7 +3115,7 @@
       ],
       "evidence_digests": {
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "CHANGELOG.md": "634ddef7762b6876ce2158899b34b4c7680bed1b2dc1ec1d4104c6d5b817f162",
+        "CHANGELOG.md": "134660c85ca31f20d39315ec89c3bcfd725b7daef9ffb58829edf5b3c9adee31",
         "tools/gen_reference.py": "df25999f622b74b08d951c0ae056db4ae1970f4ee70faa4054c1de8e2a5cb341",
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
@@ -3215,7 +3215,7 @@
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "CHANGELOG.md": "634ddef7762b6876ce2158899b34b4c7680bed1b2dc1ec1d4104c6d5b817f162",
+        "CHANGELOG.md": "134660c85ca31f20d39315ec89c3bcfd725b7daef9ffb58829edf5b3c9adee31",
         "tests/test_requirement_graph.py": "b96577f87dc6746e7961ae6d01e42ff76295e30286d481ff3b28023612b33250",
         "tests/test_reference_docs.py": "8f3aa7067587fb1833ed96f6aec265cc88fc4b763fd1f4e32d4e8061cfa0d44c",
         "tests/test_doc_links.py": "b5fa71befaa596a270876b72eb0e5ac77eb486a27e32f04e4ff1abf324986e99",
@@ -3259,7 +3259,7 @@
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "CHANGELOG.md": "634ddef7762b6876ce2158899b34b4c7680bed1b2dc1ec1d4104c6d5b817f162",
+        "CHANGELOG.md": "134660c85ca31f20d39315ec89c3bcfd725b7daef9ffb58829edf5b3c9adee31",
         "tests/test_action_requirements.py": "28d8b8bb98f703441dec606da7b9d2ea76a5ca1e041689aa54e7bf97d635299f",
         "tests/test_authority.py": "102c9f3d20a48fff45d8655c8409125096da2eb6346cbed37f961e57d7ae1f58",
         "tests/test_certificates.py": "684e7eb35be42f8d19b410bcfd97bb5aec170066f191e42f549b66196df487c9",
@@ -3312,7 +3312,7 @@
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "CHANGELOG.md": "634ddef7762b6876ce2158899b34b4c7680bed1b2dc1ec1d4104c6d5b817f162",
+        "CHANGELOG.md": "134660c85ca31f20d39315ec89c3bcfd725b7daef9ffb58829edf5b3c9adee31",
         "tests/test_requirement_explanations.py": "cb02e8704ffe89e6cf4a034ec9c9353d2c9b56dc3bac58492f004e5bbc776b06",
         "tests/test_requirement_graph.py": "b96577f87dc6746e7961ae6d01e42ff76295e30286d481ff3b28023612b33250",
         "tests/test_action_requirements.py": "28d8b8bb98f703441dec606da7b9d2ea76a5ca1e041689aa54e7bf97d635299f",
@@ -3367,7 +3367,7 @@
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "CHANGELOG.md": "634ddef7762b6876ce2158899b34b4c7680bed1b2dc1ec1d4104c6d5b817f162",
+        "CHANGELOG.md": "134660c85ca31f20d39315ec89c3bcfd725b7daef9ffb58829edf5b3c9adee31",
         "tests/test_action_requirements.py": "28d8b8bb98f703441dec606da7b9d2ea76a5ca1e041689aa54e7bf97d635299f",
         "tests/test_answerability.py": "07e0e255f4a0953b50eb3510ff5c452b4a35f829a5c903bdbdbddbfcf165daf8",
         "tests/test_requirement_explanations.py": "cb02e8704ffe89e6cf4a034ec9c9353d2c9b56dc3bac58492f004e5bbc776b06",
@@ -3418,7 +3418,7 @@
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "CHANGELOG.md": "634ddef7762b6876ce2158899b34b4c7680bed1b2dc1ec1d4104c6d5b817f162",
+        "CHANGELOG.md": "134660c85ca31f20d39315ec89c3bcfd725b7daef9ffb58829edf5b3c9adee31",
         "tests/test_action_requirements.py": "28d8b8bb98f703441dec606da7b9d2ea76a5ca1e041689aa54e7bf97d635299f",
         "tests/test_authority.py": "102c9f3d20a48fff45d8655c8409125096da2eb6346cbed37f961e57d7ae1f58",
         "tests/test_certificates.py": "684e7eb35be42f8d19b410bcfd97bb5aec170066f191e42f549b66196df487c9",
@@ -3520,7 +3520,7 @@
         "docs/READ_ONLY_ADVISORIES.md": "844048c0877487fb2437e3173b3e47ea22bc8ef7e70476424a5b5fa23cbb09e9",
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
-        "CHANGELOG.md": "634ddef7762b6876ce2158899b34b4c7680bed1b2dc1ec1d4104c6d5b817f162",
+        "CHANGELOG.md": "134660c85ca31f20d39315ec89c3bcfd725b7daef9ffb58829edf5b3c9adee31",
         "tests/test_advisory.py": "f4c782d22b638a0d40a601ac5fc053641dcfde68a7d5bce012de6d9969ab2a6e",
         "tests/test_action_requirements.py": "28d8b8bb98f703441dec606da7b9d2ea76a5ca1e041689aa54e7bf97d635299f",
         "tests/test_reference_docs.py": "8f3aa7067587fb1833ed96f6aec265cc88fc4b763fd1f4e32d4e8061cfa0d44c",
@@ -3604,7 +3604,7 @@
         "docs/AUTHORIZATION_PROOF_RECEIPTS.md": "bdbfa667fb5e5d8e571d1fec9e16021900dd9acfb8471da3db7a78e489319013",
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
-        "CHANGELOG.md": "634ddef7762b6876ce2158899b34b4c7680bed1b2dc1ec1d4104c6d5b817f162",
+        "CHANGELOG.md": "134660c85ca31f20d39315ec89c3bcfd725b7daef9ffb58829edf5b3c9adee31",
         "tests/test_authorization_receipt.py": "c3da069fa47f6ea0ff10aa3e2190764b4261a15ab332ba57f685375d1e020d75",
         "tests/test_action_execution_receipt.py": "c6337572843516932c31608ef70668987bb89aa35d58ada5c952d694c97f7e7c",
         "tests/test_action_requirements.py": "28d8b8bb98f703441dec606da7b9d2ea76a5ca1e041689aa54e7bf97d635299f",
@@ -6226,7 +6226,7 @@
       "evidence_digests": {
         "tools/audit_package_assets.py": "0834e1dc2ad0e612409dd171cd60fb94feda9529f43648a2c8866e1daa3ab25a",
         "tests/test_package_asset_audit.py": "6d063b9bfc6d5dac2b241b256ce7cd59173c42f6f8b70364a02c955e437aeadf",
-        ".github/workflows/ci.yml": "4883e89222d16051712dd9020d5a642a04ae37f5fbe40d81f7ecad50c8b873f3",
+        ".github/workflows/ci.yml": "25589856047c77c2d9473f955b8c98be7a709d2f9e92f2b8af24b0ad935f404a",
         ".github/workflows/release.yml": "b99e777741f3e0a3b84b269ea651ace0e52654e65d07d23d74b5c50a520e309a",
         ".github/workflows/publish-pypi.yml": "c8414101cce3a5037f814619984d663a617993010a270dc0dc55063be38f4759",
         "research/results/h5-04-package-asset-audit.json": "c3e3f671b1269a6c83b8eda0110e437c7ce97a6ecad05ee127b47f5e07f79d31",
@@ -6315,7 +6315,7 @@
         "tests/data/code_mode_malicious_plans.json": "b69b192f705605dab3170c656f62ecf05324ff5b3b15e21b32af0b616a6ba707",
         "tools/fuzz_security_boundaries.py": "980dd083cd863d9c0e68061c94aa1af626bde0f6812017a61aeec925b1328353",
         "tests/test_security_fuzz.py": "6b2defcb703974cbcea1ec88482e840e12910b09918693328594a31d2bde6017",
-        ".github/workflows/ci.yml": "4883e89222d16051712dd9020d5a642a04ae37f5fbe40d81f7ecad50c8b873f3",
+        ".github/workflows/ci.yml": "25589856047c77c2d9473f955b8c98be7a709d2f9e92f2b8af24b0ad935f404a",
         "research/results/h5-07-security-fuzz.json": "ea91584af49295e88c2f2d263aac468a37b9e47353022224ec8692facdc39afe",
         "research/results/h5-07-security-fuzz-tests.xml": "b90891d538af5d6f16624a36f79cc721c7350e1ca93c09b25a22a9e787bdac55"
       },
@@ -6344,7 +6344,7 @@
       "evidence_digests": {
         "tests/test_agent_api_rate_limit.py": "6ceffd275ac3e09d350bb3ce7411d4f40a01541a8cf2ccd58564619e967cf761",
         "tools/rate_limit_qualification.py": "13bfba7effba910881b92603b69aa08172b86a67d24eaeb8409a3f4a5ccb2a04",
-        ".github/workflows/ci.yml": "4883e89222d16051712dd9020d5a642a04ae37f5fbe40d81f7ecad50c8b873f3",
+        ".github/workflows/ci.yml": "25589856047c77c2d9473f955b8c98be7a709d2f9e92f2b8af24b0ad935f404a",
         "research/results/h5-08-rate-limit-qualification.json": "d7fd1bfbeee4742c4a71faba54c936434f5d3825d2ea193989d949614089d360",
         "research/results/h5-08-rate-limit-tests.xml": "e6cd7fe4bb858f12367d76c59ffadfdcefe3961157061bce8ecc3adb73f31595"
       },
@@ -6375,7 +6375,7 @@
         "tools/audit_production_defaults.py": "98a2d0974548ef43960ec167ae034690a895535c0a6ec01dda800350165134bd",
         "tests/data/default_features.json": "b058343380ee63bef9729e4cef58f578923f708c9178a94d9d76d1f363bf7705",
         "tests/test_presets.py": "208b8d4a4383b27e555ee72b27943296cce9990ca29065810eb798c3c22fa02f",
-        ".github/workflows/ci.yml": "4883e89222d16051712dd9020d5a642a04ae37f5fbe40d81f7ecad50c8b873f3",
+        ".github/workflows/ci.yml": "25589856047c77c2d9473f955b8c98be7a709d2f9e92f2b8af24b0ad935f404a",
         "research/results/h5-09-production-defaults.json": "111d68367caa19615ea163dc4948d936e578daeb1aacba419453b751f9aab4ff"
       },
       "evidence_issues": {},
@@ -6625,7 +6625,7 @@
         "tests/test_connect.py": "0e27e056e0600c34462882ee3eb61bf5e5f7ec5d5030648c547393f9a59844a8",
         "tests/test_portable_paths.py": "9d8d409c701bf3b3278d2386a1be078913e033176d04a156140825ebd44e5768",
         "tests/test_first_run.py": "70b3271acb37e158e24749e6c7e6cf417bcce81c96b9faa8c901b188fda08a6b",
-        ".github/workflows/ci.yml": "4883e89222d16051712dd9020d5a642a04ae37f5fbe40d81f7ecad50c8b873f3",
+        ".github/workflows/ci.yml": "25589856047c77c2d9473f955b8c98be7a709d2f9e92f2b8af24b0ad935f404a",
         "research/results/p1-06-portable-paths.json": "c76e51d00fe306650fdde985b0b84e6538136a3448bb215a1152b17f1f258a6e",
         "research/results/p1-06-portable-paths.txt": "ac97056f61c835ffd2f682535ecab934e8fbf6e5cb3626b8ac71371a6413b75c"
       },

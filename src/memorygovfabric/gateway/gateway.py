@@ -365,18 +365,37 @@ class MemoryGateway:
         self.deliver(memory_id=memory_id)
         return self._receipt_for(memory_id, memory.version, "put")
 
-    def correct(self, credential: Credential, memory_id: str, *, reason: str) -> OperationReceipt:
+    def correct(self, credential: Credential, memory_id: str, *, reason: str,
+                basis: str | None = None) -> OperationReceipt:
         """Withdraw a memory in the ledger and delete its copy at the provider.
 
         Derived memories are contested by the fabric's quarantine; their
         provider copies stay, and reads withhold them in enforce mode while
         they are not usable.
+
+        `basis` says why, as for `MemoryFabric.quarantine`, and changes what
+        else is withdrawn. A memory withdrawn as ``sensitive_data`` takes
+        only itself: a copy of the same fact without the sensitive part is
+        not wrong. ``contradicted`` also withdraws the copies the fabric
+        recognises. Without it the corrector could only withdraw for
+        an unstated reason, and a sensitive-data withdrawal took correct
+        copies with it.
         """
+        from ..model import WithdrawalBasis
+
         principal = self.authenticate(credential, PERM_CORRECT)
         self._owned(principal, memory_id)
+        if basis is not None:
+            try:
+                basis = WithdrawalBasis(basis).value
+            except ValueError:
+                raise self._refuse("invalid_basis", f"unknown withdrawal basis {basis!r}",
+                                   "one of: " + ", ".join(b.value for b in WithdrawalBasis),
+                                   actor=principal.agent_id) from None
         with self._lock:
             self._count("correct", principal.agent_id)
-            contested = self.fabric.quarantine(memory_id, reason, actor=principal.agent_id)
+            contested = self.fabric.quarantine(memory_id, reason, actor=principal.agent_id,
+                                               basis=basis)
             version = self.fabric.state.memories[memory_id].version
             self._enqueue("delete", memory_id, version, principal.tenant_id)
             self._audit("corrected", principal.agent_id,
@@ -387,6 +406,44 @@ class MemoryGateway:
                                 receipt.ref, receipt.attempts,
                                 f"{receipt.detail}; contested derived: {sorted(contested)}".strip("; "),
                                 receipt.refusal, receipt.warnings)
+
+    def share(self, credential: Credential, memory_id: str, scope: str, *,
+              reason: str) -> dict[str, Any]:
+        """Widen a memory's scope through the firewall, as an administrator.
+
+        A gateway write is private to its writer, as every new memory is, so
+        agents sharing a provider could not read one another's memories: each
+        hit came back ``not_visible``. The writer cannot choose a wider scope
+        (`AgentClient.remember` explains why). Promotion is
+        `MemoryFabric.share`: the firewall decides and records its ruling
+        either way. A refused promotion is raised, not returned as success.
+        The provider copy is unchanged; visibility lives in the ledger, which
+        every read checks.
+        """
+        from ..model import Scope
+
+        principal = self.authenticate(credential, PERM_ADMINISTER)
+        self._owned(principal, memory_id)
+        try:
+            target = Scope(scope)
+        except ValueError:
+            raise self._refuse("invalid_scope", f"unknown scope {scope!r}",
+                               "one of: " + ", ".join(s.value for s in Scope),
+                               actor=principal.agent_id) from None
+        with self._lock:
+            self._count("share", principal.agent_id)
+            ruling = self.fabric.share(memory_id, target, actor=principal.agent_id)
+            self._audit("share", principal.agent_id,
+                        {"memory_id": memory_id, "scope": target.value, "reason": reason,
+                         "decision": ruling.decision.value, "reasons": list(ruling.reasons)})
+        if not ruling.permits_sharing:
+            raise self._refuse("firewall_refused",
+                               f"the firewall ruled {ruling.decision.value}: "
+                               + ("; ".join(ruling.reasons) or "no reason given"),
+                               "gather the evidence the ruling names, or keep the narrower scope",
+                               actor=principal.agent_id)
+        return {"memory_id": memory_id, "scope": target.value,
+                "decision": ruling.decision.value, "reasons": list(ruling.reasons)}
 
     def _owned(self, principal: Principal, memory_id: str) -> None:
         state = self.fabric.state
