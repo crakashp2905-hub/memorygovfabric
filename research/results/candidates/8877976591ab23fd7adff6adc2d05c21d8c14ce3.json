@@ -1,0 +1,536 @@
+{
+  "sha": "8877976591ab23fd7adff6adc2d05c21d8c14ce3",
+  "jobs": [
+    {
+      "name": "adversarial-gate",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "agent-outcome-offline-gate",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 195,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 195,
+        "subtests_passed": 4,
+        "subtests_failed": 0,
+        "subtests_skipped": 0
+      }
+    },
+    {
+      "name": "analyze (javascript-typescript)",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "analyze (python)",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "browser",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 2,
+        "unittest_runs": 1
+      }
+    },
+    {
+      "name": "claude-contract",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 5,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 5,
+        "unittest_runs": 1
+      }
+    },
+    {
+      "name": "coverage",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 4595,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 195,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 4790,
+        "subtests_passed": 4681,
+        "subtests_failed": 0,
+        "subtests_skipped": 0
+      }
+    },
+    {
+      "name": "docker",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "document-formats",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 22,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 22,
+        "unittest_runs": 1
+      }
+    },
+    {
+      "name": "e2e",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "faults",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "framework-contracts",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 2,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 2,
+        "unittest_runs": 1
+      }
+    },
+    {
+      "name": "fresh-machine (macos-latest)",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "fresh-machine (ubuntu-latest)",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "fresh-machine (windows-latest)",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "graphiti",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 20,
+        "unittest_runs": 1
+      }
+    },
+    {
+      "name": "helm",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "helm-install",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "langchain-contract",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 11,
+        "unittest_runs": 1
+      }
+    },
+    {
+      "name": "letta",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 22,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 22,
+        "unittest_runs": 1
+      }
+    },
+    {
+      "name": "lint",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "mcp-contract",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 1,
+        "unittest_runs": 1
+      }
+    },
+    {
+      "name": "mem0",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 20,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 20,
+        "unittest_runs": 1
+      }
+    },
+    {
+      "name": "multihost (macos-latest)",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "multihost (ubuntu-latest)",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "multihost (windows-latest)",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "multihost-compose",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "mutation",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 3,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 3,
+        "unittest_runs": 1
+      }
+    },
+    {
+      "name": "package",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "passport",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 36,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 1,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 37,
+        "unittest_runs": 1
+      }
+    },
+    {
+      "name": "pdf-contract",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 11,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 11,
+        "unittest_runs": 1
+      }
+    },
+    {
+      "name": "postgres",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 4092,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 157,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 4249,
+        "unittest_runs": 2
+      }
+    },
+    {
+      "name": "qdrant",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 34,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 34,
+        "unittest_runs": 1
+      }
+    },
+    {
+      "name": "release-evidence",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "rollback",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "secrets",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "security-scan",
+      "conclusion": "success",
+      "pytest": null
+    },
+    {
+      "name": "test (macos-latest, 3.11)",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 4595,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 195,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 4790,
+        "subtests_passed": 4681,
+        "subtests_failed": 0,
+        "subtests_skipped": 0
+      }
+    },
+    {
+      "name": "test (macos-latest, 3.12)",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 4595,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 195,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 4790,
+        "subtests_passed": 4681,
+        "subtests_failed": 0,
+        "subtests_skipped": 0
+      }
+    },
+    {
+      "name": "test (macos-latest, 3.13)",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 4595,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 195,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 4790,
+        "subtests_passed": 4681,
+        "subtests_failed": 0,
+        "subtests_skipped": 0
+      }
+    },
+    {
+      "name": "test (ubuntu-latest, 3.11)",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 4595,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 195,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 4790,
+        "subtests_passed": 4681,
+        "subtests_failed": 0,
+        "subtests_skipped": 0
+      }
+    },
+    {
+      "name": "test (ubuntu-latest, 3.12)",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 4595,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 195,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 4790,
+        "subtests_passed": 4681,
+        "subtests_failed": 0,
+        "subtests_skipped": 0
+      }
+    },
+    {
+      "name": "test (ubuntu-latest, 3.13)",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 4595,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 195,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 4790,
+        "subtests_passed": 4681,
+        "subtests_failed": 0,
+        "subtests_skipped": 0
+      }
+    },
+    {
+      "name": "test (windows-latest, 3.11)",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 4590,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 200,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 4790,
+        "subtests_passed": 4681,
+        "subtests_failed": 0,
+        "subtests_skipped": 0
+      }
+    },
+    {
+      "name": "test (windows-latest, 3.12)",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 4590,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 200,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 4790,
+        "subtests_passed": 4681,
+        "subtests_failed": 0,
+        "subtests_skipped": 0
+      }
+    },
+    {
+      "name": "test (windows-latest, 3.13)",
+      "conclusion": "success",
+      "pytest": {
+        "passed": 4590,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 200,
+        "xfailed": 0,
+        "xpassed": 0,
+        "deselected": 0,
+        "collected": 4790,
+        "subtests_passed": 4681,
+        "subtests_failed": 0,
+        "subtests_skipped": 0
+      }
+    }
+  ],
+  "gates": 46,
+  "gates_passed": 46,
+  "gates_failed": [],
+  "gates_not_run": [],
+  "jobs_with_pytest": 25,
+  "jobs_without_pytest": [
+    "adversarial-gate",
+    "analyze (javascript-typescript)",
+    "analyze (python)",
+    "docker",
+    "e2e",
+    "faults",
+    "fresh-machine (macos-latest)",
+    "fresh-machine (ubuntu-latest)",
+    "fresh-machine (windows-latest)",
+    "helm",
+    "helm-install",
+    "lint",
+    "multihost (macos-latest)",
+    "multihost (ubuntu-latest)",
+    "multihost (windows-latest)",
+    "multihost-compose",
+    "package",
+    "release-evidence",
+    "rollback",
+    "secrets",
+    "security-scan"
+  ],
+  "all_gates_passed": true
+}

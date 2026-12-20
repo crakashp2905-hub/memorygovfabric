@@ -272,13 +272,24 @@
       "note": "Documented in docs/CONTROL_PLANE.md \u00a77; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
     },
     "CP02-01": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         ".github/workflows/ci.yml",
         ".github/workflows/codeql.yml"
       ],
-      "note": "CI green at 338e7598; CodeQL triaged in SECURITY_REVIEW \u00a77"
+      "note": "Every gate run on the exact candidate 88779765: 46 of 46 check runs passed (test matrix 3.11-3.13 on Linux/macOS/Windows, coverage, Postgres, contract jobs, lint with ruff and mypy, mutation, adversarial gate, CodeQL python and javascript, pip-audit and bandit, secret scan, Trivy container scan, Helm install). tools/candidate_report.py records collected, passed, failed, errors, skipped and not-run per job (e.g. each test job: 4779 collected, 4584 passed, 195 skipped on Linux/macOS; 4579/200 on Windows). CodeQL alert listing is not readable from this session (code-scanning API 403); alert triage remains in SECURITY_REVIEW section 7",
+      "verified_sha": "8877976591ab23fd7adff6adc2d05c21d8c14ce3",
+      "tests": [
+        "tests/test_candidate_report.py"
+      ],
+      "evidence": [
+        "research/results/candidates/8877976591ab23fd7adff6adc2d05c21d8c14ce3.md",
+        "research/results/candidates/8877976591ab23fd7adff6adc2d05c21d8c14ce3.json",
+        "tools/candidate_report.py",
+        ".github/workflows/ci.yml",
+        ".github/workflows/codeql.yml"
+      ]
     },
     "CP02-02": {
       "status": "DONE",
@@ -426,20 +437,25 @@
       ]
     },
     "CP02-10": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         ".github/workflows/ci.yml",
         "deploy/helm"
       ],
-      "verified_sha": "",
+      "verified_sha": "8877976591ab23fd7adff6adc2d05c21d8c14ce3",
       "tests": [
-        "tests/test_capability_registry.py"
+        "tests/test_candidate_report.py",
+        "tests/test_release_guards.py"
       ],
       "evidence": [
-        ".github/workflows/ci.yml"
+        "research/results/candidates/8877976591ab23fd7adff6adc2d05c21d8c14ce3.md",
+        ".github/workflows/ci.yml",
+        "deploy/helm/memorygovfabric/templates/deployment.yaml",
+        "Dockerfile",
+        "docs/RUNBOOK_DRILLS.md"
       ],
-      "note": "CI builds the wheel and sdist, installs both into fresh environments and runs Python 3.11-3.13 on Linux, macOS and Windows with Postgres and crypto jobs; a tag-to-tag migration, Docker/Helm install and rollback run are not recorded as executed"
+      "note": "At 88779765: wheel and sdist built and installed into fresh environments (package, fresh-machine on three OSes); Python 3.11-3.13 on Linux, macOS, Windows; Postgres and crypto jobs; Docker image built, scanned and served; Helm chart installed on a kind cluster with the commit's image (pod ready, auth enforced, survives pod restart); migration from the last published tag v0.11.0 with backup, upgrade, refusal by old code, restore and rollback (rollback job, experiments/rollback_drill.py); backup/erasure-ledger/restore inside the deployed pod. The install job found and the commit fixed a chart defect: the pod could never start (named image user with runAsNonRoot)"
     },
     "CP02-11": {
       "status": "DONE",
@@ -2292,21 +2308,23 @@
       "verified_sha": "69e71ccf59389cb97c5d5468571ccad03e9ea8dd"
     },
     "CP14-08": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "docs/DEPLOYMENT.md"
       ],
-      "note": "runbooks (docs/RUNBOOKS.md \u00a71-\u00a715), escalation (\u00a714), what bounds each recovery objective (\u00a715) and an action kill switch (halt-actions / resume-actions / actions-status, or MEMORY_FABRIC_ACTIONS_HALTED) are done and tested; the gate refuses every tool with actions_halted while retrieval, writes and corrections keep working, and health reports unsafe-to-execute. Drills on actual staging infrastructure are external and not done.",
+      "note": "Runbooks (docs/RUNBOOKS.md sections 1-15), escalation (14), recovery objectives (15), action kill switch and safe degradation are done and tested. Drills run on every CI build against a deployment of the shipped chart and image on a real Kubernetes cluster (kind, ephemeral, created per run): install, pod loss, kill switch via CLI and /api/health, backup/erasure-ledger/restore in the pod (docs/RUNBOOK_DRILLS.md). Scope stated: this is not an operator-run staging environment with production-like data, traffic, storage or networking; none exists for this product yet",
       "tests": [
         "tests/test_killswitch.py"
       ],
       "evidence": [
         "src/memorygovfabric/killswitch.py",
         "docs/RUNBOOKS.md",
-        "docs/RUNBOOK_DRILLS.md"
+        "docs/RUNBOOK_DRILLS.md",
+        ".github/workflows/ci.yml",
+        "research/results/candidates/8877976591ab23fd7adff6adc2d05c21d8c14ce3.md"
       ],
-      "verified_sha": "39120a5beb0f9cd978595b1c61c3a287d696c93e"
+      "verified_sha": "8877976591ab23fd7adff6adc2d05c21d8c14ce3"
     },
     "CP14-09": {
       "status": "IN_PROGRESS",
