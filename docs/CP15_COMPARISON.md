@@ -62,7 +62,33 @@ dev and a held-out split.
 - The shortfall is diagnosed in the result. It comes from lexical identifier spelling
   and a write-time outlier hold, not from withdrawal propagation.
 
+## On a real provider, with MemoryGovFabric in front of it (CP15 v3)
+
+Registered in `research/prereg/cp15-v3-real-provider.md` before any run. Result:
+[`research/results/cp15-v3.md`](../research/results/cp15-v3.md). This is v2's world,
+unchanged, on a real **Qdrant 1.15.1** server. Every arm stores into and searches the
+same server with the same embedder and k, so the arms differ only in governance:
+
+- plain Qdrant;
+- Qdrant's own delete-by-id;
+- the hand-written rule, run over Qdrant scroll;
+- the **MemoryGovFabric gateway in `enforce` mode** over the same Qdrant;
+- an oracle.
+
+The results:
+
+- On dev, the hand-written rule reaches the oracle again, at 0.885. The headroom is
+  **0.000**, so abandonment rule 1 applied. **No Fabric claim is made.**
+- On held-out, the gateway scores 0.881, equal to the oracle and to the hand-written
+  rule. That is +0.210 over Qdrant's native delete [0.200, 0.219] and +0.477 over plain
+  Qdrant. Its false-block rate is 0.004, within the gate. It costs about 29 ms more per
+  episode.
+- Building it found two gateway gaps, both now fixed:
+  - a write was private to its writer and could not be shared (`share`);
+  - `correct` could not state its basis.
+
 ## What is not covered
 
-The provider-plus-Fabric arm, a real provider and real traffic, and recovery latency
-(measured separately in CP15-09) are not in either experiment.
+Real traffic, other providers as comparison arms (Mem0, Letta and Graphiti are
+qualified separately in CI), and trained embedders. Recovery latency is measured
+separately in CP15-09.

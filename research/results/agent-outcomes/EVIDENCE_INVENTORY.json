@@ -93,7 +93,7 @@
  "result_status_counts": {
   "LEGACY_UNVERIFIED": 188,
   "PROMOTED": 5,
-  "RECORDED_WITH_COMMIT": 154
+  "RECORDED_WITH_COMMIT": 155
  },
  "results": [
   {
@@ -492,6 +492,18 @@
   {
    "file": "research/results/cp15-v3-baselines.json",
    "git_sha": "eee46100c0247ce8496b741ef2c7c16c554f4a01",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/cp15-v3-confirm.json",
+   "git_sha": "7f7a52afbaaf236a2b8c18cc3f00decf7f311442",
    "missing": [
     "dataset_digest",
     "model_id",

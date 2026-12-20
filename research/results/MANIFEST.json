@@ -1,19 +1,19 @@
 {
  "generated_by": "tools/results_manifest.py",
- "results": 347,
+ "results": 348,
  "missing_field_counts": {
   "git_sha": 188,
-  "prereg": 187,
-  "dataset_digest": 342,
-  "model_id": 308,
-  "prompt_hash": 347,
+  "prereg": 188,
+  "dataset_digest": 343,
+  "model_id": 309,
+  "prompt_hash": 348,
   "seed": 246,
-  "cost": 321,
-  "verdict": 262
+  "cost": 322,
+  "verdict": 263
  },
  "population_counts": {
   "synthetic_scripted": 15,
-  "unclassified": 332
+  "unclassified": 333
  },
  "rows": [
   {
@@ -802,6 +802,35 @@
     20262003,
     20262004,
     20262005
+   ],
+   "config": null,
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp15-v3-confirm",
+   "file": "research/results/cp15-v3-confirm.json",
+   "file_sha256": "ae4a913c61fdf796245b6976611c34732c4fac80e3b8fcbb8c97fa218b97e1b2",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "7f7a52afbaaf236a2b8c18cc3f00decf7f311442",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": [
+    20262101,
+    20262102,
+    20262103,
+    20262104,
+    20262105,
+    20262106,
+    20262107,
+    20262108,
+    20262109,
+    20262110
    ],
    "config": null,
    "cost": null,

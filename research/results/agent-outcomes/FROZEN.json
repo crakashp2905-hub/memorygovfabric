@@ -90,6 +90,27 @@
    "path": "research/results/cp15-v2-protocol.json",
    "producer": "python -m experiments.cp15_v2 freeze",
    "sha256": "03777692982380c2cdb2db4a391ad333abacfe0f4944d07010904a49fd62032c"
+  },
+  {
+   "commit": "eee46100c0247ce8496b741ef2c7c16c554f4a01",
+   "history": [],
+   "path": "research/results/cp15-v3-baselines.json",
+   "producer": "python -m experiments.cp15_v3 baselines --write --qdrant-url URL",
+   "sha256": "9849c0bf4c16260d44cc55aa7ab4a7f02561c6f4debbf9c052f6c73c6f51a81a"
+  },
+  {
+   "commit": "7f7a52afbaaf236a2b8c18cc3f00decf7f311442",
+   "history": [],
+   "path": "research/results/cp15-v3-confirm.json",
+   "producer": "python -m experiments.cp15_v3 confirm --write --qdrant-url URL",
+   "sha256": "ae4a913c61fdf796245b6976611c34732c4fac80e3b8fcbb8c97fa218b97e1b2"
+  },
+  {
+   "commit": "3fd0a209babcae6cdbaf9114f1337417069bbca4",
+   "history": [],
+   "path": "research/results/cp15-v3-protocol.json",
+   "producer": "python -m experiments.cp15_v3 freeze",
+   "sha256": "621904c069959a16abc94e593c3f7a16d3cedbef8319cd528fdf059df44cdb32"
   }
  ],
  "schema_id": "memory-fabric.frozen-results.v1"
