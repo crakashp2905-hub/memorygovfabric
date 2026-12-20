@@ -190,7 +190,7 @@
       "tests": [
         "tests/test_control_plane_paths.py"
       ],
-      "note": "Documented in docs/CONTROL_PLANE.md \u00a70; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
+      "note": "Documented in docs/CONTROL_PLANE.md §0; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
     },
     "CP01-04": {
       "status": "DONE",
@@ -205,7 +205,7 @@
       "tests": [
         "tests/test_control_plane_paths.py"
       ],
-      "note": "Documented in docs/CONTROL_PLANE.md \u00a71; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
+      "note": "Documented in docs/CONTROL_PLANE.md §1; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
     },
     "CP01-05": {
       "status": "DONE",
@@ -221,7 +221,7 @@
       "tests": [
         "tests/test_control_plane_paths.py"
       ],
-      "note": "Documented in docs/CONTROL_PLANE.md \u00a72; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
+      "note": "Documented in docs/CONTROL_PLANE.md §2; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
     },
     "CP01-06": {
       "status": "DONE",
@@ -237,7 +237,7 @@
       "tests": [
         "tests/test_control_plane_paths.py"
       ],
-      "note": "Documented in docs/CONTROL_PLANE.md \u00a73; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
+      "note": "Documented in docs/CONTROL_PLANE.md §3; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
     },
     "CP01-07": {
       "status": "DONE",
@@ -250,7 +250,7 @@
       "tests": [
         "tests/test_gateway.py"
       ],
-      "note": "Documented in docs/CONTROL_PLANE.md \u00a74; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
+      "note": "Documented in docs/CONTROL_PLANE.md §4; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
     },
     "CP01-08": {
       "status": "DONE",
@@ -266,7 +266,7 @@
       "tests": [
         "tests/test_gateway.py"
       ],
-      "note": "Documented in docs/CONTROL_PLANE.md \u00a75; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
+      "note": "Documented in docs/CONTROL_PLANE.md §5; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
     },
     "CP01-09": {
       "status": "DONE",
@@ -281,7 +281,7 @@
       "tests": [
         "tests/test_gateway.py"
       ],
-      "note": "Documented in docs/CONTROL_PLANE.md \u00a76; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
+      "note": "Documented in docs/CONTROL_PLANE.md §6; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
     },
     "CP01-10": {
       "status": "DONE",
@@ -297,7 +297,7 @@
       "tests": [
         "tests/test_control_plane_paths.py"
       ],
-      "note": "Documented in docs/CONTROL_PLANE.md \u00a77; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
+      "note": "Documented in docs/CONTROL_PLANE.md §7; surfaces, modules and the archive boundary are asserted by tests/test_control_plane_paths.py. CI green at this sha."
     },
     "CP02-01": {
       "status": "DONE",
@@ -449,20 +449,26 @@
       "note": "Tenant binding (wrong tenant refused, foreign ids opaque), least privilege by role, revocation at the next call and during an action retry, key rotation and drill, per-tenant file and key isolation, and fail-closed protected actions are each tested. CI green on all 43 jobs at this sha; tests unchanged since."
     },
     "CP02-09": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "docs/AGENT_SCALE_BENCHMARK.md"
       ],
-      "note": "Authenticated HTTP capacity measured at commit 3f0302d9: one agent-api process, 1 to 200 concurrent agents, three trials each, no lost operations (21,660 of 21,660), about 340 ops/s and a p99 of seconds above the 32-request admission limit; the bottleneck (one CPU-bound core and a per-process fabric lock; claim re-parsing was 94% of server CPU) was found and the parse memoised. Not done: this is a 4-CPU build host, not a named supported deployment profile; the 200-agent trials overlapped with other work on the machine; the record-count axis (10k to 1M) is not covered; the run is not pre-registered; CP15-09 (research/results/cp15-09-performance.md) measured the same server at 10k/100k/1M records: it meets its registered budgets at 10k, at 100k up to 10 clients, and not at 1M; the open bottlenecks are the per-process lock, lexical scoring and the background manager cycle held under the lock",
+      "note": "Re-run under a second registration (research/prereg/cp15-09-performance-v2.md, budgets unchanged from v1) at d2b33e08 on the registered profile container-4cpu-16g, nothing else running: every cell and every size-level check passes at 10k, 100k and 1M records with 1, 10 and 50 authenticated clients (0 lost operations; 188-491 ops/s; worst p99 1,480 ms at 50 clients against 5,000 ms; 1M RSS 68.5% of RAM, recovery 210 s). Bottlenecks resolved first rather than equating single-store throughput with capacity: the manager cycle held the store lock for its whole length (e99eded9, now per task, health checks on a 600 s cadence) and lexical search scored every document containing a common term (59d8b7e8, now shortest-first with an exact early stop). The remaining limit is stated in the result: one lock per process, so throughput does not grow past 10 clients. Verified at 60ef65ae, all 46 CI jobs green",
       "tests": [
+        "tests/test_lexical_pruning.py",
+        "tests/test_manager_lock_and_cadence.py",
         "tests/test_p12b_api_load.py"
       ],
       "evidence": [
-        "research/results/cp02-09-api-load.md",
+        "research/prereg/cp15-09-performance-v2.md",
         "research/results/cp02-09-api-load.json",
+        "research/results/cp02-09-api-load.md",
+        "research/results/cp15-09-performance-v2.json",
+        "research/results/cp15-09-performance-v2.md",
         "research/results/cp15-09-performance.md"
-      ]
+      ],
+      "verified_sha": "60ef65ae67cc37cbe0ae1ae78590d876e1ae5d70"
     },
     "CP02-10": {
       "status": "DONE",

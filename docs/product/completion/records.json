@@ -513,20 +513,25 @@
     {
       "id": "CP02-09",
       "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "prerequisites": [],
       "evidence": [
-        "research/results/cp02-09-api-load.md",
+        "research/prereg/cp15-09-performance-v2.md",
         "research/results/cp02-09-api-load.json",
+        "research/results/cp02-09-api-load.md",
+        "research/results/cp15-09-performance-v2.json",
+        "research/results/cp15-09-performance-v2.md",
         "research/results/cp15-09-performance.md"
       ],
       "tests": [
+        "tests/test_lexical_pruning.py",
+        "tests/test_manager_lock_and_cadence.py",
         "tests/test_p12b_api_load.py"
       ],
-      "command": "python -m pytest -q tests/test_p12b_api_load.py",
-      "verified_sha": null,
-      "environment": null,
-      "result": "open: Authenticated HTTP capacity measured at commit 3f0302d9: one agent-api process, 1 to 200 concurrent agents, three trials each, no lost operations (21,660 of 21,660), about 340 ops/s and a p99 of seconds above the 32-request admission limit; the bottleneck (one CPU-bound core and a per-process fabric lock; claim re-parsing was 94% of server CPU) was found and the parse memoised. Not done: this is a 4-CPU build host, not a named supported deployment profile; the 200-agent trials overlapped with other work on the machine; the record-count axis (10k to 1M) is not covered; the run is not pre-registered; CP15-09 (research/results/cp15-09-performance.md) measured the same server at 10k/100k/1M records: it meets its registered budgets at 10k, at 100k up to 10 clients, and not at 1M; the open bottlenecks are the per-process lock, lexical scoring and the background manager cycle held under the lock",
+      "command": "python -m pytest -q tests/test_lexical_pruning.py tests/test_manager_lock_and_cadence.py tests/test_p12b_api_load.py",
+      "verified_sha": "60ef65ae67cc37cbe0ae1ae78590d876e1ae5d70",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at 60ef65ae67, the commit recorded as verifying it",
       "blocker": null
     },
     {
