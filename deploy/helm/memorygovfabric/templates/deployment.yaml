@@ -14,7 +14,10 @@ spec:
     metadata:
       labels: {{- include "memory-fabric.labels" . | nindent 8 }}
     spec:
-      securityContext: {runAsNonRoot: true, fsGroup: 10001}
+      # Numeric user and group, so runAsNonRoot can be verified whatever the
+      # image declares; it refused to start the pod when the image named its
+      # user instead of numbering it.
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001}
       initContainers:
         - name: mode
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"

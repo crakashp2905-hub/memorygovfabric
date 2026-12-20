@@ -21,6 +21,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   or 403 is now answered after its body has been read. Before, a refusal sent
   with the body unread was a connection reset on Windows.
 
+### Fixed (deployment)
+
+- **The Helm chart starts its pod.** The image named its user (`USER fabric`)
+  and the chart set `runAsNonRoot`, which Kubernetes can only verify for a
+  numeric user, so every pod failed with `CreateContainerConfigError`. The
+  image now runs as `10001:10001`, and the chart sets `runAsUser` and
+  `runAsGroup` to 10001 as well. Found by a new CI job that installs the
+  chart on a kind cluster.
+
 ### Fixed (copies)
 
 - **A copy is recognised when memories carry context.** The copy index stored

@@ -34,10 +34,13 @@ ENV MEMORY_FABRIC_DB=/data/store.db \
 
 # Not root: the process only ever needs to read its own package and write one
 # directory, and a governance layer that runs as root is a poor advertisement.
-RUN useradd --create-home --uid 10001 fabric \
-    && mkdir -p /data /keys && chown fabric /data /keys && chmod 700 /keys
+RUN groupadd --gid 10001 fabric && useradd --create-home --uid 10001 --gid 10001 fabric \
+    && mkdir -p /data /keys && chown 10001:10001 /data /keys && chmod 700 /keys
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
-USER fabric
+# Numeric, not the name: Kubernetes' runAsNonRoot can only verify a numeric
+# user, and refuses to start a container whose image names one (found by the
+# chart's install check in CI).
+USER 10001:10001
 
 EXPOSE 8765
 
