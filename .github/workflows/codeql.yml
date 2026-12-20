@@ -4,7 +4,9 @@ name: CodeQL
 # Results appear under the repository's Security tab.
 on:
   push:
-    branches: ["main"]
+    # Release candidates are built on claude/* branches before they reach
+    # main; the release gate needs CodeQL on that exact commit.
+    branches: ["main", "claude/**"]
   pull_request:
     branches: ["main"]
   schedule:

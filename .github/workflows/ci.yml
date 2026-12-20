@@ -780,6 +780,41 @@ jobs:
           after=$(count)
           echo "memories before=$before after=$after"
           test "$before" -gt 0 && test "$before" = "$after"
+      - name: Staging drill - action kill switch on the running deployment
+        run: |
+          pod=$(kubectl get pod -l app.kubernetes.io/instance=t -o jsonpath='{.items[0].metadata.name}')
+          mf() { kubectl exec "$pod" -c dashboard -- memorygovfabric --db /data/store.db "$@"; }
+          health() {
+            kubectl port-forward svc/t-memorygovfabric 8765:8765 > /tmp/pf.log 2>&1 &
+            pf=$!
+            for i in $(seq 1 30); do
+              curl -fsS -H "Authorization: Bearer ci-token" http://127.0.0.1:8765/api/health -o /tmp/h.json && break
+              sleep 1
+            done
+            kill $pf || true; wait $pf 2>/dev/null || true
+            cat /tmp/h.json; echo
+          }
+          mf halt-actions --reason "staging drill" --actor ci
+          set +e; mf actions-status; code=$?; set -e
+          test "$code" = 3 || { echo "expected exit 3 while halted, got $code"; exit 1; }
+          health
+          python3 -c "import json; h=json.load(open('/tmp/h.json')); assert 'actions_halted' in h['reason_codes'] and h['actions_allowed_by_health'] is False, h"
+          mf resume-actions
+          mf actions-status
+          health
+          python3 -c "import json; h=json.load(open('/tmp/h.json')); assert 'actions_halted' not in h['reason_codes'], h"
+      - name: Staging drill - backup, erasure ledger and restore inside the cluster
+        run: |
+          pod=$(kubectl get pod -l app.kubernetes.io/instance=t -o jsonpath='{.items[0].metadata.name}')
+          ex() { kubectl exec "$pod" -c dashboard -- "$@"; }
+          ex memorygovfabric --db /data/store.db backup /data/drill.bak --with-keys
+          ex memorygovfabric --db /data/store.db export-erasure-ledger /data/drill.erasures.json
+          ex memorygovfabric restore /data/drill.bak /data/restored --erasure-ledger /data/drill.erasures.json
+          ex memorygovfabric --db /data/restored/store.db --keys /data/restored/keys doctor
+          src=$(ex memorygovfabric --db /data/store.db --json overview | python3 -c "import json,sys; print(json.load(sys.stdin)['total_memories'])")
+          dst=$(ex memorygovfabric --db /data/restored/store.db --keys /data/restored/keys --json overview | python3 -c "import json,sys; print(json.load(sys.stdin)['total_memories'])")
+          echo "memories source=$src restored=$dst"
+          test "$src" -gt 0 && test "$src" = "$dst"
       - name: Diagnostics on failure
         if: failure()
         run: |
