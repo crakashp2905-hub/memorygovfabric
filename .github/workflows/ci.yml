@@ -149,6 +149,27 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker build -t memorygovfabric:ci .
 
+      - name: Container scan (Trivy, full report kept)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: memorygovfabric:ci
+          format: json
+          output: trivy-image.json
+          exit-code: "0"
+      - name: Container scan gate (no fixable critical finding)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: memorygovfabric:ci
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          skip-setup-trivy: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: container-scan-${{ github.sha }}
+          path: trivy-image.json
+
       - name: Container serves the dashboard over the published port
         env:
           # Supplied rather than scraped from the startup banner, which is also

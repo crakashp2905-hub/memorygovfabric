@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "3a5b516528403765529c371ef038f2cb006a780d",
+    "commit": "000bb8eacc2bc308652b789d539caa500cac98e5",
     "dirty": true
   },
   "summary": {
@@ -303,7 +303,7 @@
         "tests/test_status_at_head.py": "596b5b0045833d4de2342fea3e917bd74a3844761b67524b35659cb4efcad781",
         "tests/test_suite_hygiene.py": "6e32d4093c06e9e7dfd242c04704abf72851580642207cd309c068d6f469b0a2",
         "tests/test_capability_registry.py": "4019aae182aa218c64ab7cdb4f315e4224761e9a7f1e6a1f48a763d2be3915a2",
-        ".github/workflows/ci.yml": "280b00634b32df0d25a126cd3c82bcfe1c81101e2c4c4d7e8a3d2193a7fc8b12",
+        ".github/workflows/ci.yml": "2e74d428699c6df3877e784271366f32721c6ebcce619d72240600d764016e89",
         "research/results/e1-10-generated-status.json": "4bbbe9314be24195cf473396bf7cd873c1f2268ae5ea2f440acdd7bcb9ceb570",
         "research/results/e1-10-generated-status.txt": "0d9fc0283dfbfdf975853265e25bbb615a9cc8b170fb717a4bb978a2c1dcd83b"
       },
@@ -6226,7 +6226,7 @@
       "evidence_digests": {
         "tools/audit_package_assets.py": "0834e1dc2ad0e612409dd171cd60fb94feda9529f43648a2c8866e1daa3ab25a",
         "tests/test_package_asset_audit.py": "6d063b9bfc6d5dac2b241b256ce7cd59173c42f6f8b70364a02c955e437aeadf",
-        ".github/workflows/ci.yml": "280b00634b32df0d25a126cd3c82bcfe1c81101e2c4c4d7e8a3d2193a7fc8b12",
+        ".github/workflows/ci.yml": "2e74d428699c6df3877e784271366f32721c6ebcce619d72240600d764016e89",
         ".github/workflows/release.yml": "b99e777741f3e0a3b84b269ea651ace0e52654e65d07d23d74b5c50a520e309a",
         ".github/workflows/publish-pypi.yml": "c8414101cce3a5037f814619984d663a617993010a270dc0dc55063be38f4759",
         "research/results/h5-04-package-asset-audit.json": "c3e3f671b1269a6c83b8eda0110e437c7ce97a6ecad05ee127b47f5e07f79d31",
@@ -6315,7 +6315,7 @@
         "tests/data/code_mode_malicious_plans.json": "b69b192f705605dab3170c656f62ecf05324ff5b3b15e21b32af0b616a6ba707",
         "tools/fuzz_security_boundaries.py": "980dd083cd863d9c0e68061c94aa1af626bde0f6812017a61aeec925b1328353",
         "tests/test_security_fuzz.py": "6b2defcb703974cbcea1ec88482e840e12910b09918693328594a31d2bde6017",
-        ".github/workflows/ci.yml": "280b00634b32df0d25a126cd3c82bcfe1c81101e2c4c4d7e8a3d2193a7fc8b12",
+        ".github/workflows/ci.yml": "2e74d428699c6df3877e784271366f32721c6ebcce619d72240600d764016e89",
         "research/results/h5-07-security-fuzz.json": "ea91584af49295e88c2f2d263aac468a37b9e47353022224ec8692facdc39afe",
         "research/results/h5-07-security-fuzz-tests.xml": "b90891d538af5d6f16624a36f79cc721c7350e1ca93c09b25a22a9e787bdac55"
       },
@@ -6344,7 +6344,7 @@
       "evidence_digests": {
         "tests/test_agent_api_rate_limit.py": "6ceffd275ac3e09d350bb3ce7411d4f40a01541a8cf2ccd58564619e967cf761",
         "tools/rate_limit_qualification.py": "13bfba7effba910881b92603b69aa08172b86a67d24eaeb8409a3f4a5ccb2a04",
-        ".github/workflows/ci.yml": "280b00634b32df0d25a126cd3c82bcfe1c81101e2c4c4d7e8a3d2193a7fc8b12",
+        ".github/workflows/ci.yml": "2e74d428699c6df3877e784271366f32721c6ebcce619d72240600d764016e89",
         "research/results/h5-08-rate-limit-qualification.json": "d7fd1bfbeee4742c4a71faba54c936434f5d3825d2ea193989d949614089d360",
         "research/results/h5-08-rate-limit-tests.xml": "e6cd7fe4bb858f12367d76c59ffadfdcefe3961157061bce8ecc3adb73f31595"
       },
@@ -6375,7 +6375,7 @@
         "tools/audit_production_defaults.py": "98a2d0974548ef43960ec167ae034690a895535c0a6ec01dda800350165134bd",
         "tests/data/default_features.json": "b058343380ee63bef9729e4cef58f578923f708c9178a94d9d76d1f363bf7705",
         "tests/test_presets.py": "208b8d4a4383b27e555ee72b27943296cce9990ca29065810eb798c3c22fa02f",
-        ".github/workflows/ci.yml": "280b00634b32df0d25a126cd3c82bcfe1c81101e2c4c4d7e8a3d2193a7fc8b12",
+        ".github/workflows/ci.yml": "2e74d428699c6df3877e784271366f32721c6ebcce619d72240600d764016e89",
         "research/results/h5-09-production-defaults.json": "111d68367caa19615ea163dc4948d936e578daeb1aacba419453b751f9aab4ff"
       },
       "evidence_issues": {},
@@ -6625,7 +6625,7 @@
         "tests/test_connect.py": "0e27e056e0600c34462882ee3eb61bf5e5f7ec5d5030648c547393f9a59844a8",
         "tests/test_portable_paths.py": "9d8d409c701bf3b3278d2386a1be078913e033176d04a156140825ebd44e5768",
         "tests/test_first_run.py": "70b3271acb37e158e24749e6c7e6cf417bcce81c96b9faa8c901b188fda08a6b",
-        ".github/workflows/ci.yml": "280b00634b32df0d25a126cd3c82bcfe1c81101e2c4c4d7e8a3d2193a7fc8b12",
+        ".github/workflows/ci.yml": "2e74d428699c6df3877e784271366f32721c6ebcce619d72240600d764016e89",
         "research/results/p1-06-portable-paths.json": "c76e51d00fe306650fdde985b0b84e6538136a3448bb215a1152b17f1f258a6e",
         "research/results/p1-06-portable-paths.txt": "ac97056f61c835ffd2f682535ecab934e8fbf6e5cb3626b8ac71371a6413b75c"
       },
