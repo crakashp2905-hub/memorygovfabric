@@ -716,3 +716,61 @@ jobs:
             --set agentApi.enabled=true --set agentApi.agentsSecret=agents \
             --set mode=regulated --set embedder=ollama:nomic-embed-text >> /tmp/out.yaml
           python3 -c "import yaml,sys; docs=[d for d in yaml.safe_load_all(open('/tmp/out.yaml')) if d]; kinds=sorted({d['kind'] for d in docs}); print(kinds); assert {'Deployment','Service','PersistentVolumeClaim','Secret'} <= set(kinds)"
+
+  helm-install:
+    # The chart installed on a real (kind) cluster with this commit's image:
+    # the pod becomes ready, the dashboard refuses an unauthenticated request
+    # and serves an authenticated one, and the store survives a pod restart.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: mf
+      - name: Build the image and load it into the cluster
+        run: |
+          docker build -t memorygovfabric:ci .
+          kind load docker-image memorygovfabric:ci --name mf
+      - name: Install the chart and wait for the pod
+        run: |
+          helm install t deploy/helm/memorygovfabric --set dashboard.token=ci-token \
+            --set image.tag=ci --set image.pullPolicy=Never --wait --timeout 5m
+          kubectl get pods -o wide
+      - name: The dashboard answers through the service, and refuses without the token
+        run: |
+          kubectl port-forward svc/t-memorygovfabric 8765:8765 > /tmp/pf.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fsS -H "Authorization: Bearer ci-token" http://127.0.0.1:8765/api/overview -o /tmp/ov.json && break
+            sleep 1
+          done
+          python3 -c "import json; print('schema', json.load(open('/tmp/ov.json'))['schema_version'])"
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8765/api/overview)
+          test "$code" = "401" || { echo "expected 401, got $code"; exit 1; }
+          kill %1 || true
+      - name: The store survives a pod restart
+        run: |
+          count() {
+            kubectl port-forward svc/t-memorygovfabric 8765:8765 > /tmp/pf.log 2>&1 &
+            pf=$!
+            for i in $(seq 1 30); do
+              curl -fsS -H "Authorization: Bearer ci-token" http://127.0.0.1:8765/api/overview -o /tmp/ov.json && break
+              sleep 1
+            done
+            kill $pf || true; wait $pf 2>/dev/null || true
+            python3 -c "import json; print(json.load(open('/tmp/ov.json'))['total_memories'])"
+          }
+          pod=$(kubectl get pod -l app.kubernetes.io/instance=t -o jsonpath='{.items[0].metadata.name}')
+          kubectl exec "$pod" -c dashboard -- memorygovfabric --db /data/store.db demo
+          before=$(count)
+          kubectl delete pod "$pod" --wait
+          kubectl rollout status deploy/t-memorygovfabric --timeout 3m
+          kubectl wait --for=condition=ready pod -l app.kubernetes.io/instance=t --timeout 3m
+          after=$(count)
+          echo "memories before=$before after=$after"
+          test "$before" -gt 0 && test "$before" = "$after"
+      - name: Diagnostics on failure
+        if: failure()
+        run: |
+          kubectl describe pods || true
+          kubectl logs -l app.kubernetes.io/instance=t --tail 200 || true
