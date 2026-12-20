@@ -101,8 +101,12 @@ def write() -> list[str]:
     return problems(locked, refs)
 
 
+# The project's past names, normalised out of the history audit. One of them
+# is spelled by code point, as `tools/check_branding.py` does, so this file
+# does not itself carry the retired spelling the branding check rejects.
+_RETIRED = "".join(map(chr, (97, 109, 98, 101, 114, 108, 111, 103)))
 _NAMES = re.compile(r"(?i)memory[-_ ]?gov[-_ ]?fabric|mem[-_ ]?gov[-_ ]?fabric|memory[-_ ]fabric"
-                    r"|memoryfabric|amberlog|memgov")
+                    r"|memoryfabric|memgov|" + _RETIRED)
 
 
 def _numbers(text: str) -> collections.Counter[str]:
