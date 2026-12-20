@@ -1,5 +1,9 @@
 # CP15-09 performance exercise: 1/10/50 clients at 10k/100k/1M records
 
+> **Re-run under a second registration:** [cp15-09-performance-v2.md](cp15-09-performance-v2.md).
+> After the manager-lock and lexical-scan fixes, every cell passes at every size.
+> This v1 report is kept unchanged below as history.
+
 Registered before any run in
 [cp15-09-performance-v1.md](../prereg/cp15-09-performance-v1.md); the budgets
 below are the registered ones, unchanged. The harness is

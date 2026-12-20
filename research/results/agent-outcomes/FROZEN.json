@@ -50,6 +50,13 @@
    "sha256": "be07c8fabef3a8399c93e40fe0ef5570336ef37d62bf0b6484629a6ee63a9943"
   },
   {
+   "commit": "d2b33e08d3e235186083051e0a5fde87fe33799f",
+   "history": [],
+   "path": "research/results/cp15-09-performance-v2.json",
+   "producer": "python -m experiments.cp15_09_perf --registration research/prereg/cp15-09-performance-v2.md --out research/results/cp15-09-performance-v2.json",
+   "sha256": "f129cac8c0e660588c1f32ee5628f7ac46da513cea2e0e4652368aaa74a0ecfa"
+  },
+  {
    "commit": "4f4f3979a6098e4975600c3d1b1109a2cc46960e",
    "history": [],
    "path": "research/results/cp15-09-performance.json",

@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "59d8b7e8fba753d7eb19c186a68f777e5ece8727",
+    "commit": "c95741f37b9e720436f924a84dfc1ee7f84d43f9",
     "dirty": true
   },
   "summary": {
@@ -1532,7 +1532,7 @@
         "benchmarks/scoreboard.py": "c0e2279fbcd3113ff7bf0d268a12dae17ce959191a69917fb9aad65ab7325c71",
         "tests/test_status_at_head.py": "596b5b0045833d4de2342fea3e917bd74a3844761b67524b35659cb4efcad781",
         "tests/test_benchmarks.py": "83a2538d988fec3cf5d6d3da4121c1e6f5c0798564e538b13215c22756a6170e",
-        "research/results/MANIFEST.json": "149677fc2071cbef2cb4920786162346e792ad08e09cb6d514893274b0b95194",
+        "research/results/MANIFEST.json": "b86f0e76036e29e8e538187ef5cb4bab6419f085ab754381a358d58d2197497b",
         "docs/research/results/BENCHMARK_SCOREBOARD.md": "c22efaffd0430abfaa8299916e260a1d051c02ef4b225213fa9219304d5c2c8b",
         "research/results/r1-population-separation-tests.xml": "d8ca2e2719072d338a0ceffbc39ce6da6379c962c0c3683269ac2ac4800b4800"
       },
