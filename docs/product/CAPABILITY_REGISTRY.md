@@ -256,8 +256,8 @@ Generated from `product/capabilities.json` by `tools/gen_capabilities.py`; do no
 
 - **Surfaces:** sdk: `policy_code.PolicyRegistry`, cli: `policy`, dashboard: `policies`
 - **Code:** `src/memorygovfabric/policy_code.py`, `src/memorygovfabric/policy_cli.py`
-- **Tests:** `tests/test_policy_code.py`
-- **Limitation:** The dashboard view is read-only; proposing, approving and rolling back are CLI/SDK operations.
+- **Tests:** `tests/test_policy_code.py`, `tests/test_policy_editor.py`
+- **Limitation:** The dashboard drafts and checks bundles (a dry run on the registry opened read-only) but does not write; proposing, approving and rolling back are CLI/SDK operations.
 - **Limitation:** Requirement graphs and claim predicates are not expressible in policy/1; tools that use them stay configured in code.
 - **Limitation:** The registry is one SQLite file per host; there is no replication between hosts, and the signing key is the host's to protect.
 - **Limitation:** Simulation replays recorded decisions against the store as it is now; it cannot know whether an approval or grant would have been supplied, and reports those cases separately.

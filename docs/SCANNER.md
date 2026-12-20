@@ -41,6 +41,16 @@ Table and column names are checked as identifiers before any query is built. A n
 
 The scanner fingerprints the source before and after it reads. If the fingerprint changed, the scan is marked `failed`, because the source changed under the scan. This is a tripwire: it proves the source did not change during the scan, and that is all it proves. The scanner never asks for write access.
 
+### Tenant-scoped scans need a confining credential
+
+A scan with `--tenant` must read through a credential that can only see that
+tenant. PostgreSQL can show one, as below. A file (`jsonl`, `sqlite`,
+`native`) cannot: whoever can open it reads every tenant, and a tenant filter
+in the scanner is not a boundary. So `--tenant` on a file is refused unless you
+pass `--allow-unscoped-credential`. The report then records the accepted risk
+in `source.notes`. To scan one tenant of a file without accepting it, export
+that tenant's records alone and scan the export.
+
 ### Credentials (PostgreSQL)
 
 The scanner checks the database role before it reads a row, and refuses two kinds of credential unless you accept the risk with a flag:

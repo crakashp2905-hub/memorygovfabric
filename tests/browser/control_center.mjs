@@ -93,6 +93,19 @@ try {
   const strip = await page.textContent("#status-strip");
   check(/gateway:\s*not configured/.test(strip), `status strip says: ${strip}`);
 
+  // 6b. The policy editor drafts and checks without writing: load a template,
+  //     break it, and see the refusal; restore it and see it validate.
+  await page.click('#nav button[data-tab="policies"]');
+  await page.click("#policy-editor summary");
+  await page.click("#policy-load-template");
+  await page.waitForFunction(() => document.getElementById("policy-draft").value.includes("team-preset"));
+  await page.click("#policy-check");
+  await page.waitForSelector("#policy-draft-result .card");
+  check(/team-preset/.test(await page.textContent("#policy-draft-result")), "a valid draft is not shown as valid");
+  await page.fill("#policy-draft", '{"schema": "nope"}');
+  await page.click("#policy-check");
+  await page.waitForFunction(() => /refused/.test(document.getElementById("policy-draft-result").textContent));
+
   // 7. Responsive: at phone width nothing scrolls sideways.
   await page.setViewportSize({ width: 375, height: 800 });
   for (const tab of ["start", "incidents", "audit", "memories"]) {

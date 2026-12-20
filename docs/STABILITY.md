@@ -77,7 +77,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memorygovfabric.txn`
 - `memorygovfabric.vectors`
 
-## Beta (101)
+## Beta (103)
 
 - `memorygovfabric.action_receipt`
 - `memorygovfabric.actions`
@@ -124,6 +124,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memorygovfabric.integrations.__init__`
 - `memorygovfabric.integrations.langchain`
 - `memorygovfabric.integrations.tools`
+- `memorygovfabric.killswitch`
 - `memorygovfabric.knowledge_compiler`
 - `memorygovfabric.lifecycle`
 - `memorygovfabric.limits`
@@ -142,6 +143,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memorygovfabric.observability.logs`
 - `memorygovfabric.observability.metrics`
 - `memorygovfabric.observability.outcomes`
+- `memorygovfabric.observability.roles`
 - `memorygovfabric.observability.server`
 - `memorygovfabric.offline`
 - `memorygovfabric.oidc`

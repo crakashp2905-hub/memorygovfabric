@@ -213,8 +213,11 @@ class Api:
                 integrity_ok = bool(self.fabric.log.chain.verify(self.fabric.log.read()).ok)
             except Exception:
                 integrity_ok = None
+            from ..killswitch import status as halt_status
+
             return classify_health(store_readable=True, integrity_ok=integrity_ok,
-                                   pending_corrections=pending)
+                                   pending_corrections=pending,
+                                   actions_halted=halt_status(self.fabric))
 
     def metrics_text(self) -> str:
         """Prometheus exposition for this store (`metrics.py`), behind the same auth."""
@@ -444,6 +447,48 @@ class Api:
                     detail = exc.to_json() if isinstance(exc, PolicyError) else str(exc)
                     return {"configured": False,
                             "detail": f"policy registry unreadable: {detail}"}
+
+            case ["policies", "template"]:
+                # A starting bundle for the editor: computed, nothing read or written.
+                from ..policy_code import template
+
+                mode = _one(params, "mode") or "team"
+                if mode not in ("personal", "team", "regulated"):
+                    raise ValueError("mode must be personal, team or regulated")
+                return {"mode": mode, "bundle": template(mode)}
+
+            case ["policies", "draft"]:
+                # The editor's check: validate a draft bundle and, when a registry is
+                # configured, show what activating it would change. A dry run on a
+                # read-only registry: nothing is proposed or stored from here.
+                import os
+
+                from ..policy_code import PolicyError, PolicyRegistry, parse
+
+                text = _one(params, "bundle")
+                if not text:
+                    raise ValueError("pass the draft bundle as ?bundle=<json>")
+                if len(text) > 32_768:
+                    raise ValueError("a draft over 32 KiB is checked with `policy validate`")
+                try:
+                    bundle = parse(text)
+                except PolicyError as exc:
+                    return {"valid": False, "refused": exc.to_json()}
+                path = os.environ.get("MEMORY_FABRIC_POLICY_REGISTRY")
+                key_file = os.environ.get("MEMORY_FABRIC_POLICY_KEY_FILE")
+                base = {"valid": True, "bundle": bundle.name, "digest": bundle.digest}
+                if not path or not key_file:
+                    return {**base, "configured": False}
+                try:
+                    key = Path(key_file).read_bytes().strip()
+                    with PolicyRegistry(path, signing_key=key, read_only=True) as registry:
+                        return {**registry.dry_run(text, _one(params, "tenant"), f),
+                                "configured": True}
+                except PolicyError as exc:
+                    return {"valid": False, "refused": exc.to_json(), "configured": True}
+                except (OSError, sqlite3.Error) as exc:
+                    return {**base, "configured": False,
+                            "detail": f"policy registry unreadable: {exc}"}
 
             case ["memory-prs"]:
                 # The memory pull-request registry, opened read-only. Opening,
@@ -839,6 +884,24 @@ class Handler(BaseHTTPRequestHandler):
 
         parsed = urlparse(self.path)
         path = parsed.path
+
+        # A role is a restriction the server holds (`roles.py`), not a view
+        # the browser keeps: a route outside the operator's role is refused.
+        role = self.authenticator.config.roles.get(self.operator or "")
+        if role is not None:
+            from .roles import permits
+
+            if not permits(role, path):
+                self._send_json({"error": f"the {role} role cannot view this",
+                                 "role": role}, HTTPStatus.FORBIDDEN, body)
+                return
+        if path == "/api/whoami":
+            from .roles import ROLE_TABS
+
+            self._send_json({"operator": self.operator, "role": role,
+                             "tabs": list(ROLE_TABS[role]) if role in ROLE_TABS else None},
+                            HTTPStatus.OK, body)
+            return
 
         if path in STATIC_ROUTES:
             filename, content_type = STATIC_ROUTES[path]

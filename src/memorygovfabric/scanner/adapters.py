@@ -542,26 +542,71 @@ def _native_ref(instance: str, memory: Any) -> Any:
                      tenant=memory.tenant_id, external_id=memory.id, revision=str(memory.version))
 
 
+UNSCOPED_FILE_NOTE = ("accepted risk: unscoped credential (a file is read whole; --tenant "
+                      "filters records in the scanner, it does not confine the read)")
+
+
+class _AcceptedUnscoped:
+    """A file adapter read with --tenant after the caller accepted an unscoped read.
+
+    Forwards everything to the adapter and adds the accepted risk to its
+    source notes, so the report says the tenant boundary was a filter.
+    """
+
+    def __init__(self, inner: Any) -> None:
+        self._inner = inner
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._inner, name)
+
+    def info(self) -> SourceInfo:
+        from dataclasses import replace
+
+        info = self._inner.info()
+        return replace(info, notes=[*info.notes, UNSCOPED_FILE_NOTE])
+
+
 def open_adapter(provider: str, source: str, *, mapping: Mapping[str, Any] | None = None,
                  table: str | None = None, tenant: str | None = None,
                  order_by: str | None = None, allow_write_credential: bool = False,
                  allow_unscoped_credential: bool = False) -> Any:
-    """The adapter `memorygovfabric scan --provider` names."""
+    """The adapter `memorygovfabric scan --provider` names.
+
+    A tenant-scoped scan needs a credential confined to the tenant. Only
+    PostgreSQL can show one (row-level security, checked before any row is
+    read). A file (jsonl, sqlite, a native store) has no credential to confine:
+    whoever can open it reads every tenant. So `tenant=` on a file is refused
+    unless `allow_unscoped_credential=True` accepts a filter in the scanner
+    instead, and the report then records that risk.
+    """
     m = Mapping_.from_json(mapping)
-    if provider == "jsonl":
-        return JsonlAdapter(source, m, tenant=tenant)
-    if provider == "sqlite":
-        if not table:
-            raise SourceError("--provider sqlite needs --table")
-        return SqliteAdapter(source, table, m, tenant=tenant)
+    if tenant is not None and provider in ("jsonl", "sqlite", "native"):
+        if not allow_unscoped_credential:
+            raise SourceError(
+                f"--tenant {tenant!r} needs a credential confined to that tenant, and a "
+                f"{provider} file has none: anyone who can open it reads every tenant. Export "
+                "that tenant's records alone, scan PostgreSQL with a role row-level security "
+                "confines, or pass --allow-unscoped-credential to accept a filter instead")
+        return _AcceptedUnscoped(_open_file(provider, source, m, table, tenant, mapping))
+    if provider in ("jsonl", "sqlite", "native"):
+        return _open_file(provider, source, m, table, tenant, mapping)
     if provider == "postgres":
         if not table:
             raise SourceError("--provider postgres needs --table")
         return PostgresAdapter(source, table, m, order_by=order_by, tenant=tenant,
                                allow_write_credential=allow_write_credential,
                                allow_unscoped_credential=allow_unscoped_credential)
-    if provider == "native":
-        if mapping:
-            raise SourceError("--provider native takes no --mapping: the schema is known")
-        return NativeAdapter(source, tenant=tenant)
     raise SourceError(f"unknown provider {provider!r}; one of jsonl, sqlite, postgres, native")
+
+
+def _open_file(provider: str, source: str, m: Mapping_, table: str | None, tenant: str | None,
+               mapping: Mapping[str, Any] | None) -> Any:
+    if provider == "jsonl":
+        return JsonlAdapter(source, m, tenant=tenant)
+    if provider == "sqlite":
+        if not table:
+            raise SourceError("--provider sqlite needs --table")
+        return SqliteAdapter(source, table, m, tenant=tenant)
+    if mapping:
+        raise SourceError("--provider native takes no --mapping: the schema is known")
+    return NativeAdapter(source, tenant=tenant)

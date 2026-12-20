@@ -800,18 +800,20 @@ def _server_limits(fabric: MemoryFabric, *, max_memories: int | None = None,
 def cmd_serve(fabric: MemoryFabric, args: argparse.Namespace) -> int:
     _server_limits(fabric)
     from .observability.auth import (
-        ENV_TOKEN, InsecureConfiguration, build_config, load_operators,
+        ENV_TOKEN, InsecureConfiguration, build_config, load_operator_file,
     )
     from .observability.server import serve
 
     try:
-        operators = load_operators(args.operators_file) if args.operators_file else None
+        operators, roles = (load_operator_file(args.operators_file) if args.operators_file
+                            else (None, None))
         config = build_config(
             bind_host=args.host,
             token=args.token or os.environ.get(ENV_TOKEN),
             no_auth=args.no_auth,
             allowed_hosts=args.allowed_host,
             operators=operators,
+            roles=roles,
         )
     except (InsecureConfiguration, OSError) as exc:
         print(f"{C.RED}{exc}{C.RESET}", file=sys.stderr)
@@ -1217,6 +1219,49 @@ def cmd_posture(fabric: MemoryFabric, args: argparse.Namespace) -> int:
         print(f"  {g['id']}  {g['gap']}" + (f"\n      {C.DIM}{g['mitigation']}{C.RESET}"
                                              if g["mitigation"] else ""))
     return 0
+
+
+def cmd_halt_actions(fabric: MemoryFabric, args: argparse.Namespace) -> int:
+    """Kill switch: refuse every gated action on this store until resumed."""
+    from .killswitch import halt
+
+    try:
+        record = halt(fabric, args.reason, args.actor or os.environ.get("USER", "operator"))
+    except ValueError as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(record, indent=2) if args.json else
+          f"actions halted: {record['reason']} (by {record['actor']}). "
+          "Every gated tool call is now refused with actions_halted.")
+    return 0
+
+
+def cmd_resume_actions(fabric: MemoryFabric, args: argparse.Namespace) -> int:
+    """Lift a file halt; an environment halt is lifted by whoever set it."""
+    from .killswitch import ENV_HALT, resume, status
+
+    lifted = resume(fabric)
+    left = status(fabric)
+    if args.json:
+        print(json.dumps({"lifted": lifted, "still_halted": left}, indent=2))
+    elif left:
+        print(f"still halted by {ENV_HALT}: {left['reason']}")
+    else:
+        print("actions resumed" if lifted else "actions were not halted")
+    return 1 if left else 0
+
+
+def cmd_actions_status(fabric: MemoryFabric, args: argparse.Namespace) -> int:
+    """Whether the kill switch is on. Exit 0 running, 3 halted."""
+    from .killswitch import status
+
+    st = status(fabric)
+    if args.json:
+        print(json.dumps(st or {"halted": False}, indent=2))
+    else:
+        print("actions running" if st is None else
+              f"actions halted ({st['source']}): {st.get('reason')}")
+    return 0 if st is None else 3
 
 
 def cmd_receipt_verify(fabric: MemoryFabric, args: argparse.Namespace) -> int:
@@ -3480,6 +3525,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     add("posture", cmd_posture,
         "Which security controls are on in this store, and the accepted gaps")
+    p = add("halt-actions", cmd_halt_actions,
+            "Kill switch: refuse every gated action on this store until resume-actions")
+    p.add_argument("--reason", required=True)
+    p.add_argument("--actor")
+    add("resume-actions", cmd_resume_actions, "Lift the action kill switch")
+    add("actions-status", cmd_actions_status,
+        "Whether the action kill switch is on (exit 0 running, 3 halted)")
     from .scanner.cli import add_parsers as add_scanner_parsers
 
     add_scanner_parsers(add)

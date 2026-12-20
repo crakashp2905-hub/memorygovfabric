@@ -26,6 +26,7 @@ from memorygovfabric.scanner import SourceError, open_adapter, scan
 from memorygovfabric.scanner import report as fmt
 from memorygovfabric.scanner import triage
 from memorygovfabric.scanner.contract import Mapping_, Page
+from memorygovfabric.scanner.adapters import UNSCOPED_FILE_NOTE
 from memorygovfabric.scanner.fixtures import MAPPING, NOW_MS, build, evaluate, write
 
 DETERMINISTIC = ("MF-PROV-001", "MF-TIME-001", "MF-LIFE-001", "MF-LIFE-002", "MF-LIFE-003",
@@ -44,8 +45,9 @@ class _Fixture(unittest.TestCase):
     def run_scan(self, provider: str = "jsonl", **kw: Any) -> dict[str, Any]:
         source = self.paths["sqlite" if provider == "sqlite" else "jsonl"]
         extra = {"table": "memories"} if provider == "sqlite" else {}
-        adapter = open_adapter(provider, source, mapping=MAPPING, tenant=kw.pop("tenant", None),
-                               **extra)
+        tenant = kw.pop("tenant", None)
+        adapter = open_adapter(provider, source, mapping=MAPPING, tenant=tenant,
+                               allow_unscoped_credential=tenant is not None, **extra)
         try:
             return scan(adapter, now_ms=NOW_MS, **kw).to_json()
         finally:
@@ -217,6 +219,20 @@ class Coverage(_Fixture):
         self.assertNotIn("MF-REF-001", rules)
         self.assertNotIn("MF-POL-002", rules)  # the other tenant was not read
         self.assertTrue(any(f["rule"] == "MF-COV-003" for f in report["findings"]))
+        self.assertIn(UNSCOPED_FILE_NOTE, report["source"]["notes"])
+
+    def test_a_tenant_scan_of_a_file_needs_the_unscoped_risk_accepted(self) -> None:
+        """A file has no credential that confines it to a tenant (CP03-03)."""
+        for provider, source, extra in (("jsonl", self.paths["jsonl"], {}),
+                                        ("sqlite", self.paths["sqlite"], {"table": "memories"})):
+            with self.subTest(provider=provider):
+                with self.assertRaisesRegex(SourceError, "allow-unscoped-credential"):
+                    open_adapter(provider, source, mapping=MAPPING, tenant="acme", **extra)
+                plain = open_adapter(provider, source, mapping=MAPPING, **extra)
+                try:
+                    self.assertNotIn(UNSCOPED_FILE_NOTE, plain.info().notes)
+                finally:
+                    plain.close()
 
 
 class ResumeAndIncremental(_Fixture):

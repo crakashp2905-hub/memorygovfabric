@@ -19,6 +19,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   lineage-only independence.
 
 ### Added
+
+- **Action kill switch** (`killswitch.py`, beta). `memorygovfabric halt-actions
+  --reason WHY` writes `<store>.halt`, and every process on the store refuses
+  every gated tool with `actions_halted` at its next decision, with no restart;
+  `resume-actions` lifts it and `actions-status` reports it (exit 3 while
+  halted). `MEMORY_FABRIC_ACTIONS_HALTED` halts a store with no file of its own.
+  Health reports `unsafe-to-execute` while halted; retrieval, writes and
+  corrections keep working. Runbooks §13-§15 add the procedure, escalation and
+  what bounds the recovery objectives.
 - **Agent-facing request metrics and scanner coverage.** `agent-api` serves `GET /v1/metrics`
   (loopback only): request counts and a latency histogram per operation and outcome. The
   MCP server keeps the same per tool (`McpServer.latency`). `scanner_coverage` and
@@ -30,6 +39,24 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
   Delivery is off the review path, tried once, and failures are counted. `serve --pr-registry`
   adds a read-only Memory PRs tab (`/api/memory-prs`). `ProposalLedger(read_only=True)` opens a
   registry so it cannot be written (`tests/test_memory_pr_delivery.py`; docs/MEMORY_PRS.md).
+
+- **Dashboard roles enforced by the server.** An operators-file line can name a role
+  (`individual`, `lead`, `reviewer`, `security`, `developer`) after the token. The server then
+  answers that operator only on its role's routes and refuses the rest with 403; the page reads
+  the role from `/api/whoami` and locks the view selector. Operators without a role keep full
+  access (`tests/test_dashboard_roles.py`; docs/DEPLOYMENT.md).
+
+- **Policy editor in the dashboard.** The Policies tab loads a preset template, checks an
+  edited bundle (machine-readable refusal, or each change and whether it loosens, from a dry
+  run on the registry opened read-only) and downloads it with the `policy propose` command.
+  The dashboard still writes nothing (`tests/test_policy_editor.py`; docs/POLICY_AS_CODE.md).
+
+### Changed (scanner)
+- **`scan --tenant` on a file needs `--allow-unscoped-credential`.** A jsonl, sqlite or native
+  file has no credential that confines a read to one tenant, so a tenant-scoped scan of one
+  is refused unless the caller accepts a filter in the scanner instead; the report then
+  records that risk. PostgreSQL already required a role that row-level security confines
+  (`tests/test_scanner.py`; docs/SCANNER.md).
 
 ## [0.21.0] - 2026-12-19
 

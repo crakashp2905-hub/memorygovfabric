@@ -15,6 +15,7 @@ copied, so the two cannot drift:
 | "A store will not open: KeyUnavailable" | [OPERATIONS.md §3](OPERATIONS.md#a-store-will-not-open-keyunavailable) |
 | "The database is locked" | [OPERATIONS.md §3](OPERATIONS.md#the-database-is-locked) |
 | Prompt injection, unsafe non-action, cross-tenant leak, model hash mismatch | §9-§12 below |
+| Stop every action now; who to call; how much loss is acceptable | §13-§15 below |
 
 The rest are below.
 
@@ -282,3 +283,64 @@ The drill is `tests/test_backup_custody.py`, which runs on every CI build.
    configuration says.
 4. Any answers recorded while the hash was wrong are marked as unverified in
    the incident record; they are not deleted.
+
+## 13. Stop every action now (the kill switch)
+
+**Goal:** no gated tool call runs while you find out what is wrong, and
+nothing else stops.
+
+1. Halt: `memorygovfabric --db STORE halt-actions --reason "WHY" --actor YOU`.
+   It writes `STORE.halt`; every process on that store refuses every gated
+   tool at its next decision with `actions_halted`, including an `execute`
+   already past its first check (it re-authorizes inside its fence). No
+   restart is needed and the halt survives one. For a PostgreSQL or
+   `:memory:` store, set `MEMORY_FABRIC_ACTIONS_HALTED="WHY"` on every
+   process and restart them instead
+   (`tests/test_killswitch.py`).
+2. Confirm: `memorygovfabric --db STORE actions-status` exits 3 while halted,
+   and `/api/health` reports `unsafe-to-execute` with reason
+   `actions_halted`. Refusals appear in the log and in
+   `mf_actions_total{allowed="false"}` like any other gate decision.
+3. What keeps working: retrieval, writes, corrections, quarantine, erasure
+   and the dashboard. This is the safe degradation: agents can still read
+   and be corrected, they cannot act.
+4. Find and fix the cause with the runbook that fits (§4 poisoning, §9
+   injection, §11 cross-tenant leak, §1 credential leak).
+5. Resume: `memorygovfabric --db STORE resume-actions` (exits 1 if the
+   environment switch still holds the halt). Record who halted, why, and
+   when it was lifted in the incident record.
+
+The model advisor has its own switch (§12, `tools/vega_killswitch.py`); the
+action kill switch does not depend on any model.
+
+## 14. Escalation
+
+Who acts, in order. The names belong in your own on-call rota; this is the
+shape it should take.
+
+| Severity | Examples | First action | Escalate to |
+|---|---|---|---|
+| SEV1 | an action ran on poisoned or cross-tenant evidence; a credential leaked; the chain does not verify | halt actions (§13), then the matching runbook | security owner and data owner at once |
+| SEV2 | a poisoned or wrong memory found before any action used it; a tenant scan finding | quarantine (§4), keep actions running unless the gate is implicated | security owner within the working day |
+| SEV3 | degraded health (corrections pending), slow agents (§7) | the runbook for it | service owner |
+
+Halting is always allowed to whoever is on call: it removes capability and
+adds none, and it is reversible. Resuming after a SEV1 needs the security
+owner's agreement.
+
+## 15. Recovery objectives
+
+What bounds each, so you can set the numbers for your deployment:
+
+- **Recovery point (how much you can lose):** everything after the newest
+  backup you have shown restores (§8). The event log is the
+  only copy of state; projections are rebuilt from it. So the recovery point
+  is your backup interval, plus federation peers re-sending what they hold.
+- **Recovery time (how long until agents act again):** the restore (§8) plus
+  replaying the log, plus the time to decide to resume (§13). The drills in
+  [RUNBOOK_DRILLS.md](RUNBOOK_DRILLS.md) measure the first two on a
+  developer machine. Measuring them on your staging infrastructure is your
+  step, and this document does not quote a number it has not run.
+- **Time to stop acting:** one decision. A halt takes effect at the next
+  gate check in every process on the store.
+

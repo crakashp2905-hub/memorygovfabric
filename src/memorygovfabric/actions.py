@@ -119,6 +119,7 @@ REQUIREMENT_EVIDENCE_MISSING = "requirement_evidence_missing"
 REQUIREMENT_EXPLANATION_LIMIT = "requirement_explanation_limit"
 CLAIM_EVIDENCE_NOT_SUPPORTING = "claim_evidence_not_supporting"
 CLAIM_EVIDENCE_DISPUTED = "claim_evidence_disputed"
+ACTIONS_HALTED = "actions_halted"  # killswitch.py: every action is stopped
 MAX_GRANT_TTL_S = 300
 
 # Execution outcomes (`execute`).
@@ -564,7 +565,15 @@ class ActionGate:
         With `session` (a `service.Session`), the caller's identity and tenant
         come from its credential, which is re-verified here: a credential
         revoked since retrieval stops the action (authorisation drift, S13).
+
+        Before all of that, the kill switch (`killswitch.py`): while actions
+        are halted, every tool is refused with `actions_halted`.
         """
+        from .killswitch import status as halt_status
+
+        if halt_status(self.fabric) is not None:
+            return self._decide(tool, agent_id, (ACTIONS_HALTED,), None,
+                                self.policy.tools.get(tool), tenant_id=tenant_id)
         if session is not None:
             try:
                 principal = session.principal()

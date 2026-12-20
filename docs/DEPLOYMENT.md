@@ -276,16 +276,24 @@ table lock instead of a file lock, because the chain needs a total order and
 printed — but prefer a `.pgpass` file or `PGPASSWORD` over putting one in a
 command line, which other users on the host can see.
 
-**Named operators, but no roles or expiry — on the HTTP surface.** By default
+**Named operators and roles, but no expiry — on the HTTP surface.** By default
 the dashboard has one shared bearer token. With `serve --operators-file FILE`
 (one `name:token` per line, tokens of 32+ characters, each person their own)
 every request is attributed, and an access log records who looked at what —
 including refused requests — one JSON line each, in `<db>.access.jsonl` by
 default. Tokens are never printed or logged. The log is deliberately a separate
 file and not the event log, because browsing must not become evidence in value
-estimates. What it still does not have: roles, token expiry, or revocation
-short of editing the file and restarting. For those, put it behind something
-with a user model.
+estimates.
+
+A line can end with a role, `individual`, `lead`, `reviewer`, `security` or
+`developer`, as a third colon-separated field. The server then answers that
+operator only on the API routes the role's dashboard tabs use and refuses the
+rest with 403 (`observability/roles.py`, `tests/test_dashboard_roles.py`);
+`/metrics` is for `security` and `developer`. Every role can open the memory and
+event details and search, as every tab links to them. An operator without a
+role, and the shared token, keep full access. What it still does not have:
+token expiry, or revocation short of editing the file and restarting. For
+those, put it behind something with a user model.
 
 That is separate from the library's own identity, which does have one:
 `PrincipalRegistry` issues signed, expiring per-agent credentials and

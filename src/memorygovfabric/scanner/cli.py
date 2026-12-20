@@ -46,8 +46,9 @@ def add_parsers(add: Any) -> None:
     p.add_argument("--allow-write-credential", action="store_true",
                    help="postgres: accept a role that can write the table (refused by default)")
     p.add_argument("--allow-unscoped-credential", action="store_true",
-                   help="postgres with --tenant: accept a role that row-level security does not "
-                   "confine to the tenant (refused by default)")
+                   help="with --tenant: accept a read that is not confined to the tenant, "
+                   "a postgres role row-level security does not confine or any file source "
+                   "(refused by default)")
     p.add_argument("--report", action="append", default=[],
                    help="write a report; format from the suffix: .json .html .sarif .txt. "
                         "Repeatable")

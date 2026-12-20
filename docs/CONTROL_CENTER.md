@@ -42,9 +42,12 @@ load says so in place, with the error, instead of showing an empty page.
 The server binds to loopback by default and needs a token even there; any
 other address needs authentication. With `--operators-file`, each operator
 has their own token and every request is attributable in the access log.
-Every mutating HTTP method is refused with 405. The "View as" selector only
-changes which views are emphasised: it unlocks nothing, because the server
-offers nothing to unlock.
+Every mutating HTTP method is refused with 405. An operator given a role in
+the operators file is restricted by the server to the routes that role's tabs
+use; anything else is a 403, whatever the page shows. The page reads the role
+from `/api/whoami` and locks the "View as" selector to it. For an operator
+without a role, the selector only changes which views are emphasised: it
+unlocks nothing.
 
 ## Tested
 

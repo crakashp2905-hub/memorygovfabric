@@ -23,6 +23,11 @@ Check the dashboard access log's hash chain (exit 0 intact, 5 broken)
 
 - `path`: the access log file (JSON lines)
 
+### `actions-status`
+
+Whether the action kill switch is on (exit 0 running, 3 halted)
+
+
 ### `agent-api`
 
 WRITES: serve agents over authenticated HTTP (recall, fetch, verify, remember), each request verified from a signed, expiring credential
@@ -275,6 +280,13 @@ WRITES: deprecate a memory
 Run and operate the Memory Security Gateway (serve, mcp, status, deliver, reconcile, retry, mode, issue)
 
 - `gateway_command`: what to do with the gateway
+
+### `halt-actions`
+
+Kill switch: refuse every gated action on this store until resume-actions
+
+- `--reason`: why, recorded with the change
+- `--actor`: who is making this change; recorded in the audit trail
 
 ### `import`
 
@@ -554,6 +566,11 @@ WRITES: restore a backup made with `backup`, after checking its manifest
 - `dest`: directory to restore into; must not exist
 - `--erasure-ledger`: current content-free ledger exported from the source store (erasures and, from format 2, withdrawals)
 
+### `resume-actions`
+
+Lift the action kill switch
+
+
 ### `retention`
 
 Preview retention; --apply to act on it
@@ -593,7 +610,7 @@ Read-only health scan of a memory store (exit 0 clean, 1 findings, 2 bad source,
 - `--mapping`: JSON file mapping your field names onto the scanner's
 - `--tenant`: scan only this tenant's records
 - `--allow-write-credential`: postgres: accept a role that can write the table (refused by default)
-- `--allow-unscoped-credential`: postgres with --tenant: accept a role that row-level security does not confine to the tenant (refused by default)
+- `--allow-unscoped-credential`: with --tenant: accept a read that is not confined to the tenant, a postgres role row-level security does not confine or any file source (refused by default)
 - `--report`: write a report; format from the suffix: .json .html .sarif .txt. Repeatable
 - `--triage`: triage state file: keeps status, notes and suppressions across scans
 - `--checkpoint`: resume file; the scan continues from it if present

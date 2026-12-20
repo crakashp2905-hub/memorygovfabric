@@ -99,6 +99,9 @@ REASONS: dict[str, tuple[str, str]] = {
     "claim_evidence_not_supporting": (
         "Refused: cited evidence does not support the claim required by this action.",
         "Use evidence that establishes the exact required claim."),
+    "actions_halted": (
+        "Refused: an operator has halted every action on this store (kill switch).",
+        "Wait for the operator to run resume-actions; see actions-status for who and why."),
     "claim_evidence_disputed": (
         "Refused: evidence for a required claim is disputed.",
         "Resolve the dispute and certify the claim with current supporting evidence."),

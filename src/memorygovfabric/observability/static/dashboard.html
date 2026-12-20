@@ -778,6 +778,21 @@ section[aria-busy="true"] > h2::after { content:" · loading…"; font-weight:40
       registered approver who is not the proposer.</div>
     <div class="cap-limits" data-capability="policy.code"></div>
     <label>Tenant <input id="policies-tenant" placeholder="global" size="16"></label>
+    <details id="policy-editor">
+      <summary>Draft a policy change</summary>
+      <div class="note">Edit a bundle here and check it against the policy in force. The check
+        is a dry run: nothing is proposed or stored from this page. Download the bundle and
+        propose it with the command shown, as a registered proposer.</div>
+      <label>Start from <select id="policy-template">
+        <option value="personal">personal preset</option><option value="team" selected>team preset</option>
+        <option value="regulated">regulated preset</option></select></label>
+      <button type="button" id="policy-load-template">Load template</button>
+      <textarea id="policy-draft" rows="16" spellcheck="false" aria-label="Policy bundle JSON"
+        style="width:100%;font-family:var(--mono, monospace)"></textarea>
+      <button type="button" id="policy-check">Check draft</button>
+      <button type="button" id="policy-download">Download bundle</button>
+      <div id="policy-draft-result" aria-live="polite"></div>
+    </details>
     <div id="policies-body"></div>
   </section>
 
@@ -1183,6 +1198,50 @@ async function loadPolicies() {
     <table><thead><tr><th>Bundle</th><th>Status</th><th>Proposer</th><th>Approver</th><th>Digest</th></tr></thead><tbody>
     ${(p.history || []).map((r) => `<tr><td>${esc(r.name)}@${r.revision}</td><td>${esc(r.status)}</td><td>${esc(r.proposer)}</td><td>${esc(r.approver || "")}</td><td><code>${esc(r.digest.slice(0, 12))}</code></td></tr>`).join("")}
     </tbody></table>`;
+}
+
+async function loadPolicyTemplate() {
+  const mode = $("policy-template").value;
+  const t = await api("/api/policies/template?mode=" + encodeURIComponent(mode));
+  $("policy-draft").value = JSON.stringify(t.bundle, null, 2);
+  $("policy-draft-result").innerHTML = "";
+}
+
+async function checkPolicyDraft() {
+  const out = $("policy-draft-result");
+  const text = $("policy-draft").value.trim();
+  if (!text) { out.innerHTML = `<div class="sub">Load a template or paste a bundle first.</div>`; return; }
+  const tenant = ($("policies-tenant").value || "").trim();
+  const q = new URLSearchParams({ bundle: text });
+  if (tenant) q.set("tenant", tenant);
+  let r;
+  try { r = await api("/api/policies/draft?" + q.toString()); }
+  catch (e) { out.innerHTML = `<div class="card high"><div class="card-detail">${esc(e.message)}</div></div>`; return; }
+  if (!r.valid) {
+    out.innerHTML = `<div class="card high"><div class="card-head">${badge(r.refused.code.replaceAll("_", " "), "high")}
+      <span class="card-title">This draft would be refused</span></div>
+      <div class="card-detail">${esc(r.refused.message)}${r.refused.path ? ` (at <code>${esc(r.refused.path)}</code>)` : ""}</div></div>`;
+    return;
+  }
+  const changes = (r.changes || []).map((c) => `<li>${badge(c.direction, c.direction === "tightens" ? "active" : "medium")}
+      <code>${esc(c.setting)}</code>: ${esc(JSON.stringify(c.old))} → ${esc(JSON.stringify(c.new))}</li>`).join("");
+  out.innerHTML = `<div class="card ${r.loosens ? "medium" : "active"}"><div class="card-head">
+      ${badge(r.configured === false ? "valid" : (r.loosens ? "loosens" : "tightens only"), r.loosens ? "medium" : "active")}
+      <span class="card-title">${esc(r.bundle)} <code>${esc(String(r.digest).slice(0, 12))}</code></span></div>
+      <div class="card-detail">${r.configured === false ? "Valid. No policy registry is configured, so there is nothing to compare it with."
+        : `<ul>${changes || "<li>no effective change</li>"}</ul>`}</div>
+      <div class="sub"><code>memorygovfabric policy propose ${esc(r.bundle)}.json --registry … --actor …</code></div></div>`;
+}
+
+function downloadPolicyDraft() {
+  const text = $("policy-draft").value;
+  let name = "policy";
+  try { name = JSON.parse(text).name || name; } catch (_) {}
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  a.download = `${name}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 /* ---------- memory pull requests ---------- */
@@ -2393,6 +2452,9 @@ async function loadAudit(before) {
 
 $("policies-tenant").addEventListener("change", () => loadPolicies());
 $("memory-prs-tenant").addEventListener("change", () => loadMemoryPrs());
+$("policy-load-template").addEventListener("click", () => loadPolicyTemplate().catch(showError));
+$("policy-check").addEventListener("click", () => checkPolicyDraft().catch(showError));
+$("policy-download").addEventListener("click", downloadPolicyDraft);
 
 // Each product view states the registered limits of the capability behind it
 // (product/capabilities.json), so a limitation is read where the feature is used.
@@ -2887,7 +2949,8 @@ function renderPalette() {
 }
 function fillPalette(q) {
   const ql = q.toLowerCase().trim();
-  const tabs = Object.entries(TAB_LABELS).filter(([, l]) => !ql || l.toLowerCase().includes(ql))
+  const shown = new Set([...$("nav").querySelectorAll("button[data-tab]")].filter((b) => !b.hidden).map((b) => b.dataset.tab));
+  const tabs = Object.entries(TAB_LABELS).filter(([t, l]) => shown.has(t) && (!ql || l.toLowerCase().includes(ql)))
     .map(([t, l]) => ({ kind: "go to", label: l, run: () => showTab(t) }));
   const cmds = [{ kind: "action", label: "Switch light or dark theme", run: toggleTheme },
     { kind: "action", label: "Show keyboard shortcuts", run: openHelp }]
@@ -2966,6 +3029,15 @@ document.addEventListener("keydown", (ev) => {
   let role = "individual";
   try { role = localStorage.getItem("memory_fabric.role") || role; } catch (_) {}
   $("role-select").value = role; applyRole(role);
+  try {
+    // A role the server assigned is enforced there; the selector follows it.
+    const who = await api("/api/whoami");
+    if (who && who.role) {
+      $("role-select").value = who.role; applyRole(who.role);
+      $("role-select").disabled = true;
+      $("role-select").title = "Your operator role is set by the server";
+    }
+  } catch (_) {}
   $("palette-open").addEventListener("click", openPalette);
   $("palette-input").addEventListener("input", (ev) => fillPalette(ev.target.value));
   $("palette-bg").addEventListener("click", (ev) => { if (ev.target === $("palette-bg")) closePalette(); });

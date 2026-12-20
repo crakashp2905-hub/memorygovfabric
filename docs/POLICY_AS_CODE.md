@@ -29,6 +29,16 @@ come from a bundle. `serve --policy-registry pol.db` adds a read-only
 - each open proposal's change, including whether it loosens anything;
 - the pending grants a change would void.
 
+The tab also has an **editor** ("Draft a policy change"). It loads a preset
+template (`GET /api/policies/template?mode=`), lets you edit the bundle, and
+checks it (`GET /api/policies/draft?bundle=`): an invalid draft shows the same
+machine-readable refusal code and path as `policy validate`, and a valid one
+shows each setting it would change and whether it loosens anything, from a
+dry run on the registry opened read-only. Nothing is proposed or stored from
+the page. Download the bundle and propose it with the command shown, so the
+proposer is a recorded identity. Drafts over 32 KiB are checked with
+`policy validate` instead.
+
 ## Schema `memory-fabric.policy/1`
 
 | Section | Field | Compiles to | Checklist concern |
@@ -172,8 +182,9 @@ example, untrusted evidence).
 
 ## Limits
 
-- The dashboard view is read-only. Editing is done with the CLI or SDK, where
-  proposer and approver identities are recorded.
+- The dashboard edits and checks drafts but does not write: proposing, approving
+  and rolling back are CLI or SDK operations, where proposer and approver
+  identities are recorded.
 - Requirement graphs and claim predicates (`ToolRule.requirement_graph`,
   `claim_predicates`) stay in code.
 - One registry file per host. There is no replication, and the signing key is

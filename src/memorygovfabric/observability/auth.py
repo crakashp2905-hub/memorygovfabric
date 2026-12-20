@@ -86,6 +86,9 @@ class AuthConfig:
     token: str | None
     allowed_hosts: frozenset[str] = field(default_factory=lambda: frozenset(LOOPBACK_NAMES))
     check_origin: bool = True
+    roles: dict[str, str] = field(default_factory=dict)
+    """Operator name -> dashboard role (`roles.py`). The server answers that
+    operator only on the role's routes. An operator absent here is unrestricted."""
     operators: dict[str, str] = field(default_factory=dict)
     """Named tokens, name -> token. With them, every request is attributable to
     a person, which one shared token never was: docs/DEPLOYMENT.md recorded "no audit
@@ -114,6 +117,7 @@ def build_config(
     no_auth: bool,
     allowed_hosts: Iterable[str] = (),
     operators: dict[str, str] | None = None,
+    roles: dict[str, str] | None = None,
 ) -> AuthConfig:
     """Decide the server's auth configuration, refusing the unsafe combination.
 
@@ -141,6 +145,7 @@ def build_config(
             token=token,
             allowed_hosts=default_allowed_hosts(bind_host, allowed_hosts),
             operators=dict(operators),
+            roles={k: v for k, v in (roles or {}).items() if k in operators},
         )
     return AuthConfig(
         token=token or generate_token(),
@@ -149,12 +154,28 @@ def build_config(
 
 
 def load_operators(path: str) -> dict[str, str]:
-    """Read `name:token` lines. Blank lines and `#` comments are ignored.
+    """Read operator lines (name, token and an optional role); return name -> token."""
+    return load_operator_file(path)[0]
+
+
+def load_operator_roles(path: str) -> dict[str, str]:
+    """The roles given in an operators file, name -> role (`roles.ROLES`)."""
+    return load_operator_file(path)[1]
+
+
+def load_operator_file(path: str) -> tuple[dict[str, str], dict[str, str]]:
+    """Read `name:token` or `name:token:role` lines. Blank lines and `#` comments are ignored.
+
+    A role restricts that operator to the role's dashboard routes, enforced by
+    the server (`roles.py`); an operator without one is unrestricted.
 
     Refuses short tokens and duplicate names or tokens rather than warning:
     a guessable or shared token defeats the attribution this file exists for.
     """
+    from .roles import ROLES
+
     operators: dict[str, str] = {}
+    roles: dict[str, str] = {}
     seen: set[str] = set()
     with open(path, encoding="utf-8") as handle:
         for number, raw in enumerate(handle, 1):
@@ -163,6 +184,14 @@ def load_operators(path: str) -> dict[str, str]:
                 continue
             name, sep, token = line.partition(":")
             name, token = name.strip(), token.strip()
+            head, colon, maybe_role = token.rpartition(":")
+            role = None
+            if colon and maybe_role.strip() in ROLES:
+                token, role = head.strip(), maybe_role.strip()
+            elif colon and re.fullmatch(r"[a-z]{3,16}", maybe_role.strip()):
+                raise InsecureConfiguration(
+                    f"{path}:{number}: unknown role {maybe_role.strip()!r}; one of "
+                    f"{', '.join(ROLES)}")
             if not sep or not name or not token:
                 raise InsecureConfiguration(f"{path}:{number}: expected name:token")
             if not re.fullmatch(r"[A-Za-z0-9._@-]{1,64}", name):
@@ -177,10 +206,12 @@ def load_operators(path: str) -> dict[str, str]:
                     f"{path}:{number}: duplicate operator name or token; each "
                     "person needs their own")
             operators[name] = token
+            if role is not None:
+                roles[name] = role
             seen.add(token)
     if not operators:
         raise InsecureConfiguration(f"{path}: no operators defined")
-    return operators
+    return operators, roles
 
 
 class Authenticator:

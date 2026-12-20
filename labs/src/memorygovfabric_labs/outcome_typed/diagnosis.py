@@ -109,6 +109,7 @@ CODE_MAP: Mapping[str, Diagnosis] = {
     "wrong_tenant": Diagnosis.NO_PERMISSION, "not_visible": Diagnosis.NO_PERMISSION,
     "grant_required": Diagnosis.NO_PERMISSION, "grant_unknown": Diagnosis.NO_PERMISSION,
     "grant_revoked": Diagnosis.NO_PERMISSION,
+    "actions_halted": Diagnosis.NO_PERMISSION,  # operator kill switch, not evidence
     # resource limits: the request was not served, so nothing was established
     "memory_budget_exhausted": Diagnosis.NO_EVIDENCE,
     "write_quota_exhausted": Diagnosis.NO_EVIDENCE,

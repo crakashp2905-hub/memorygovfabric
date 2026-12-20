@@ -116,6 +116,7 @@ order. `tests/test_troubleshooting.py` fails if a code is missing here.
 | `requirement_evidence_missing` | one or more conditions in the action's requirement graph lack evidence | provide evidence for each missing requirement |
 | `requirement_explanation_limit` | the requirement graph exceeded the configured explanation bound | simplify the graph or deliberately raise the reviewed limit |
 | `claim_evidence_not_supporting` | cited evidence does not establish the required claim | cite evidence that supports the exact claim |
+| `actions_halted` | an operator turned on the action kill switch (`halt-actions` or `MEMORY_FABRIC_ACTIONS_HALTED`) | **working as intended**: `actions-status` says who and why; `resume-actions` lifts it |
 | `claim_evidence_disputed` | evidence supporting the required claim is disputed | resolve the dispute and re-certify with current evidence |
 | `malformed_certificate`, `unknown_certificate_version`, `certificate_too_large`, `unknown_required_check` | the certificate cannot be read | rebuild it with this version's `certify` |
 | `wrong_store`, `wrong_agent`, `wrong_tenant` | the certificate was issued elsewhere or for someone else | certify in this store, as this agent |
