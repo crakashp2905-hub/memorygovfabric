@@ -74,20 +74,46 @@
       ]
     },
     "CP00-05": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "docs/INVARIANTS.md"
       ],
-      "note": "standing constraint: every new surface reuses the existing invariants"
+      "note": "Enforced per surface by tests that fail when a surface is added without the invariants: every public member is classified for data access and only enforced members return content (test_data_access_paths); the cross-tenant matrix covers SDK, service, agent API, MCP, typed query and control views; erasure and redaction surface matrices; GOV conformance map executed by tools/conformance_audit.py. A new surface that is not added to these fails the classification test",
+      "verified_sha": "33f100cb9adad9aa5a1d30a19e65e94e7848314d",
+      "tests": [
+        "tests/test_data_access_paths.py",
+        "tests/test_cross_tenant_surface_matrix.py",
+        "tests/test_erasure_surfaces.py",
+        "tests/test_redaction_surfaces.py",
+        "tests/test_gov_conformance.py"
+      ],
+      "evidence": [
+        "docs/INVARIANTS.md",
+        "tools/conformance_audit.py",
+        "research/results/candidates/33f100cb9adad9aa5a1d30a19e65e94e7848314d.md"
+      ]
     },
     "CP00-06": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "EXTEND",
       "reuses": [
         "src/memorygovfabric/reach.py"
       ],
-      "note": "standing constraint: coverage/unknown reporting added per surface"
+      "note": "Unknowns are reported where they are produced (blast radius unknowns and unobserved paths, scanner coverage MF-COV-002, gateway unobserved_paths), and tests/test_no_universal_claims.py fails on any current product document that asserts universal memory visibility or atomic effects across third-party systems",
+      "verified_sha": "33f100cb9adad9aa5a1d30a19e65e94e7848314d",
+      "tests": [
+        "tests/test_no_universal_claims.py",
+        "tests/test_blast_radius.py",
+        "tests/test_scanner.py",
+        "tests/test_gateway_serving.py",
+        "tests/test_reach.py"
+      ],
+      "evidence": [
+        "src/memorygovfabric/reach.py",
+        "docs/SCANNER.md",
+        "research/results/candidates/33f100cb9adad9aa5a1d30a19e65e94e7848314d.md"
+      ]
     },
     "CP00-07": {
       "status": "DONE",
@@ -2589,8 +2615,19 @@
       "verified_sha": "6456a04c071291f80f47414d9ccfe7ff9d49c56d"
     },
     "CP18-01": {
-      "status": "IN_PROGRESS",
-      "class": "NEW"
+      "status": "DONE",
+      "class": "NEW",
+      "verified_sha": "33f100cb9adad9aa5a1d30a19e65e94e7848314d",
+      "note": "Stable ids for all 175 checkboxes; ledger.json validated by tools/completion_ledger.py --check; records.json gives every task owner, status, prerequisites, evidence paths, test names, exact command, verified SHA, environment, result and blocker, derived only from what each entry records",
+      "tests": [
+        "tests/test_completion_ledger.py"
+      ],
+      "evidence": [
+        "docs/product/completion/ledger.json",
+        "docs/product/completion/records.json",
+        "tools/completion_ledger.py",
+        "research/results/candidates/33f100cb9adad9aa5a1d30a19e65e94e7848314d.md"
+      ]
     },
     "CP18-02": {
       "status": "DONE",
@@ -2616,12 +2653,25 @@
       "note": "standing process rule"
     },
     "CP18-05": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "tools/results_manifest.py"
       ],
-      "note": "standing process rule"
+      "note": "Frozen records are pinned by SHA-256 in FROZEN.json and can only be replaced through --supersede, which keeps the old digest and reason (now including the CP15 v2 and CP15-09 results); MANIFEST.json records each result's file hash and leaves unstated fields null; STATUS_AT_HEAD.md states how many results name no commit; the evidence inventory fails its check when stale. Living benchmark results re-run after an input digest changed are re-recorded at the new commit by design",
+      "verified_sha": "33f100cb9adad9aa5a1d30a19e65e94e7848314d",
+      "tests": [
+        "tests/test_release_guards.py",
+        "tests/test_research_and_launch.py",
+        "tests/test_status_at_head.py"
+      ],
+      "evidence": [
+        "tools/frozen_results.py",
+        "research/results/agent-outcomes/FROZEN.json",
+        "tools/results_manifest.py",
+        "research/results/MANIFEST.json",
+        "docs/STATUS_AT_HEAD.md"
+      ]
     },
     "CP18-06": {
       "status": "DONE",
