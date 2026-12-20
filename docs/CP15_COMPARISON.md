@@ -1,7 +1,8 @@
 # CP15 matched comparison: what the baselines found
 
 Status: **the primary metric is degenerate on this workload.** No MemoryGovFabric arm has
-been run, and none will be run on this world; the reasons are below.
+been run, and none will be run on this world; the reasons are below. The lineage-free
+follow-up (CP15 v2) is summarised at the end.
 
 ## What was built
 
@@ -42,8 +43,26 @@ tuning the experiment to the answer. A follow-up must be registered **before** i
 a world where lineage is *not* recorded (paraphrased copies with no parent link), which is
 where copy recognition would matter, with its own baselines run first and its own headroom.
 
+## The registered follow-up: lineage-free (CP15 v2)
+
+Registered in `research/prereg/cp15-v2-lineage-free.md` and committed before any run.
+Result: [`research/results/cp15-v2.md`](../research/results/cp15-v2.md). Copies carry
+**no parent link**: restatements, re-ingestions, stale reads and a secret-withdrawn
+other-context note. There are two workflows (maintenance and customer support), and a
+dev and a held-out split.
+
+- On dev, `manual_lineage` (tombstones and a parent map) falls to 0.750. A value-aware
+  `manual_value` arm reaches the oracle at 1.000, so the headroom is again **0.000**,
+  and abandonment rule 1 applied. **No Fabric claim is made.**
+- On held-out, as rule 6 requires, every arm was run anyway. Fabric scores 0.859 on
+  correct action, with detection recall and correction coverage both at 1.000 and a
+  stale-action rate of 0.000. That is above `vector` (0.400), `provider_native`
+  (0.650) and `manual_lineage` (0.750), and below `manual_value` (1.000). It fails
+  the false-block gate: 0.028 against a limit of 0.010.
+- The shortfall is diagnosed in the result. It comes from lexical identifier spelling
+  and a write-time outlier hold, not from withdrawal propagation.
+
 ## What is not covered
 
-Customer-support workflows, the provider-plus-Fabric arm, cost of governance, detection
-precision and recall, correction coverage, recovery latency and a held-out split are not
-in this experiment. CP15-01 to CP15-06 stay in progress.
+The provider-plus-Fabric arm, a real provider and real traffic, and recovery latency
+(measured separately in CP15-09) are not in either experiment.

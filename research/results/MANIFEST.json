@@ -1,19 +1,19 @@
 {
  "generated_by": "tools/results_manifest.py",
- "results": 340,
+ "results": 343,
  "missing_field_counts": {
-  "git_sha": 186,
-  "prereg": 180,
-  "dataset_digest": 335,
-  "model_id": 301,
-  "prompt_hash": 340,
-  "seed": 243,
-  "cost": 314,
-  "verdict": 255
+  "git_sha": 187,
+  "prereg": 183,
+  "dataset_digest": 338,
+  "model_id": 304,
+  "prompt_hash": 343,
+  "seed": 244,
+  "cost": 317,
+  "verdict": 258
  },
  "population_counts": {
   "synthetic_scripted": 15,
-  "unclassified": 325
+  "unclassified": 328
  },
  "rows": [
   {
@@ -667,6 +667,77 @@
     "k": 1,
     "metric": "correct action rate, k=1, all episodes"
    },
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp15-v2-baselines",
+   "file": "research/results/cp15-v2-baselines.json",
+   "file_sha256": "6fef04cfb671b79c3e2abb16c2b6ce6de950c7240b5b25fe8c141e0547b0386a",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "fb64b281b5b2cba64d408072e6b0b2162a00172f",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": [
+    20262001,
+    20262002,
+    20262003,
+    20262004,
+    20262005
+   ],
+   "config": null,
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp15-v2-confirm",
+   "file": "research/results/cp15-v2-confirm.json",
+   "file_sha256": "96fded187ec6ad942487dd1f1504b068f6c45b269de1c311a83d5044576b22cf",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "36192d6dd61ef688fc4af313e1b23488579a972c",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": [
+    20262101,
+    20262102,
+    20262103,
+    20262104,
+    20262105,
+    20262106,
+    20262107,
+    20262108,
+    20262109,
+    20262110
+   ],
+   "config": null,
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp15-v2-protocol",
+   "file": "research/results/cp15-v2-protocol.json",
+   "file_sha256": "03777692982380c2cdb2db4a391ad333abacfe0f4944d07010904a49fd62032c",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": null,
+   "git_sha_source": null,
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
+   "config": null,
    "cost": null,
    "verdict": null,
    "parsable": true

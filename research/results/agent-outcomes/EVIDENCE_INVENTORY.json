@@ -91,9 +91,9 @@
  ],
  "promoted_complete": true,
  "result_status_counts": {
-  "LEGACY_UNVERIFIED": 186,
+  "LEGACY_UNVERIFIED": 187,
   "PROMOTED": 5,
-  "RECORDED_WITH_COMMIT": 149
+  "RECORDED_WITH_COMMIT": 151
  },
  "results": [
   {
@@ -426,6 +426,43 @@
    ],
    "population": "unclassified",
    "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/cp15-v2-baselines.json",
+   "git_sha": "fb64b281b5b2cba64d408072e6b0b2162a00172f",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/cp15-v2-confirm.json",
+   "git_sha": "36192d6dd61ef688fc4af313e1b23488579a972c",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/cp15-v2-protocol.json",
+   "git_sha": null,
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash",
+    "seed"
+   ],
+   "population": "unclassified",
+   "status": "LEGACY_UNVERIFIED"
   },
   {
    "file": "research/results/cp16-03-artifact-qualification.json",
