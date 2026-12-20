@@ -41,6 +41,28 @@ class Budgets(unittest.TestCase):
         self.assertIsNone(perf.judge(10_000, 10, [_trial(1.0)], False)["passed"])
 
 
+class Growth(unittest.TestCase):
+    def test_a_size_is_an_exact_total_and_the_cap_sits_above_it(self) -> None:
+        import os
+        import random
+        import tempfile
+
+        from memorygovfabric import MemoryFabric
+
+        with tempfile.TemporaryDirectory() as tmp:
+            db = os.path.join(tmp, "s.db")
+            f = MemoryFabric(db, auto_activate=True)
+            for i in range(7):
+                f.remember("ag", f"extra note {i}", scope="team")
+            f.close()
+            built = perf.grow(db, 0, 40, random.Random(0))
+            self.assertEqual(built["records_written"], 33)
+            f = MemoryFabric(db)
+            self.assertEqual(len(f.state.memories), 40)
+            f.close()
+        self.assertGreater(perf.headroom(1_000_000), 1_000_000)
+
+
 class Smoke(unittest.TestCase):
     def test_a_small_run_reports_every_measure(self) -> None:
         out = perf.run((300,), (1, 3), 1)

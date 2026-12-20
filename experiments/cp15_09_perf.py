@@ -70,7 +70,11 @@ def grow(db: str, start: int, stop: int, rng: random.Random) -> dict[str, Any]:
 
     from memorygovfabric import MemoryFabric
 
-    fabric = MemoryFabric(db, auto_activate=True)
+    from memorygovfabric.limits import Limits
+
+    fabric = MemoryFabric(db, auto_activate=True, limits=Limits(max_memories=headroom(stop)))
+    # Grow to an exact total: the load's own `remember`s count towards it.
+    start = max(start, len(fabric.state.memories))
     began = time.perf_counter()
     for i in range(start, stop):
         fabric.remember(f"ag_seed{i % 13}", record_text(rng, i), scope="team")
@@ -79,6 +83,16 @@ def grow(db: str, start: int, stop: int, rng: random.Random) -> dict[str, Any]:
     fabric.close()
     return {"records_written": stop - start, "seconds": took,
             "writes_per_s": (stop - start) / took if took else 0.0, "builder_rss_bytes": rss}
+
+
+def headroom(size: int) -> int:
+    """The store cap for a size: above it, so the load's writes are not refused.
+
+    The default cap is exactly 1,000,000 (`limits.py`), and the first registered
+    run stopped there because the load phases had added records. The cap is an
+    operator setting (`--max-memories`), not a budget.
+    """
+    return size + 50_000
 
 
 def disk_bytes(db: str) -> int:
@@ -102,8 +116,9 @@ def issue(db: str, agents_file: str, clients: int) -> list[str]:
 class Server:
     """One agent-api process; start() measures recovery to the first served recall."""
 
-    def __init__(self, db: str, agents_file: str) -> None:
+    def __init__(self, db: str, agents_file: str, cap: int = 1_000_000) -> None:
         self.db, self.agents_file, self.port = db, agents_file, free_port()
+        self.cap = cap
         self.proc: subprocess.Popen[bytes] | None = None
         self.samples: list[int] = []
         self._stop = threading.Event()
@@ -114,7 +129,8 @@ class Server:
         began = time.perf_counter()
         self.proc = subprocess.Popen(
             CLI + ["--db", self.db, "agent-api", "--agents-file", self.agents_file,
-                   "--port", str(self.port), "--rate-limit", "0"],
+                   "--port", str(self.port), "--rate-limit", "0",
+                   "--max-memories", str(self.cap)],
             cwd=ROOT, env=subprocess_env(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         process = psutil.Process(self.proc.pid)
 
@@ -233,7 +249,7 @@ def run(sizes: tuple[int, ...], clients: tuple[int, ...], trials: int,
             have = size
             row: dict[str, Any] = {"size": size, "build": built, "disk_bytes": disk_bytes(db)}
             row["disk_bytes_per_record"] = row["disk_bytes"] / size
-            server = Server(db, agents_file)
+            server = Server(db, agents_file, headroom(size))
             try:
                 limit = max(120.0, 3 * RECOVERY_BUDGET_S.get(size, 60.0))
                 row["recovery"] = rec = server.start(bearers[0], limit)
@@ -262,13 +278,13 @@ def run(sizes: tuple[int, ...], clients: tuple[int, ...], trials: int,
                     "disk": row["disk_bytes_per_record"] <= DISK_BUDGET_BYTES,
                     "recovery": (rs is not None and rb is not None and rs <= rb),
                 }
+            # Load `remember`s add records after the size is reached; the next size
+            # counts them towards its total.
+            row["records_added_by_load"] = sum(
+                c["latency_ms"]["remember"]["n"] for c in row.get("cells", []))
             out["sizes"].append(row)
             if checkpoint is not None:
                 checkpoint(out)
-            # Load `remember`s add records on top of the generator's; sizes are the
-            # generator's count, so each is a lower bound by this many.
-            row["records_added_by_load"] = sum(
-                c["latency_ms"]["remember"]["n"] for c in row.get("cells", []))
         out["builder_rss_final_bytes"] = psutil.Process().memory_info().rss
     return out
 
