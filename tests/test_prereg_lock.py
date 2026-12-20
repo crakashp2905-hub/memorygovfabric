@@ -70,6 +70,14 @@ class TheGuard(unittest.TestCase):
         self.assertEqual(prereg_lock.write(), [])
         self.assertEqual(self.check(), [])
 
+    def test_a_windows_checkout_is_not_a_change(self) -> None:
+        # Found by CI on Windows: paths came back with backslashes, and a
+        # CRLF checkout would change every hash.
+        prereg_lock.write()
+        self.reg.write_bytes(self.reg.read_bytes().replace(b"\n", b"\r\n"))
+        self.assertEqual(self.check(), [])
+        self.assertTrue(all("\\" not in k for k in prereg_lock.cited()))
+
     def test_a_citation_of_a_missing_registration_fails(self) -> None:
         (self.tmp / "research/results/y.md").write_text("research/prereg/nope.md",
                                                         encoding="utf-8")

@@ -34,7 +34,9 @@ _TEXT = {".md", ".json", ".txt", ".jsonl", ".csv", ".yaml", ".yml"}
 
 
 def _digest(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    # Line endings normalised: a Windows checkout may turn LF into CRLF, which
+    # is not a change to the registration.
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def _resolve(name: str) -> Path | None:
@@ -60,9 +62,10 @@ def cited(result_dirs: tuple[Path, ...] | None = None) -> dict[str, list[str]]:
             for name in set(_REF.findall(text)):
                 reg = _resolve(name)
                 if reg is None:
-                    out.setdefault(f"MISSING:{name}", []).append(str(f.relative_to(ROOT)))
+                    out.setdefault(f"MISSING:{name}", []).append(f.relative_to(ROOT).as_posix())
                 else:
-                    out.setdefault(str(reg.relative_to(ROOT)), []).append(str(f.relative_to(ROOT)))
+                    out.setdefault(reg.relative_to(ROOT).as_posix(), []).append(
+                        f.relative_to(ROOT).as_posix())
     return out
 
 
