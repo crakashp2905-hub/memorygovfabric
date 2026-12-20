@@ -1,0 +1,23 @@
+{
+  "registration": "research/prereg/cp15-v3-real-provider.md",
+  "baselines_commit": "eee46100c0247ce8496b741ef2c7c16c554f4a01",
+  "frozen_at_commit": "3fd0a209babcae6cdbaf9114f1337417069bbca4",
+  "best_baseline": "qdrant_manual_value",
+  "headroom": 0.0,
+  "abandon": true,
+  "threshold_share_of_headroom": 0.5,
+  "false_block_margin": 0.01,
+  "bootstrap_seed": 7,
+  "heldout_seeds": [
+    20262101,
+    20262102,
+    20262103,
+    20262104,
+    20262105,
+    20262106,
+    20262107,
+    20262108,
+    20262109,
+    20262110
+  ]
+}

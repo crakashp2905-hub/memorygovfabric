@@ -1,19 +1,19 @@
 {
  "generated_by": "tools/results_manifest.py",
- "results": 345,
+ "results": 347,
  "missing_field_counts": {
-  "git_sha": 187,
-  "prereg": 185,
-  "dataset_digest": 340,
-  "model_id": 306,
-  "prompt_hash": 345,
-  "seed": 245,
-  "cost": 319,
-  "verdict": 260
+  "git_sha": 188,
+  "prereg": 187,
+  "dataset_digest": 342,
+  "model_id": 308,
+  "prompt_hash": 347,
+  "seed": 246,
+  "cost": 321,
+  "verdict": 262
  },
  "population_counts": {
   "synthetic_scripted": 15,
-  "unclassified": 330
+  "unclassified": 332
  },
  "rows": [
   {
@@ -770,6 +770,48 @@
    "experiment_id": "cp15-v2-protocol",
    "file": "research/results/cp15-v2-protocol.json",
    "file_sha256": "03777692982380c2cdb2db4a391ad333abacfe0f4944d07010904a49fd62032c",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": null,
+   "git_sha_source": null,
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
+   "config": null,
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp15-v3-baselines",
+   "file": "research/results/cp15-v3-baselines.json",
+   "file_sha256": "9849c0bf4c16260d44cc55aa7ab4a7f02561c6f4debbf9c052f6c73c6f51a81a",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "eee46100c0247ce8496b741ef2c7c16c554f4a01",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": [
+    20262001,
+    20262002,
+    20262003,
+    20262004,
+    20262005
+   ],
+   "config": null,
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp15-v3-protocol",
+   "file": "research/results/cp15-v3-protocol.json",
+   "file_sha256": "621904c069959a16abc94e593c3f7a16d3cedbef8319cd528fdf059df44cdb32",
    "file_sha256_basis": "UTF-8 file bytes with LF line endings",
    "prereg": null,
    "git_sha": null,

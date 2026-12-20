@@ -91,9 +91,9 @@
  ],
  "promoted_complete": true,
  "result_status_counts": {
-  "LEGACY_UNVERIFIED": 187,
+  "LEGACY_UNVERIFIED": 188,
   "PROMOTED": 5,
-  "RECORDED_WITH_COMMIT": 153
+  "RECORDED_WITH_COMMIT": 154
  },
  "results": [
   {
@@ -478,6 +478,31 @@
   },
   {
    "file": "research/results/cp15-v2-protocol.json",
+   "git_sha": null,
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash",
+    "seed"
+   ],
+   "population": "unclassified",
+   "status": "LEGACY_UNVERIFIED"
+  },
+  {
+   "file": "research/results/cp15-v3-baselines.json",
+   "git_sha": "eee46100c0247ce8496b741ef2c7c16c554f4a01",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/cp15-v3-protocol.json",
    "git_sha": null,
    "missing": [
     "dataset_digest",
