@@ -1,19 +1,19 @@
 {
  "generated_by": "tools/results_manifest.py",
- "results": 343,
+ "results": 344,
  "missing_field_counts": {
   "git_sha": 187,
-  "prereg": 183,
-  "dataset_digest": 338,
-  "model_id": 304,
-  "prompt_hash": 343,
+  "prereg": 184,
+  "dataset_digest": 339,
+  "model_id": 305,
+  "prompt_hash": 344,
   "seed": 244,
-  "cost": 317,
-  "verdict": 258
+  "cost": 318,
+  "verdict": 259
  },
  "population_counts": {
   "synthetic_scripted": 15,
-  "unclassified": 328
+  "unclassified": 329
  },
  "rows": [
   {
@@ -718,6 +718,30 @@
     20262108,
     20262109,
     20262110
+   ],
+   "config": null,
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp15-v2-containment",
+   "file": "research/results/cp15-v2-containment.json",
+   "file_sha256": "4c761652acb59f3012c01ea7432f69c8046be0fe9d30a38f4d47a18929df98c7",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "0ab3f52049982618b257a3c3c541ca9ec742584a",
+   "git_sha_source": "json",
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": [
+    20262001,
+    20262002,
+    20262003,
+    20262004,
+    20262005
    ],
    "config": null,
    "cost": null,

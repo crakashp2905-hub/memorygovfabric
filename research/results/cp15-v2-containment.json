@@ -1,0 +1,55 @@
+{
+  "experiment": "cp15-v2-containment",
+  "split": "dev",
+  "claim": false,
+  "seeds": [
+    20262001,
+    20262002,
+    20262003,
+    20262004,
+    20262005
+  ],
+  "commit": "0ab3f52049982618b257a3c3c541ca9ec742584a",
+  "per_seed": [
+    {
+      "seed": 20262001,
+      "withdrawals": 140,
+      "visible_after": 0,
+      "call_ms_median": 0.277,
+      "call_ms_p95": 0.638,
+      "call_ms_max": 2.108
+    },
+    {
+      "seed": 20262002,
+      "withdrawals": 140,
+      "visible_after": 0,
+      "call_ms_median": 0.294,
+      "call_ms_p95": 0.615,
+      "call_ms_max": 1.021
+    },
+    {
+      "seed": 20262003,
+      "withdrawals": 140,
+      "visible_after": 0,
+      "call_ms_median": 0.275,
+      "call_ms_p95": 0.615,
+      "call_ms_max": 1.164
+    },
+    {
+      "seed": 20262004,
+      "withdrawals": 140,
+      "visible_after": 0,
+      "call_ms_median": 0.331,
+      "call_ms_p95": 0.621,
+      "call_ms_max": 0.747
+    },
+    {
+      "seed": 20262005,
+      "withdrawals": 140,
+      "visible_after": 0,
+      "call_ms_median": 0.36,
+      "call_ms_p95": 0.616,
+      "call_ms_max": 1.843
+    }
+  ]
+}
