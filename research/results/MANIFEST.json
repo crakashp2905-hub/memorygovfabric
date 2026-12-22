@@ -1,19 +1,19 @@
 {
  "generated_by": "tools/results_manifest.py",
- "results": 348,
+ "results": 349,
  "missing_field_counts": {
   "git_sha": 188,
-  "prereg": 188,
-  "dataset_digest": 343,
-  "model_id": 309,
-  "prompt_hash": 348,
-  "seed": 246,
-  "cost": 322,
-  "verdict": 263
+  "prereg": 189,
+  "dataset_digest": 344,
+  "model_id": 310,
+  "prompt_hash": 349,
+  "seed": 247,
+  "cost": 323,
+  "verdict": 264
  },
  "population_counts": {
   "synthetic_scripted": 15,
-  "unclassified": 333
+  "unclassified": 334
  },
  "rows": [
   {
@@ -567,6 +567,24 @@
    "prereg": null,
    "git_sha": null,
    "git_sha_source": null,
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
+   "config": null,
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "cp14-09-signing",
+   "file": "research/results/cp14-09-signing.json",
+   "file_sha256": "209afd3aca2d1ddcf0f59ff049c122ac65cb3793de00299bff8e0fede0a4b2b5",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": "b27c60b80919e1f07cb5e9db6d2a9c7773f0936d",
+   "git_sha_source": "json",
    "dataset_digest": null,
    "model_id": null,
    "population": "unclassified",

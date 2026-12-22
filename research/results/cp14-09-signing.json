@@ -1,0 +1,105 @@
+{
+  "commit": "b27c60b80919e1f07cb5e9db6d2a9c7773f0936d",
+  "job": "signed-artifacts",
+  "job_id": 157351503620,
+  "record": {
+    "digest_mismatches": [],
+    "passed": true,
+    "signed": [
+      {
+        "bundle": "memorygovfabric-0.21.0-py3-none-any.whl.sigstore.json",
+        "bundle_sha256": "c60f18e04a11552ac75821fffe77dd0e17ba955fe29053bfa0763e166ec03bbd",
+        "digest_matches_file": true,
+        "file": "memorygovfabric-0.21.0-py3-none-any.whl",
+        "identity": "https://github.com/crakashp2905-hub/memorygovfabric/.github/workflows/ci.yml@refs/heads/claude/exposure-dependence-and-metrics",
+        "issuer": "https://token.actions.githubusercontent.com",
+        "media_type": "application/vnd.dev.sigstore.bundle.v0.3+json",
+        "rekor_integrated_time": 1797912682,
+        "rekor_log_index": 4538416830,
+        "sha256": "d052607469af779c22b8dd2a5e33e5014e8fb41bb8acb97d0974fd812f8879aa",
+        "signed_sha256": "d052607469af779c22b8dd2a5e33e5014e8fb41bb8acb97d0974fd812f8879aa"
+      },
+      {
+        "bundle": "memorygovfabric-0.21.0.tar.gz.sigstore.json",
+        "bundle_sha256": "864e06b60cdc4bee073b3fcd9eafdf5acd9572ad2a632baf2f1e14805fde278d",
+        "digest_matches_file": true,
+        "file": "memorygovfabric-0.21.0.tar.gz",
+        "identity": "https://github.com/crakashp2905-hub/memorygovfabric/.github/workflows/ci.yml@refs/heads/claude/exposure-dependence-and-metrics",
+        "issuer": "https://token.actions.githubusercontent.com",
+        "media_type": "application/vnd.dev.sigstore.bundle.v0.3+json",
+        "rekor_integrated_time": 1797912682,
+        "rekor_log_index": 4538416914,
+        "sha256": "1b1e26edeecb7e65d1e7beb6db84abac538779575287761171b98d6d2a119ec5",
+        "signed_sha256": "1b1e26edeecb7e65d1e7beb6db84abac538779575287761171b98d6d2a119ec5"
+      },
+      {
+        "bundle": "memorygovfabric-image.id.sigstore.json",
+        "bundle_sha256": "b780984c1ed23141eef1f8b55e579f9ca1a3f9211860e978c2c4d89305ce4339",
+        "digest_matches_file": true,
+        "file": "memorygovfabric-image.id",
+        "identity": "https://github.com/crakashp2905-hub/memorygovfabric/.github/workflows/ci.yml@refs/heads/claude/exposure-dependence-and-metrics",
+        "issuer": "https://token.actions.githubusercontent.com",
+        "media_type": "application/vnd.dev.sigstore.bundle.v0.3+json",
+        "rekor_integrated_time": 1797912682,
+        "rekor_log_index": 4538416870,
+        "sha256": "221e375267e24f01702ec3d737ce275989d0b3a644b30d94215d52e4a518cdfc",
+        "signed_sha256": "221e375267e24f01702ec3d737ce275989d0b3a644b30d94215d52e4a518cdfc"
+      },
+      {
+        "bundle": "memorygovfabric-image.tar.sigstore.json",
+        "bundle_sha256": "aa7786171adad63044c090301fbf767de09765f33c68e3693ea620acbfcbb45b",
+        "digest_matches_file": true,
+        "file": "memorygovfabric-image.tar",
+        "identity": "https://github.com/crakashp2905-hub/memorygovfabric/.github/workflows/ci.yml@refs/heads/claude/exposure-dependence-and-metrics",
+        "issuer": "https://token.actions.githubusercontent.com",
+        "media_type": "application/vnd.dev.sigstore.bundle.v0.3+json",
+        "rekor_integrated_time": 1797912682,
+        "rekor_log_index": 4538416829,
+        "sha256": "96277ccac6e46b1547d41f19c40184cc361903289b0ab909754e772f9a6d45ee",
+        "signed_sha256": "96277ccac6e46b1547d41f19c40184cc361903289b0ab909754e772f9a6d45ee"
+      },
+      {
+        "bundle": "memorygovfabric.cdx.json.sigstore.json",
+        "bundle_sha256": "a09be599011571386c34eb9eb9b56eb5e7bfba6e3c4e354bc7d4c13a5a993b79",
+        "digest_matches_file": true,
+        "file": "memorygovfabric.cdx.json",
+        "identity": "https://github.com/crakashp2905-hub/memorygovfabric/.github/workflows/ci.yml@refs/heads/claude/exposure-dependence-and-metrics",
+        "issuer": "https://token.actions.githubusercontent.com",
+        "media_type": "application/vnd.dev.sigstore.bundle.v0.3+json",
+        "rekor_integrated_time": 1797912682,
+        "rekor_log_index": 4538416825,
+        "sha256": "74207b875a2cae806cffc968f5f147cfb206085a0aff5d4f57c8e27bd2fc46a5",
+        "signed_sha256": "74207b875a2cae806cffc968f5f147cfb206085a0aff5d4f57c8e27bd2fc46a5"
+      },
+      {
+        "bundle": "memorygovfabric.intoto.json.sigstore.json",
+        "bundle_sha256": "d8bf20dc115872bb0be31a09e1b0fe2d6e176ce30c33956e642e66903f8aa157",
+        "digest_matches_file": true,
+        "file": "memorygovfabric.intoto.json",
+        "identity": "https://github.com/crakashp2905-hub/memorygovfabric/.github/workflows/ci.yml@refs/heads/claude/exposure-dependence-and-metrics",
+        "issuer": "https://token.actions.githubusercontent.com",
+        "media_type": "application/vnd.dev.sigstore.bundle.v0.3+json",
+        "rekor_integrated_time": 1797912682,
+        "rekor_log_index": 4538416826,
+        "sha256": "1ea95ac674bc53679f01b5059f908f3d3ac026b0eab2082739417b2c8ad81787",
+        "signed_sha256": "1ea95ac674bc53679f01b5059f908f3d3ac026b0eab2082739417b2c8ad81787"
+      }
+    ],
+    "unsigned": []
+  },
+  "source": "job log of https://github.com/crakashp2905-hub/memorygovfabric/actions/jobs/157351503620 (step 'Signing record'), copied verbatim",
+  "task": [
+    "CP14-09",
+    "CP16-03"
+  ],
+  "verification": {
+    "all_ok": true,
+    "command": "sigstore verify github --cert-identity <ci.yml@ref> --repository --sha --trigger --ref",
+    "negative_checks": {
+      "tampered_wheel": "refused: Bundle message digest mismatch",
+      "wrong_identity_release_yml": "refused: Certificate's SANs do not match"
+    },
+    "sigstore": "4.6.0"
+  },
+  "workflow": "CI"
+}

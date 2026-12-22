@@ -578,15 +578,23 @@
     {
       "id": "CP02-12",
       "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
-      "status": "BLOCKED_EXTERNAL",
+      "status": "DONE",
       "prerequisites": [],
-      "evidence": [],
-      "tests": [],
-      "command": null,
-      "verified_sha": null,
-      "environment": null,
-      "result": "not run: blocked",
-      "blocker": "package name, license and publisher ownership need the owner's decision"
+      "evidence": [
+        "LICENSE",
+        "NOTICE",
+        "pyproject.toml",
+        "docs/product/LICENSING_OPTIONS.md"
+      ],
+      "tests": [
+        "tests/test_license.py",
+        "tests/test_memory_fabric_migration.py"
+      ],
+      "command": "python -m pytest -q tests/test_license.py tests/test_memory_fabric_migration.py",
+      "verified_sha": "b27c60b80919e1f07cb5e9db6d2a9c7773f0936d",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b27c60b809, the commit recorded as verifying it",
+      "blocker": null
     },
     {
       "id": "CP03-01",
@@ -2941,20 +2949,26 @@
     {
       "id": "CP14-09",
       "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "prerequisites": [],
       "evidence": [
+        "research/results/cp14-09-signing.json",
+        "research/results/cp14-09-signing.md",
         "tools/sbom.py",
-        "research/results/cp16-03-artifact-qualification.json",
-        "uv.lock"
+        "tools/signing_record.py",
+        "uv.lock",
+        ".github/workflows/ci.yml"
       ],
       "tests": [
-        "tests/test_sbom.py::Sbom"
+        "tests/test_signing_workflow.py",
+        "tests/test_signing_record.py",
+        "tests/test_sbom.py::Sbom",
+        "tests/test_standing_rules.py"
       ],
-      "command": "python -m pytest -q tests/test_sbom.py",
-      "verified_sha": null,
-      "environment": null,
-      "result": "open: SBOM from uv.lock (106 components, 0 required), pinned lock, unsigned SLSA provenance in the release bundle, findings triage via tools/security_scan_triage.py and the CodeQL triage; artifact signing not done: needs a publisher signing identity from the owner",
+      "command": "python -m pytest -q tests/test_sbom.py tests/test_signing_record.py tests/test_signing_workflow.py tests/test_standing_rules.py",
+      "verified_sha": "b27c60b80919e1f07cb5e9db6d2a9c7773f0936d",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b27c60b809, the commit recorded as verifying it",
       "blocker": null
     },
     {
@@ -3230,13 +3244,17 @@
       "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
       "status": "BLOCKED_EXTERNAL",
       "prerequisites": [],
-      "evidence": [],
+      "evidence": [
+        "LICENSE",
+        "NOTICE",
+        "docs/product/LICENSING_OPTIONS.md"
+      ],
       "tests": [],
       "command": null,
       "verified_sha": null,
       "environment": null,
       "result": "not run: blocked",
-      "blocker": "licensing, package names and publisher accounts need the owner's approval"
+      "blocker": "publisher accounts: the memorygovfabric project and its trusted publisher (publish-pypi.yml, environments testpypi and pypi) must be created by the owner on pypi.org and test.pypi.org; no account action can be taken from here"
     },
     {
       "id": "CP16-02",
@@ -3256,20 +3274,26 @@
     {
       "id": "CP16-03",
       "owner": "C R Akash Preetham (project owner); work done by the implementation agent under the owner's direction",
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "prerequisites": [],
       "evidence": [
+        "research/results/cp14-09-signing.json",
+        "research/results/cp14-09-signing.md",
         "research/results/cp16-03-artifact-qualification.json",
         "tools/fresh_machine.py",
-        "tools/package_parity.py"
+        "tools/package_parity.py",
+        ".github/workflows/ci.yml"
       ],
       "tests": [
+        "tests/test_signing_workflow.py",
+        "tests/test_signing_record.py",
+        "tests/test_license.py",
         "tests/test_sbom.py::Sbom"
       ],
-      "command": "python -m pytest -q tests/test_sbom.py",
-      "verified_sha": null,
-      "environment": null,
-      "result": "open: wheel and sdist built from clean 6456a04c0712: twine strict, fresh-machine outside checkout, sdist/wheel parity and release-bundle checks pass; CI at 32612c60 builds and runs the container image and passes the v0.11.0 upgrade/rollback drill; nothing is signed and the image is not published",
+      "command": "python -m pytest -q tests/test_license.py tests/test_sbom.py tests/test_signing_record.py tests/test_signing_workflow.py",
+      "verified_sha": "b27c60b80919e1f07cb5e9db6d2a9c7773f0936d",
+      "environment": "GitHub Actions CI at the task's verified_sha, as defined by .github/workflows/ at that commit (the test matrix is Python 3.11-3.13 on Linux, macOS and Windows); per-job results for later candidates in research/results/candidates/",
+      "result": "passed at b27c60b809, the commit recorded as verifying it",
       "blocker": null
     },
     {

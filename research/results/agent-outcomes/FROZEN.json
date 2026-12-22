@@ -50,6 +50,13 @@
    "sha256": "be07c8fabef3a8399c93e40fe0ef5570336ef37d62bf0b6484629a6ee63a9943"
   },
   {
+   "commit": "b27c60b80919e1f07cb5e9db6d2a9c7773f0936d",
+   "history": [],
+   "path": "research/results/cp14-09-signing.json",
+   "producer": "CI job signed-artifacts (.github/workflows/ci.yml), log record",
+   "sha256": "209afd3aca2d1ddcf0f59ff049c122ac65cb3793de00299bff8e0fede0a4b2b5"
+  },
+  {
    "commit": "d2b33e08d3e235186083051e0a5fde87fe33799f",
    "history": [],
    "path": "research/results/cp15-09-performance-v2.json",

@@ -510,12 +510,23 @@
       "note": "README, claims, registry and Control Center limits reconciled by tools/check_product_claims.py and tests. CI green on all 43 jobs at this sha."
     },
     "CP02-12": {
-      "status": "BLOCKED_EXTERNAL",
+      "status": "DONE",
       "class": "REUSE",
       "reuses": [
         "docs/MEMORY_FABRIC_RELEASE_CHECKLIST.md"
       ],
-      "blocked_on": "package name, license and publisher ownership need the owner's decision"
+      "verified_sha": "b27c60b80919e1f07cb5e9db6d2a9c7773f0936d",
+      "tests": [
+        "tests/test_license.py",
+        "tests/test_memory_fabric_migration.py"
+      ],
+      "evidence": [
+        "LICENSE",
+        "NOTICE",
+        "pyproject.toml",
+        "docs/product/LICENSING_OPTIONS.md"
+      ],
+      "note": "Owner decisions recorded: package name memorygovfabric (asserted in tests/test_memory_fabric_migration.py), license Apache-2.0 (LICENSE, NOTICE, License-Expression in all three distributions, tests/test_license.py), publisher the owner. Source 0.21.0 is untagged and unpublished: the only tag and GitHub release is the historical v0.11.0, and PyPI has no memorygovfabric distribution. release.yml and publish-pypi.yml stay gated on MEMORY_FABRIC_RELEASE_GATES_PASSED and an approved SHA. Registering the PyPI project is part of CP16-01 and CP16-06."
     },
     "CP03-01": {
       "status": "DONE",
@@ -2361,17 +2372,24 @@
       "verified_sha": "8877976591ab23fd7adff6adc2d05c21d8c14ce3"
     },
     "CP14-09": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "NEW",
-      "evidence": [
-        "tools/sbom.py",
-        "research/results/cp16-03-artifact-qualification.json",
-        "uv.lock"
-      ],
+      "verified_sha": "b27c60b80919e1f07cb5e9db6d2a9c7773f0936d",
       "tests": [
-        "tests/test_sbom.py::Sbom"
+        "tests/test_signing_workflow.py",
+        "tests/test_signing_record.py",
+        "tests/test_sbom.py::Sbom",
+        "tests/test_standing_rules.py"
       ],
-      "note": "SBOM from uv.lock (106 components, 0 required), pinned lock, unsigned SLSA provenance in the release bundle, findings triage via tools/security_scan_triage.py and the CodeQL triage; artifact signing not done: needs a publisher signing identity from the owner"
+      "evidence": [
+        "research/results/cp14-09-signing.json",
+        "research/results/cp14-09-signing.md",
+        "tools/sbom.py",
+        "tools/signing_record.py",
+        "uv.lock",
+        ".github/workflows/ci.yml"
+      ],
+      "note": "CycloneDX SBOM from uv.lock and in-toto/SLSA provenance (tools/sbom.py), pinned lock, findings triage (tools/security_scan_triage.py, CodeQL triage, pip-audit, bandit, Trivy CRITICAL gate). Signing: the CI job signed-artifacts at b27c60b8 built wheel, sdist, SBOM, provenance and the saved container image from a clean exact checkout, signed all six with Sigstore keyless signing (GitHub OIDC identity ci.yml@refs/heads/claude/exposure-dependence-and-metrics, Rekor log indexes 4538416825-4538416914), verified each with sigstore verify github, and refused a tampered wheel (digest mismatch) and a wrong workflow identity (SAN mismatch). Signing was chosen by the owner. Signatures prove which workflow built which file from which commit, not that the code is safe."
     },
     "CP14-10": {
       "status": "BLOCKED_EXTERNAL",
@@ -2572,7 +2590,13 @@
     "CP16-01": {
       "status": "BLOCKED_EXTERNAL",
       "class": "NEW",
-      "blocked_on": "licensing, package names and publisher accounts need the owner's approval"
+      "blocked_on": "publisher accounts: the memorygovfabric project and its trusted publisher (publish-pypi.yml, environments testpypi and pypi) must be created by the owner on pypi.org and test.pypi.org; no account action can be taken from here",
+      "note": "Resolved with owner approval: Apache-2.0 for the whole repository, not open core (LICENSE, NOTICE, docs/product/LICENSING_OPTIONS.md, tests/test_license.py); package names memorygovfabric, memorygovfabric-labs and memeval; the owner is publisher. Third-party notices: the core has no runtime dependencies and the wheel bundles no third-party code; the container image installs cryptography, cffi and pycparser, whose own license files ship in their dist-info, and the SBOM lists every optional component. Only the publisher accounts remain.",
+      "evidence": [
+        "LICENSE",
+        "NOTICE",
+        "docs/product/LICENSING_OPTIONS.md"
+      ]
     },
     "CP16-02": {
       "status": "DEFERRED",
@@ -2583,17 +2607,24 @@
       ]
     },
     "CP16-03": {
-      "status": "IN_PROGRESS",
+      "status": "DONE",
       "class": "NEW",
-      "evidence": [
-        "research/results/cp16-03-artifact-qualification.json",
-        "tools/fresh_machine.py",
-        "tools/package_parity.py"
-      ],
+      "verified_sha": "b27c60b80919e1f07cb5e9db6d2a9c7773f0936d",
       "tests": [
+        "tests/test_signing_workflow.py",
+        "tests/test_signing_record.py",
+        "tests/test_license.py",
         "tests/test_sbom.py::Sbom"
       ],
-      "note": "wheel and sdist built from clean 6456a04c0712: twine strict, fresh-machine outside checkout, sdist/wheel parity and release-bundle checks pass; CI at 32612c60 builds and runs the container image and passes the v0.11.0 upgrade/rollback drill; nothing is signed and the image is not published"
+      "evidence": [
+        "research/results/cp14-09-signing.json",
+        "research/results/cp14-09-signing.md",
+        "research/results/cp16-03-artifact-qualification.json",
+        "tools/fresh_machine.py",
+        "tools/package_parity.py",
+        ".github/workflows/ci.yml"
+      ],
+      "note": "At b27c60b8, CI built signed wheel, sdist and container artifacts (a docker save archive plus image id) from a clean checkout of the exact SHA, Sigstore keyless, each verified (research/results/cp14-09-signing.md). In the same CI run: package (wheel and sdist installed in fresh venvs outside the checkout), fresh-machine on linux/macOS/Windows, rollback (store migration from v0.11.0, upgrade and rollback drill), docker, and the optional-dependency jobs (postgres, qdrant, crypto, mcp, langchain and framework contracts). The image is signed as an archive, not pushed to a registry; publication is CP16-06."
     },
     "CP16-04": {
       "status": "BLOCKED_EXTERNAL",

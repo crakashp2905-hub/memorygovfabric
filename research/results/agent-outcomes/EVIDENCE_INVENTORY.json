@@ -93,7 +93,7 @@
  "result_status_counts": {
   "LEGACY_UNVERIFIED": 188,
   "PROMOTED": 5,
-  "RECORDED_WITH_COMMIT": 155
+  "RECORDED_WITH_COMMIT": 156
  },
  "results": [
   {
@@ -374,6 +374,19 @@
    ],
    "population": "unclassified",
    "status": "LEGACY_UNVERIFIED"
+  },
+  {
+   "file": "research/results/cp14-09-signing.json",
+   "git_sha": "b27c60b80919e1f07cb5e9db6d2a9c7773f0936d",
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash",
+    "seed"
+   ],
+   "population": "unclassified",
+   "status": "RECORDED_WITH_COMMIT"
   },
   {
    "file": "research/results/cp15-09-performance-run1-6aaf0eaa.json",
