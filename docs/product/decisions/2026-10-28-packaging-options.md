@@ -41,7 +41,7 @@ do not claim universal truth, superior task accuracy or independent certificatio
 | Telemetry | Local diagnostics; explicitly opted-in pilot metrics; agreed hosted observability | Data inventory, consent, secret redaction, retention and deletion review |
 | Residency | Owner-operated local storage; private-region hosted storage | Actual deployment and provider contracts; model/embedding egress inventory |
 | Erasure | Current content-key destruction plus retained audit metadata | Index/cache/backup scope tests, external key custody and incident runbook |
-| License | Retain proprietary; revised commercial developer terms; separately reviewed community terms | Owner/legal decision and dependency rights; existing license remains in force |
+| License | Retain proprietary; revised commercial developer terms; separately reviewed community terms | Superseded 2026-12-22: the owner chose Apache-2.0 for the whole repository (`LICENSE`, `NOTICE`) |
 | Pricing experiment | Workflow-value interview; per-team/workspace hypothesis; bounded usage hypothesis | Real workload cost and willingness-to-pay interviews; no published quote |
 | Differentiation | Continuity, auditable lineage, governed correction and action-time evidence | Same-harness failure-rate comparisons and pilot outcomes; no unsupported novelty claim |
 

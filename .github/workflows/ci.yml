@@ -139,6 +139,91 @@ jobs:
           /tmp/s/bin/memorygovfabric --db /tmp/sd.db --json doctor > /tmp/sd.json
           python -c "import json;r=json.load(open('/tmp/sd.json'));bad=[f['name'] for f in r['findings'] if f['status']!='ok'];print('sdist doctor', r['sound'], bad);assert r['sound'] and not bad"
 
+  signed-artifacts:
+    # Sigstore keyless signing (checklist CP14-09, CP16-03). The wheel, sdist,
+    # CycloneDX SBOM, in-toto provenance and the saved container image are
+    # built from this exact commit and signed with a short-lived Fulcio
+    # certificate bound to this workflow's GitHub OIDC identity; each
+    # signature is recorded in Sigstore's public Rekor transparency log. No
+    # key exists to store or leak. Then every bundle is verified against the
+    # identity it must carry, and a tampered copy must fail verification.
+    # Not on pull_request: the branch push already signs the same commit.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install build "sigstore==4.6.0"
+
+      - name: Build from a clean checkout of this exact commit
+        run: |
+          test -z "$(git status --porcelain)"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -m build --outdir dist
+          python tools/audit_package_assets.py dist/*.whl dist/*.tar.gz
+          python tools/sbom.py --out dist/memorygovfabric.cdx.json \
+            --wheel dist/*.whl --provenance dist/memorygovfabric.intoto.json
+          docker build -t memorygovfabric:signed .
+          docker save -o dist/memorygovfabric-image.tar memorygovfabric:signed
+          docker inspect --format '{{.Id}}' memorygovfabric:signed > dist/memorygovfabric-image.id
+          ls -l dist
+
+      - name: Sign every artifact (keyless, GitHub OIDC)
+        run: python -m sigstore sign dist/*
+
+      - name: Verify every signature against this workflow's identity
+        run: |
+          identity="https://github.com/${GITHUB_REPOSITORY}/.github/workflows/ci.yml@${GITHUB_REF}"
+          for f in dist/*; do
+            case "$f" in *.sigstore.json) continue ;; esac
+            python -m sigstore verify github "$f" \
+              --cert-identity "$identity" --repository "$GITHUB_REPOSITORY" \
+              --sha "$GITHUB_SHA" --trigger "$GITHUB_EVENT_NAME" --ref "$GITHUB_REF"
+          done
+
+      - name: A tampered artifact and a wrong identity are both refused
+        run: |
+          wheel=$(ls dist/*.whl)
+          mkdir -p /tmp/tamper
+          cp "$wheel" /tmp/tamper/
+          printf 'x' >> "/tmp/tamper/$(basename "$wheel")"
+          if python -m sigstore verify github "/tmp/tamper/$(basename "$wheel")" \
+               --bundle "$wheel.sigstore.json" \
+               --cert-identity "https://github.com/${GITHUB_REPOSITORY}/.github/workflows/ci.yml@${GITHUB_REF}" \
+               --repository "$GITHUB_REPOSITORY"; then
+            echo "a tampered wheel verified"; exit 1
+          fi
+          if python -m sigstore verify github "$wheel" \
+               --cert-identity "https://github.com/${GITHUB_REPOSITORY}/.github/workflows/release.yml@${GITHUB_REF}" \
+               --repository "$GITHUB_REPOSITORY"; then
+            echo "a signature verified under the wrong workflow identity"; exit 1
+          fi
+          echo "tampered artifact and wrong identity refused"
+
+      - name: Signing record (file digests, signer, Rekor log index)
+        run: |
+          python tools/signing_record.py dist --out signing-record.json
+          {
+            echo '### Signed artifacts'
+            echo '```json'
+            cat signing-record.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-artifacts-${{ github.sha }}
+          path: |
+            dist/*
+            signing-record.json
+          retention-days: 14
+          if-no-files-found: error
+
   docker:
     # The image is a wheel on a slim base and nothing else, so the thing worth
     # checking is that it builds and that the server inside it answers over the

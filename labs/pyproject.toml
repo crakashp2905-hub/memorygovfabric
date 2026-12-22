@@ -8,8 +8,8 @@ version = "0.21.0"
 description = "Research components for MemoryGovFabric: causal decision replay (CDM), the Vega reader, agent-outcome harnesses."
 readme = "README.md"
 requires-python = ">=3.11"
-license = "LicenseRef-Proprietary"
-license-files = ["LICENSE"]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 # Labs builds on the core; the core never imports labs.
 dependencies = ["memorygovfabric==0.21.0"]
 

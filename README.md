@@ -10,7 +10,7 @@ acts on evidence that stopped being true.
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
 ![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
 ![MCP](https://img.shields.io/badge/MCP-stdio%20server-purple)
-![License](https://img.shields.io/badge/license-proprietary-lightgrey)
+![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 ```bash
 pip install . && memorygovfabric tour      # the whole idea in sixty seconds, nothing leaves your machine
@@ -252,7 +252,7 @@ and [schema](docs/SPEC.md).
 
 ## Built to be trusted
 
-- **Tested in the open.** **4834 tests** (see [the current baseline](docs/VALIDATION.md#current-baseline)),
+- **Tested in the open.** **4852 tests** (see [the current baseline](docs/VALIDATION.md#current-baseline)),
   a multi-store fault matrix and an adversarial release gate run in CI on
   Linux, macOS and Windows, across Python 3.11 to 3.13.
 - **Measured, not promised.** One store sustains **130 memory operations a
@@ -309,5 +309,5 @@ docker run -p 8765:8765 -v mf-data:/data -v mf-keys:/keys \
 
 ## License
 
-Copyright © 2026 C R Akash Preetham. All rights reserved. Proprietary; see
-[LICENSE](LICENSE).
+Copyright 2026 C R Akash Preetham. Licensed under the
+[Apache License, Version 2.0](LICENSE); see also [NOTICE](NOTICE).

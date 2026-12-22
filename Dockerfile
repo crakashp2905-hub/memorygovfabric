@@ -3,7 +3,7 @@
 # of the final layer.
 FROM python:3.13-slim AS build
 WORKDIR /src
-COPY pyproject.toml README.md LICENSE ./
+COPY pyproject.toml README.md LICENSE NOTICE ./
 COPY src ./src
 RUN pip install --no-cache-dir build && python -m build --wheel --outdir /dist
 
@@ -12,7 +12,7 @@ LABEL org.opencontainers.image.title="MemoryGovFabric" \
       org.opencontainers.image.description="Governed agent memory, valued by effect on outcomes." \
       org.opencontainers.image.source="https://github.com/crakashp2905-hub/memorygovfabric" \
       org.opencontainers.image.authors="C R Akash Preetham" \
-      org.opencontainers.image.licenses="LicenseRef-Proprietary"
+      org.opencontainers.image.licenses="Apache-2.0"
 
 COPY --from=build /dist/*.whl /tmp/
 # The production cryptography profile: AES-256-GCM from the maintained

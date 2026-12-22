@@ -56,8 +56,9 @@ class TestMemeval(unittest.TestCase):
 
 
     def test_the_licence_copy_matches_the_root(self) -> None:
-        root = PACKAGE.parent / "LICENSE"
-        assert (PACKAGE / "LICENSE").read_bytes() == root.read_bytes()
+        for name in ("LICENSE", "NOTICE"):
+            root = PACKAGE.parent / name
+            assert (PACKAGE / name).read_bytes() == root.read_bytes()
 
 
     def test_experiments_checks_is_the_same_module(self) -> None:

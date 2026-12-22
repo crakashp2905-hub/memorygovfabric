@@ -35,7 +35,7 @@ Build wheel and sdist once from the approved clean commit. Inspect archive
 members: only the canonical package, assets, typing marker and required legal/
 packaging files should ship. Tests, datasets, databases, caches and credentials
 must not ship. Install each independently outside the checkout. Save hashes,
-test output and exact source SHA. The alpha status and proprietary license are
+test output and exact source SHA. The alpha status and the Apache-2.0 license are
 unchanged; a renamed distribution is not a stability qualification.
 
 ## Owner-side setup

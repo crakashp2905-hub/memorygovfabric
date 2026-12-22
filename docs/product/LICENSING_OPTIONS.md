@@ -1,8 +1,10 @@
 # Licensing options (for the owner's decision)
 
-The code is proprietary as of 2026-10-26 ("All rights reserved"). That blocks outside
-contributors and reviewers, and makes a pilot a legal question for most
-companies. This page lays out the usual options; it decides nothing.
+**Decided 2026-12-22: Apache-2.0, fully open, with the owner as publisher.**
+The code was proprietary from 2026-10-26 ("All rights reserved") until then.
+This page is kept as the record of the options the owner weighed; the open-core
+split below is not adopted, and what a commercial tier would hold stays a
+proposal (checklist CP16-02).
 
 | option | what users may do | what it gives you | what it costs you |
 |---|---|---|---|

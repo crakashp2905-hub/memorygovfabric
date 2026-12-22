@@ -25,7 +25,7 @@ clean-wheel acceptance clears source-path overrides and runs outside the checkou
 | [`archive/`](archive/README.md) | Retired code and superseded documents, kept for history. Not built, linted or tested |
 
 Only files that tools look for at the root stay there: README, AGENTS.md,
-CHANGELOG.md, CONTRIBUTING.md, SECURITY.md, LICENSE and the build files.
+CHANGELOG.md, CONTRIBUTING.md, SECURITY.md, LICENSE, NOTICE and the build files.
 Everything else that is prose goes in `docs/`; the only other Markdown files are the
 package READMEs (`examples/`, `labs/`, `memeval/`, `archive/`). Data stays beside the
 code that produces it, so a research report is in `docs/research/results/` and its raw
@@ -36,6 +36,15 @@ path (56 preregistrations and reports): it stays in `research/` where that recor
 it, because moving it would break the evidence. Retire material by moving it to
 `archive/` and listing it in [archive/README.md](archive/README.md), not by
 deleting it.
+
+## Licensing of contributions
+
+The repository is licensed under the [Apache License, Version 2.0](LICENSE),
+with the copyright notice in [NOTICE](NOTICE). Under section 5 of that
+license, a contribution you submit is licensed under the same terms unless you
+say otherwise in writing. `labs/` and `memeval/` carry byte-identical copies of
+`LICENSE` and `NOTICE` because a distribution cannot ship files from outside
+its own directory; `tests/test_license.py` fails if they drift.
 
 ## Before you push
 

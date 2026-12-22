@@ -10,8 +10,8 @@ readme = "README.md"
 requires-python = ">=3.11"
 # PEP 639: an SPDX expression and the file, so `License:` is a short
 # identifier rather than the whole licence text pasted into the metadata.
-license = "LicenseRef-Proprietary"
-license-files = ["LICENSE"]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "C R Akash Preetham", email = "crakashp2905@gmail.com" }]
 maintainers = [{ name = "C R Akash Preetham", email = "crakashp2905@gmail.com" }]
 keywords = ["agent-memory", "llm", "mcp", "provenance", "audit", "governance", "federation",

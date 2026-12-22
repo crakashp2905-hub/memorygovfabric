@@ -1,4 +1,4 @@
-include LICENSE README.md pyproject.toml
+include LICENSE NOTICE README.md pyproject.toml
 recursive-include src/memorygovfabric *.py py.typed *.html *.json
 prune tests
 prune research

@@ -19,8 +19,8 @@ from scan_secrets import ALLOWED_SNIPPETS, is_allowed  # noqa: E402
 
 TEXT_SUFFIXES = {".py", ".pyi", ".json", ".html", ".txt", ".md", ".toml",
                  ".cfg", ".in", ".typed"}
-TEXT_BASENAMES = {"LICENSE", "WHEEL", "METADATA", "RECORD", "PKG-INFO"}
-SDIST_ROOT_FILES = {"LICENSE", "MANIFEST.in", "README.md", "PKG-INFO",
+TEXT_BASENAMES = {"LICENSE", "NOTICE", "WHEEL", "METADATA", "RECORD", "PKG-INFO"}
+SDIST_ROOT_FILES = {"LICENSE", "NOTICE", "MANIFEST.in", "README.md", "PKG-INFO",
                     "pyproject.toml", "setup.cfg"}
 SDIST_META_FILES = {"PKG-INFO", "SOURCES.txt", "dependency_links.txt", "entry_points.txt",
                     "requires.txt", "top_level.txt"}
@@ -38,7 +38,7 @@ def allowed_member(name: str, kind: str) -> bool:
                  and (suffix in TEXT_SUFFIXES or parts[-1] == "py.typed"))
                 or (len(parts) >= 2 and parts[0].endswith(".dist-info")
                     and parts[-1] in {"METADATA", "WHEEL", "RECORD", "top_level.txt",
-                                      "entry_points.txt", "LICENSE"}))
+                                      "entry_points.txt", "LICENSE", "NOTICE"}))
     if kind == "sdist":
         if len(parts) < 2 or not parts[0].startswith("memorygovfabric-"):
             return False

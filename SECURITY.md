@@ -169,7 +169,7 @@ disappears.
 | GW8 | **Source impersonation and out-of-band writes**: a record written to the provider directly poses as governed memory | The ledger is authoritative. A provider record with no ledger entry is `ungoverned`; one whose content differs from the ledger is `modified_out_of_band`; in `enforce` both are withheld, and `reconcile` reports and repairs them | `tests/test_gateway.py::LocalProviderContract` (`test_out_of_band_and_stale_copies_are_withheld_in_enforce`), `tests/test_gateway.py::FailureHandling` |
 | GW9 | **Stale cache**: a provider copy outlives a correction | Search results are judged against the ledger on every call (`stale_copy`, `withdrawn`); a protected action fails closed when the provider cannot be checked | `tests/test_gateway.py::FailureHandling` (`test_provider_down_fails_protected_actions_closed`), `tests/test_gateway.py::LocalProviderContract` |
 | GW10 | **Graph leakage**: blast radius reveals content or crosses tenants | The impact graph holds ids, kinds and digests only, never content; cross-tenant edges are refused and counted; traversal is read-only and budgeted | `tests/test_blast_radius.py::Identity` (`test_cross_tenant_edges_are_refused_and_counted`), `tests/test_blast_radius.py::Impact` (`test_the_graph_holds_no_content`, `test_impact_is_read_only`) |
-| GW11 | **Supply chain** | The core has no runtime dependencies (`dependencies = []`); extras are audited with `pip-audit` and the package with `bandit` in CI; `uv.lock` pins the resolved set; the release bundle carries a CycloneDX SBOM built from the lock (resolved versions, purls, sdist hashes) and an unsigned SLSA provenance statement (`tools/sbom.py`). Artifacts are **not signed** | `tests/test_sbom.py::Sbom`, CI jobs `security` and `release-evidence` |
+| GW11 | **Supply chain** | The core has no runtime dependencies (`dependencies = []`); extras are audited with `pip-audit` and the package with `bandit` in CI; `uv.lock` pins the resolved set; the release bundle carries a CycloneDX SBOM built from the lock (resolved versions, purls, sdist hashes) and an SLSA provenance statement (`tools/sbom.py`). CI signs the wheel, sdist, SBOM, provenance and the saved container image with **Sigstore keyless signing** on every push, verifies each bundle against the workflow identity, and checks that a tampered copy and a wrong identity are refused (see *Verifying a signed artifact*). The image is not published to a registry | `tests/test_sbom.py::Sbom`, `tests/test_signing_workflow.py`, `tests/test_signing_record.py`, CI jobs `security`, `release-evidence` and `signed-artifacts` |
 | GW12 | **One credential, every tenant**: a leaked provider key reads every tenant | `TenantProviders` gives each tenant its own provider credential; `qdrant_scoped_token` limits a Qdrant token to that tenant's collection, with an expiry; `rotate` and `revoke` act on one tenant, and a revoked tenant fails closed. `allowed_hosts` restricts where a provider may connect | `tests/test_gateway_tenants.py` (`Routing`, `Egress`, `ScopedToken`; `QdrantScopedTokens` and `QdrantTenantContract` against a real Qdrant with JWT RBAC) |
 | GW13 | **The gateway's own network surface**: a browser, an unauthenticated caller or an agent drives it beyond its role | `gateway serve` keeps the agent API's transport rules (no plain HTTP off loopback without `--behind-tls`, `Origin` refused, 64 KiB bodies, one identical 401). A valid credential without the permission gets `permission_denied`; MCP exposes no administrative tool; the Control Center's gateway view opens the database read-only and calls no provider | `tests/test_gateway_serving.py::Http`, `tests/test_gateway_serving.py::Mcp`, `tests/test_gateway_serving.py::Snapshot` |
 
@@ -186,6 +186,29 @@ disappears.
   feed, so a direct write stays unseen until the next reconcile or search hits it.
 - **Hostile-input limits cover the JSONL scanner and the Qdrant transport.**
   The SQLite and PostgreSQL scan adapters trust their database's own limits.
+
+## Verifying a signed artifact
+
+The `signed-artifacts` CI job builds the wheel, sdist, CycloneDX SBOM, in-toto
+provenance and a `docker save` of the container image from one exact commit,
+signs each with [Sigstore](https://www.sigstore.dev/) keyless signing and
+uploads them with their `<file>.sigstore.json` bundles and a
+`signing-record.json` (file sha256, signer identity, Rekor log index). There
+is no long-lived signing key: the certificate is issued for the GitHub
+Actions OIDC identity of that workflow run and the signature is recorded in
+Sigstore's public transparency log, which therefore names this repository,
+the workflow and the commit. To check a downloaded file:
+
+```bash
+pip install "sigstore==4.6.0"
+python -m sigstore verify github memorygovfabric-0.21.0-py3-none-any.whl \
+  --cert-identity "https://github.com/crakashp2905-hub/memorygovfabric/.github/workflows/ci.yml@refs/heads/<branch>" \
+  --repository crakashp2905-hub/memorygovfabric --sha <commit>
+```
+
+A signature says which workflow built the file from which commit. It does not
+say the code is safe, and nothing is published to PyPI or a registry by this
+job (checklist CP16-05, CP16-06).
 
 ## Known gaps
 

@@ -5,6 +5,28 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 
 ## [Unreleased]
 
+### Changed (licensing)
+
+- **Licensed under Apache-2.0.** The owner chose Apache-2.0, with themselves as
+  publisher, replacing the previous all-rights-reserved terms. `LICENSE` is the
+  Apache License 2.0 text and `NOTICE` carries the copyright line. Both ship
+  in the core, `memorygovfabric-labs` and `memeval` wheels and sdists
+  (`License-Expression: Apache-2.0`), and the container label says the same.
+  `tests/test_license.py` keeps every place that states the license in
+  agreement.
+
+### Added (supply chain)
+
+- **Sigstore keyless signing in CI.** The `signed-artifacts` job builds the
+  wheel, sdist, CycloneDX SBOM, in-toto provenance and a saved container image
+  from a clean checkout of the exact commit. It signs each with a short-lived
+  certificate for the workflow's GitHub OIDC identity, recorded in Sigstore's
+  public Rekor log. Then it verifies every bundle against that identity and
+  checks that a tampered wheel and a wrong workflow identity are refused.
+  `tools/signing_record.py` lists each file's digest, signer and log index,
+  and fails on an unsigned file or a bundle for other bytes. How to verify a
+  download is in SECURITY.md. Nothing is published to PyPI or a registry.
+
 ### Fixed (performance and HTTP)
 
 - **Corroboration badges no longer scan the whole store.** `consensus.support`

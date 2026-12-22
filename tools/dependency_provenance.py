@@ -29,7 +29,7 @@ def main(output: Path | None = None) -> int:
     dirty = bool(subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
                                 capture_output=True, text=True, check=True).stdout.strip())
     package_inputs_dirty = bool(subprocess.run(
-        ["git", "status", "--porcelain", "--", "pyproject.toml", "README.md", "LICENSE", "src"],
+        ["git", "status", "--porcelain", "--", "pyproject.toml", "README.md", "LICENSE", "NOTICE", "src"],
         cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip())
     distributions = sorted({name.lower().replace("_", "-") for values in
                             [project.get("dependencies", [])] +
@@ -121,7 +121,7 @@ def main(output: Path | None = None) -> int:
             "generator_sha256": digest(Path(__file__)),
             "input_sha256": {
                 path: digest(ROOT / path)
-                for path in ("pyproject.toml", "README.md", "LICENSE")
+                for path in ("pyproject.toml", "README.md", "LICENSE", "NOTICE")
             },
             "lock_sha256": digest(lock_path) if lock else None,
             "build_repeatability_sha256": (digest(repeatability_path)

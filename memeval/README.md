@@ -1,7 +1,7 @@
 # memeval
 
 An evaluation harness for agent memory that **refuses to give a verdict when
-the run made one of the usual mistakes**. Proprietary, under the repository's
+the run made one of the usual mistakes**. Apache-2.0, under the repository's
 [LICENSE](../LICENSE); a separate distribution, not a separate licence. It uses only the standard library and
 doesn't depend on MemoryGovFabric, which it was extracted from.
 

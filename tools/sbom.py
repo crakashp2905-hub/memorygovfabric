@@ -11,9 +11,10 @@ groups are not shipped and are not listed.
 
 The provenance is an in-toto v1 statement with a SLSA v1 build predicate,
 naming each wheel by sha256, the exact commit and whether the tree was clean.
-It is **unsigned**: signing needs a publisher identity the owner has not set
-up (checklist CP14-09, CP16-03), and an unsigned statement proves nothing about
-who built the artifact. It records what was built from what.
+This tool writes it unsigned; it records what was built from what. The CI job
+`signed-artifacts` then signs it, with the wheel, sdist and SBOM, using
+Sigstore keyless signing, which is what binds it to who built it (SECURITY.md,
+"Verifying a signed artifact").
 """
 
 from __future__ import annotations
