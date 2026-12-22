@@ -1,19 +1,19 @@
 {
  "generated_by": "tools/results_manifest.py",
- "results": 349,
+ "results": 350,
  "missing_field_counts": {
-  "git_sha": 188,
-  "prereg": 189,
-  "dataset_digest": 344,
-  "model_id": 310,
-  "prompt_hash": 349,
-  "seed": 247,
-  "cost": 323,
-  "verdict": 264
+  "git_sha": 189,
+  "prereg": 190,
+  "dataset_digest": 345,
+  "model_id": 311,
+  "prompt_hash": 350,
+  "seed": 248,
+  "cost": 324,
+  "verdict": 265
  },
  "population_counts": {
   "synthetic_scripted": 15,
-  "unclassified": 334
+  "unclassified": 335
  },
  "rows": [
   {
@@ -2318,6 +2318,41 @@
    "prompt_hash": null,
    "seed": null,
    "config": null,
+   "cost": null,
+   "verdict": null,
+   "parsable": true
+  },
+  {
+   "experiment_id": "guard-live-v1",
+   "file": "research/results/guard-live-v1.json",
+   "file_sha256": "a463a67f73e8a5eca0ce40cd5a32823a784e552471fcb6a06d5f8a730bf07853",
+   "file_sha256_basis": "UTF-8 file bytes with LF line endings",
+   "prereg": null,
+   "git_sha": null,
+   "git_sha_source": null,
+   "dataset_digest": null,
+   "model_id": null,
+   "population": "unclassified",
+   "prompt_hash": null,
+   "seed": null,
+   "config": {
+    "registration": "research/prereg/guard-live-v1.md",
+    "seeds": [
+     20263101,
+     20263102,
+     20263103,
+     20263104,
+     20263105
+    ],
+    "data": "test.jsonl",
+    "data_sha256": "7ad1808dbc30c62e0a1427a53022d0dfaff668a1fde3c4b612a2d266edd753ad",
+    "pages": 1548,
+    "model_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+    "embedder": "BAAI/bge-small-en-v1.5",
+    "qdrant": "1.15.1",
+    "commit": "59b921ff302e0eb44e9a0c1a5161bee1128ecc86",
+    "tree_dirty": false
+   },
    "cost": null,
    "verdict": null,
    "parsable": true

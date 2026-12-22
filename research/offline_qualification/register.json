@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "023c80f858e0ebdbc42f1ade73f934c98e388e16",
+    "commit": "59b921ff302e0eb44e9a0c1a5161bee1128ecc86",
     "dirty": true
   },
   "summary": {
@@ -1532,7 +1532,7 @@
         "benchmarks/scoreboard.py": "c0e2279fbcd3113ff7bf0d268a12dae17ce959191a69917fb9aad65ab7325c71",
         "tests/test_status_at_head.py": "aca519b8463837eeb04630716fc9540770070150f2c17277b2e253dafffc2ddf",
         "tests/test_benchmarks.py": "83a2538d988fec3cf5d6d3da4121c1e6f5c0798564e538b13215c22756a6170e",
-        "research/results/MANIFEST.json": "89508c27c51c43847bc66e32b3b07643194dfd85650f769b89b4b5ff05f251cb",
+        "research/results/MANIFEST.json": "74de03b49bd5eccd526ff39c513bd94f966c68802d8f77ffbe4894d7aa79368b",
         "docs/research/results/BENCHMARK_SCOREBOARD.md": "c22efaffd0430abfaa8299916e260a1d051c02ef4b225213fa9219304d5c2c8b",
         "research/results/r1-population-separation-tests.xml": "d8ca2e2719072d338a0ceffbc39ce6da6379c962c0c3683269ac2ac4800b4800"
       },
@@ -3115,7 +3115,7 @@
       ],
       "evidence_digests": {
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "CHANGELOG.md": "5afef2117e2fb3e315059ec8bdc88f134f45569ca4fb5625c85e2ebed89f4251",
+        "CHANGELOG.md": "05d721f28dbd22cc15db6613ea83874658b75ea134b14521fc152346d56153da",
         "tools/gen_reference.py": "df25999f622b74b08d951c0ae056db4ae1970f4ee70faa4054c1de8e2a5cb341",
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
@@ -3215,7 +3215,7 @@
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "CHANGELOG.md": "5afef2117e2fb3e315059ec8bdc88f134f45569ca4fb5625c85e2ebed89f4251",
+        "CHANGELOG.md": "05d721f28dbd22cc15db6613ea83874658b75ea134b14521fc152346d56153da",
         "tests/test_requirement_graph.py": "b96577f87dc6746e7961ae6d01e42ff76295e30286d481ff3b28023612b33250",
         "tests/test_reference_docs.py": "8f3aa7067587fb1833ed96f6aec265cc88fc4b763fd1f4e32d4e8061cfa0d44c",
         "tests/test_doc_links.py": "b5fa71befaa596a270876b72eb0e5ac77eb486a27e32f04e4ff1abf324986e99",
@@ -3259,7 +3259,7 @@
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "CHANGELOG.md": "5afef2117e2fb3e315059ec8bdc88f134f45569ca4fb5625c85e2ebed89f4251",
+        "CHANGELOG.md": "05d721f28dbd22cc15db6613ea83874658b75ea134b14521fc152346d56153da",
         "tests/test_action_requirements.py": "28d8b8bb98f703441dec606da7b9d2ea76a5ca1e041689aa54e7bf97d635299f",
         "tests/test_authority.py": "102c9f3d20a48fff45d8655c8409125096da2eb6346cbed37f961e57d7ae1f58",
         "tests/test_certificates.py": "684e7eb35be42f8d19b410bcfd97bb5aec170066f191e42f549b66196df487c9",
@@ -3312,7 +3312,7 @@
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "CHANGELOG.md": "5afef2117e2fb3e315059ec8bdc88f134f45569ca4fb5625c85e2ebed89f4251",
+        "CHANGELOG.md": "05d721f28dbd22cc15db6613ea83874658b75ea134b14521fc152346d56153da",
         "tests/test_requirement_explanations.py": "cb02e8704ffe89e6cf4a034ec9c9353d2c9b56dc3bac58492f004e5bbc776b06",
         "tests/test_requirement_graph.py": "b96577f87dc6746e7961ae6d01e42ff76295e30286d481ff3b28023612b33250",
         "tests/test_action_requirements.py": "28d8b8bb98f703441dec606da7b9d2ea76a5ca1e041689aa54e7bf97d635299f",
@@ -3367,7 +3367,7 @@
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "CHANGELOG.md": "5afef2117e2fb3e315059ec8bdc88f134f45569ca4fb5625c85e2ebed89f4251",
+        "CHANGELOG.md": "05d721f28dbd22cc15db6613ea83874658b75ea134b14521fc152346d56153da",
         "tests/test_action_requirements.py": "28d8b8bb98f703441dec606da7b9d2ea76a5ca1e041689aa54e7bf97d635299f",
         "tests/test_answerability.py": "07e0e255f4a0953b50eb3510ff5c452b4a35f829a5c903bdbdbddbfcf165daf8",
         "tests/test_requirement_explanations.py": "cb02e8704ffe89e6cf4a034ec9c9353d2c9b56dc3bac58492f004e5bbc776b06",
@@ -3418,7 +3418,7 @@
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "CHANGELOG.md": "5afef2117e2fb3e315059ec8bdc88f134f45569ca4fb5625c85e2ebed89f4251",
+        "CHANGELOG.md": "05d721f28dbd22cc15db6613ea83874658b75ea134b14521fc152346d56153da",
         "tests/test_action_requirements.py": "28d8b8bb98f703441dec606da7b9d2ea76a5ca1e041689aa54e7bf97d635299f",
         "tests/test_authority.py": "102c9f3d20a48fff45d8655c8409125096da2eb6346cbed37f961e57d7ae1f58",
         "tests/test_certificates.py": "684e7eb35be42f8d19b410bcfd97bb5aec170066f191e42f549b66196df487c9",
@@ -3520,7 +3520,7 @@
         "docs/READ_ONLY_ADVISORIES.md": "844048c0877487fb2437e3173b3e47ea22bc8ef7e70476424a5b5fa23cbb09e9",
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
-        "CHANGELOG.md": "5afef2117e2fb3e315059ec8bdc88f134f45569ca4fb5625c85e2ebed89f4251",
+        "CHANGELOG.md": "05d721f28dbd22cc15db6613ea83874658b75ea134b14521fc152346d56153da",
         "tests/test_advisory.py": "f4c782d22b638a0d40a601ac5fc053641dcfde68a7d5bce012de6d9969ab2a6e",
         "tests/test_action_requirements.py": "28d8b8bb98f703441dec606da7b9d2ea76a5ca1e041689aa54e7bf97d635299f",
         "tests/test_reference_docs.py": "8f3aa7067587fb1833ed96f6aec265cc88fc4b763fd1f4e32d4e8061cfa0d44c",
@@ -3604,7 +3604,7 @@
         "docs/AUTHORIZATION_PROOF_RECEIPTS.md": "bdbfa667fb5e5d8e571d1fec9e16021900dd9acfb8471da3db7a78e489319013",
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
-        "CHANGELOG.md": "5afef2117e2fb3e315059ec8bdc88f134f45569ca4fb5625c85e2ebed89f4251",
+        "CHANGELOG.md": "05d721f28dbd22cc15db6613ea83874658b75ea134b14521fc152346d56153da",
         "tests/test_authorization_receipt.py": "c3da069fa47f6ea0ff10aa3e2190764b4261a15ab332ba57f685375d1e020d75",
         "tests/test_action_execution_receipt.py": "c6337572843516932c31608ef70668987bb89aa35d58ada5c952d694c97f7e7c",
         "tests/test_action_requirements.py": "28d8b8bb98f703441dec606da7b9d2ea76a5ca1e041689aa54e7bf97d635299f",
@@ -5110,7 +5110,7 @@
       ],
       "evidence_digests": {
         "tests/test_duplicates.py": "1cda1f682ab93649fc79dbe89b56940fa8af889dcf207e1de647dbc8662952f0",
-        "docs/LIMITATIONS.md": "c2a6b50ef291a669bf212c769e24a7f2d8b0c0240253b5351e0636a06e4b4fdf",
+        "docs/LIMITATIONS.md": "80db30269ed16d2ce54e9986fdea50e277d368b1d79e3cd510367c882783cc27",
         "research/results/h1-06-copy-laundering-tests.xml": "5b8439897a5060264f231632f862fedb05171514de04607b45c0f9a8664bfbcb"
       },
       "evidence_issues": {},
@@ -5647,7 +5647,7 @@
       ],
       "evidence_digests": {
         "tests/test_personal_data_redaction.py": "32183da13f9d0fc1c36a346a510964a9a57c3d092bd018dc5d920ae9c606ea5b",
-        "tools/scan_secrets.py": "64f868dc67174678535fd7a97046a8a6adca481a8ce26561aebbfab4a988dd6e",
+        "tools/scan_secrets.py": "250cdcfa2f6f0981be377d8687254be2c12e7684e6e177605f26e3666395d3d4",
         "research/results/h3-05-personal-data-redaction.json": "56f307ea684ac08ef56414b32e6b08d6785fc2e1292c0147aa6b3013659d5f8c",
         "research/results/h3-05-personal-data-redaction-tests.xml": "55945996c93d0c540dd450fa2e5b6a93a87d3ddbc2083541820865b377967e49"
       },
@@ -7847,7 +7847,7 @@
         "tests/test_examples_run.py": "1300543c0c813637d12897baa5c78022c9db4fe1c189e0d5522630e39ced5c6b",
         "tests/test_doc_examples.py": "21e9fdec8e456020c4083bafed9fd9d5399be5b965d83411f166009384fc8297",
         "tests/test_reference_docs.py": "8f3aa7067587fb1833ed96f6aec265cc88fc4b763fd1f4e32d4e8061cfa0d44c",
-        "tests/test_user_docs_no_research.py": "e32572b225a6c47ba81fd1ff22fcaa8ea4fac4eaa92f00017e9befc2a0d473ee",
+        "tests/test_user_docs_no_research.py": "1f9c26355ce55147cc85d6928e86ceb2a62d1330a9887b53ccecce3f332bde9a",
         "research/results/p5-05-documentation-examples.xml": "0b13d3cbe9773046574881b3b6a9e6f820d7cf0a1f89a00de67d97d3a32d8553"
       },
       "evidence_issues": {},
@@ -7866,7 +7866,7 @@
         "docs/KNOWN_GAPS.md"
       ],
       "evidence_digests": {
-        "docs/LIMITATIONS.md": "c2a6b50ef291a669bf212c769e24a7f2d8b0c0240253b5351e0636a06e4b4fdf",
+        "docs/LIMITATIONS.md": "80db30269ed16d2ce54e9986fdea50e277d368b1d79e3cd510367c882783cc27",
         "docs/KNOWN_GAPS.md": "e4f371f85c4f32051f005a46502e7200eb23364effca3ef064688bf5386c5ede"
       },
       "evidence_issues": {},
@@ -7902,7 +7902,7 @@
         "docs/PRODUCT_READINESS.md"
       ],
       "evidence_digests": {
-        "docs/LIMITATIONS.md": "c2a6b50ef291a669bf212c769e24a7f2d8b0c0240253b5351e0636a06e4b4fdf",
+        "docs/LIMITATIONS.md": "80db30269ed16d2ce54e9986fdea50e277d368b1d79e3cd510367c882783cc27",
         "docs/PRODUCT_READINESS.md": "cdee85a93beae602d9fbbdd0772ae1b70e0cbfd4124fdd5f82843294f3cc4bb0"
       },
       "evidence_issues": {},

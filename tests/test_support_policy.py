@@ -32,7 +32,8 @@ class SupportPolicy(unittest.TestCase):
         current = [row for row in table.splitlines() if "current source version" in row]
         self.assertEqual(len(current), 1, table)
         self.assertIn(f"| {memorygovfabric.__version__} |", current[0])
-        self.assertIn(f"tagged `v{memorygovfabric.__version__}`", current[0])
+        # Until the owner pushes the tag, the page must say there is none.
+        self.assertIn("not tagged", current[0])
 
     def test_the_migration_table_reaches_the_schema_version(self) -> None:
         text = (ROOT / "docs" / "MIGRATION.md").read_text(encoding="utf-8")

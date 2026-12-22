@@ -5,6 +5,34 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 
 ## [Unreleased]
 
+### Added (the guard)
+
+- **`memorygovfabric.guard`** (experimental): block an action when a fact it relies on was
+  withdrawn, edited or deleted, over a Qdrant collection you already have. It reads
+  the collection and never writes to it. Guide: [docs/GUARD.md](docs/GUARD.md).
+- `experiments/guard_effort.py` holds a hand-written version to the same 14 behaviour
+  checks. `experiments/guard_live.py` compares them with a real model on real edits: they
+  made the same decision in all 192 held-out cases, and the guard missed one of its five
+  registered gates (false blocks 0.038 against a limit of 0.02). Result:
+  [guard-live-v1](research/results/guard-live-v1.md).
+
+### Changed (one job, less surface)
+
+- The README covers one use case: stop agents acting on withdrawn facts. The section
+  "Why teams adopt it" is gone, because no team has. `docs/README.md` lists five
+  pages; the full index moved to `docs/ALL_DOCS.md`.
+- `memorygovfabric.__all__` lists 24 names instead of 115. The other 91 still import
+  from the package, so no code breaks, but `from memorygovfabric import *` brings in
+  only the 24.
+- `publish-pypi.yml` has an `alpha` channel for invited testers with its own approval
+  variable. The `release` channel still needs every release gate. Nothing is published.
+
+### Fixed (documentation)
+
+- Several pages said 0.21.0 was tagged `v0.21.0`. It is not; the only tag is `v0.11.0`.
+- `docs/PYPI_PUBLISHING.md` said another company uses the MemoryGovFabric name. The
+  finding was about the project's previous name.
+
 ### Changed (licensing)
 
 - **Licensed under Apache-2.0.** The owner chose Apache-2.0, with themselves as

@@ -65,7 +65,7 @@ Some documents are **generated**, and CI fails if they are stale:
 `tools/check.py` runs all three. Other checks that guard the docs:
 
 - every relative link resolves (`tests/test_doc_links.py`);
-- every doc in `docs/` is in `docs/README.md` (`tests/test_doc_index.py`);
+- every doc in `docs/` is in `docs/ALL_DOCS.md` (`tests/test_doc_index.py`);
 - every Python block in the README, quickstart, concepts and cookbook runs
   (`tests/test_doc_examples.py`), and every offline example runs
   (`tests/test_examples_run.py`);

@@ -8,7 +8,7 @@ relying on it for something that matters. Anything fixed since is in the
 
 | limitation | what to do |
 |---|---|
-| **It checks only the facts named in `because`.** An agent that acts on a fact it didn't name is not stopped. | Pass every search hit. [GUARD.md](GUARD.md) reports how often a small model named the right one. |
+| **It checks only the facts named in `because`.** An agent that acts on a fact it didn't name is not stopped. | Pass every search hit when the action can't be undone. It also blocks more good actions: 52% in [our test](GUARD.md#tested-with-a-real-model), against 3.8% when passing only what the model cited. |
 | **It has been used by nobody outside this project.** | Try it on something reversible first. |
 
 ## Security

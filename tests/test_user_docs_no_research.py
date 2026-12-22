@@ -2,7 +2,7 @@
 
 They may state what the product does and what it does not. They do not link
 into `research/`, cite experiment ids, or use the vocabulary of the research
-process. That material is for maintainers (docs/README.md, "For maintainers").
+process. That material is for maintainers (docs/ALL_DOCS.md, "For maintainers").
 """
 
 from __future__ import annotations

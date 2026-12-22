@@ -36,6 +36,11 @@ guard.run(set_relief_valve, "P-14", 12, because=hits)
 longer holds, the function isn't called and you get `Blocked`, with a `reason` and a
 sentence you can hand back to the model.
 
+**Which facts to pass?** All of the hits is safest: nothing slips through, but the action is also
+blocked when a hit that didn't matter was withdrawn. Passing only what the model says it used
+blocks less and misses more. For something you can't undo, pass all of them. When
+that blocks, drop the withdrawn ones with `guard.keep(hits)` and ask the model again.
+
 Prefer hits to bare ids. A hit carries the text the agent actually read, so an edit since
 then is caught. A bare id means "whatever the point says now".
 
@@ -78,8 +83,8 @@ Anything with ids works. Pass an object with a `name`, `read(ids)` returning
 
 ## What it does not do
 
-- **It cannot check a fact you don't name.** See the measurement below for how often a model
-  leaves one out. Passing every hit is the safe choice.
+- **It cannot check a fact you don't name.** The [test below](#tested-with-a-real-model)
+  shows what that costs.
 - **It does not judge truth.** It acts on withdrawals and changes.
 - **Edits made directly in Qdrant are checked just before the call**, so one landing in that
   moment is missed. Withdrawals through the guard are fenced: none can land between the
@@ -106,4 +111,21 @@ dependency. It is 71 lines and passes 12 of the 14 behaviour checks; the guard p
 If you need the first row only, writing it yourself is reasonable. Both versions have the same
 author, so 71 is one attempt and not a measurement of developers.
 
-<!-- live-result -->
+## Tested with a real model
+
+200 episodes on held-back data: real Wikipedia edits in a real Qdrant, with a small open model
+(Qwen2.5-3B) choosing whether to act and naming its facts. 192 led to an action.
+
+| check before acting | acted on a stale fact | blocked for no reason |
+|---|---|---|
+| none | 100% | 0% |
+| the cited points still exist | 66% | 4% |
+| a careful hand-written rule | 1.9% | 3.8% |
+| the guard, given the facts the model cited | 1.9% | 3.8% |
+| the guard, given all five hits | 0% | 52% |
+
+The guard and the hand-written rule made the same decision every time. We set five targets
+beforehand; the guard met four and **missed one**: false blocks had to be 2% or less. All of its
+errors came from the model naming the wrong facts. The 52% is high because the test often
+withdraws a neighbouring hit on purpose. Your agent will cite differently, so measure it.
+[Rows and harness](../experiments/guard_live.py).

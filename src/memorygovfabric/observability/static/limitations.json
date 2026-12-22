@@ -1,5 +1,15 @@
 [
  {
+  "area": "The guard",
+  "limitation": "It checks only the facts named in because. An agent that acts on a fact it didn't name is not stopped.",
+  "what_to_do": "Pass every search hit when the action can't be undone. It also blocks more good actions: 52% in our test, against 3.8% when passing only what the model cited."
+ },
+ {
+  "area": "The guard",
+  "limitation": "It has been used by nobody outside this project.",
+  "what_to_do": "Try it on something reversible first."
+ },
+ {
   "area": "Security",
   "limitation": "A plausible false claim about something the store has never seen, from a source with a clean record, looks like a true one. Claims that restate a corrected value, are far out of range, or contradict an established fact *are* caught and held for review; a claim from a new source is marked provisional.",
   "what_to_do": "memorygovfabric suspicious lists held claims. Require independent sources for consequential actions (ToolRule(min_independent_sources=2))."

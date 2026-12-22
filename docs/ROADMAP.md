@@ -1,5 +1,11 @@
 # ROADMAP.md — the single roadmap (product-first)
 
+**Feature freeze (2026-12-22).** No new features until five developers outside the project
+have tried [the guard](GUARD.md), following
+[the study kit](product/USABILITY_STUDY_KIT.md). Bug fixes, security fixes and changes
+that remove friction those developers hit are allowed. If fewer than two still use it
+after two weeks, the product changes. Everything below is on hold until then.
+
 **Decision (2026-09-27): product-first.** Open decision #1 is settled. Governance and provenance lead; causal credit becomes an upgrade for customers who have outcome signals.
 
 Rationale (from [docs/research/CRITICAL_REVIEW.md](research/CRITICAL_REVIEW.md) §11): most deployments cannot supply the verified outcome signal that causal credit needs, but every deployment already faces the questions governance answers — where did this memory come from, why does the agent believe it, who may see it, how do we pull it back. Those need no outcome data.

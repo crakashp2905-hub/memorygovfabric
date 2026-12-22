@@ -143,6 +143,8 @@ ALLOWED_LINES = {
 # renaming the concept to dodge a detector would be worse naming for a cosmetic
 # reason.
 ALLOWED_SNIPPETS = {
+    # The guard passes its caller's key parameter on; no value is in the source.
+    ("src/memorygovfabric/guard.py", "password_assignment", "api_key=api_key,"),
     # Historical nanosecond timing counters are long digit runs; allow only
     # the exact profiling field in these two generated results. Other values
     # and other files remain subject to the detector.

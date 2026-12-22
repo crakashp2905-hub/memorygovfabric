@@ -63,20 +63,20 @@ No Qdrant to hand? `python examples/guard_quickstart.py` tells the same story of
 ## Should you use it, or write it yourself?
 
 You can write a good version yourself. Ours took 71 lines and passes 12 of the 14 behaviour
-checks we hold the guard to. In our tests a careful hand-written rule makes the same
-decisions. What you get here is not having to own that code, plus reworded copies and a
+checks we hold the guard to. In a test with a real
+model, a careful hand-written rule made the same decision as the guard in all 192 cases. What you get here is not having to own that code, plus reworded copies and a
 tamper-evident record of what ran on which facts. [The comparison](docs/GUARD.md#guard-or-your-own-code).
 
 ## Before you rely on it
 
 - **It checks the facts you name.** If the agent leaves one out, nothing notices.
-  Passing every search hit is the safe choice.
+  Passing every search hit is safest but blocks more. [What we measured](docs/GUARD.md#tested-with-a-real-model).
 - **It doesn't know what is true.** Someone, or something, has to withdraw the fact.
 - **It is alpha.** Nobody outside the project has used it in production, and there has been
   no independent security review. [Limitations](docs/LIMITATIONS.md).
 
 > **Alpha (source version 0.21.0), not tagged and not on PyPI: [release notes](docs/RELEASE_NOTES_0.21.0.md).**
-> **4871 tests** (see [the current baseline](docs/VALIDATION.md#current-baseline)) run in CI
+> **4874 tests** (see [the current baseline](docs/VALIDATION.md#current-baseline)) run in CI
 > on Linux, macOS and Windows.
 
 **Run agents that change things? We'd like to watch you try it.** Open an issue and say what

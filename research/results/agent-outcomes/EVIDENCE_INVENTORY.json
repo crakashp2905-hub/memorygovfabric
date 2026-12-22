@@ -91,7 +91,7 @@
  ],
  "promoted_complete": true,
  "result_status_counts": {
-  "LEGACY_UNVERIFIED": 188,
+  "LEGACY_UNVERIFIED": 189,
   "PROMOTED": 5,
   "RECORDED_WITH_COMMIT": 156
  },
@@ -1356,6 +1356,19 @@
    ],
    "population": "unclassified",
    "status": "RECORDED_WITH_COMMIT"
+  },
+  {
+   "file": "research/results/guard-live-v1.json",
+   "git_sha": null,
+   "missing": [
+    "dataset_digest",
+    "model_id",
+    "prereg",
+    "prompt_hash",
+    "seed"
+   ],
+   "population": "unclassified",
+   "status": "LEGACY_UNVERIFIED"
   },
   {
    "file": "research/results/h1-09-authority-mutation.json",

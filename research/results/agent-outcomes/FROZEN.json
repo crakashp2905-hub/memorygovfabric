@@ -118,6 +118,20 @@
    "path": "research/results/cp15-v3-protocol.json",
    "producer": "python -m experiments.cp15_v3 freeze",
    "sha256": "621904c069959a16abc94e593c3f7a16d3cedbef8319cd528fdf059df44cdb32"
+  },
+  {
+   "commit": "59b921ff302e0eb44e9a0c1a5161bee1128ecc86",
+   "history": [],
+   "path": "research/results/guard-live-v1.json",
+   "producer": "python -m experiments.guard_live --seeds 20263101 20263102 20263103 20263104 20263105",
+   "sha256": "a463a67f73e8a5eca0ce40cd5a32823a784e552471fcb6a06d5f8a730bf07853"
+  },
+  {
+   "commit": "59b921ff302e0eb44e9a0c1a5161bee1128ecc86",
+   "history": [],
+   "path": "research/results/guard-live-v1.md",
+   "producer": "python -m experiments.guard_live --seeds 20263101 20263102 20263103 20263104 20263105",
+   "sha256": "eb36260397b25af4a8f3a4289c97cdaf38cfc7346f9215feeb9dce64bf5dbbd0"
   }
  ],
  "schema_id": "memory-fabric.frozen-results.v1"
