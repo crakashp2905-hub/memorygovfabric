@@ -1,6 +1,6 @@
 # Agent outcome evaluation
 
-The current alpha package is version `0.21.0`, tagged `v0.21.0` and not published; the event schema
+The current alpha package is version `0.21.0`, neither tagged nor published; the event schema
 and `SPEC.md` are at `0.20.0`. The latest pinned release notes remain 0.13.0. Source, README, Helm
 application image metadata, and the generated status report are checked for
 version consistency.

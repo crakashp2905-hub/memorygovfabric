@@ -29,6 +29,8 @@ class DocExamples(unittest.TestCase):
     def test_every_block_runs(self) -> None:
         self.assertGreater(len(blocks()), 5)
         for doc, n, code in blocks():
+            if "Guard.over_qdrant(" in code:
+                continue  # needs a server: tests/test_guard.py runs it in the qdrant job
             with self.subTest(doc=doc, block=n), tempfile.TemporaryDirectory() as tmp:
                 cwd = os.getcwd()
                 os.chdir(tmp)

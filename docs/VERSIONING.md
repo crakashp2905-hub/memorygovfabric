@@ -62,7 +62,7 @@ live agents rather than only RuleWorld. Neither is true at source version 0.21.0
 
 | version | status | support statement |
 |---|---|---|
-| 0.21.0 | current source version; tagged `v0.21.0`; not published on PyPI | Alpha. Release notes: [RELEASE_NOTES_0.21.0.md](RELEASE_NOTES_0.21.0.md). The support windows below apply to tagged releases once the checklist gates close. |
+| 0.21.0 | current source version; not tagged; not published on PyPI | Alpha. Release notes: [RELEASE_NOTES_0.21.0.md](RELEASE_NOTES_0.21.0.md). The support windows below apply to tagged releases once the checklist gates close. |
 | 0.20.0 | untagged; superseded by 0.21.0 | Never tagged, so never supported; upgrade in place to 0.21.0 (no data change). |
 | 0.19.0 | untagged; superseded by 0.20.0 | Never tagged, so never supported; upgrade in place (the 0.20.0 schema change is additive). |
 | v0.11.0 | previous Git tag; not published on PyPI | The previous tagged release; upgrade to 0.21.0 from source ([MIGRATION.md](MIGRATION.md)). |

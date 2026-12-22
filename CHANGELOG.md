@@ -186,7 +186,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions track t
 
 ## [0.21.0] - 2026-12-19
 
-Tagged `v0.21.0`; notes in [docs/RELEASE_NOTES_0.21.0.md](docs/RELEASE_NOTES_0.21.0.md). No schema change (the schema stays at 0.20.0).
+Not tagged; notes in [docs/RELEASE_NOTES_0.21.0.md](docs/RELEASE_NOTES_0.21.0.md). No schema change (the schema stays at 0.20.0).
 
 ### Changed
 - **Renamed the project to MemoryGovFabric.** The Python package is `memorygovfabric`

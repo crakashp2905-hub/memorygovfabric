@@ -3164,7 +3164,10 @@ def cmd_explain(fabric: MemoryFabric | None, args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="memorygovfabric",
-        description="Inspect a MemoryGovFabric store. Read-only unless a command says otherwise.",
+        usage="%(prog)s [options] COMMAND ...",
+        description="Start with: tour (the idea in a minute), init (a store of your own), "
+                    "connect (your agent), doctor (is it healthy), correct (withdraw a wrong "
+                    "memory). Commands that change something say WRITES.",
     )
     parser.add_argument(
         "--version", action="version",
@@ -3208,7 +3211,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="create the store if it does not exist (otherwise a missing path is an error)",
     )
-    sub = parser.add_subparsers(dest="command", required=True)
+    sub = parser.add_subparsers(dest="command", required=True, metavar="COMMAND", title="commands")
 
     def add(name: str, func, help: str) -> argparse.ArgumentParser:
         sp = sub.add_parser(name, help=help, description=help)

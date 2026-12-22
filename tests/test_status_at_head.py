@@ -37,7 +37,7 @@ class StatusAtHead(unittest.TestCase):
         versions = status_at_head.versions()
         self.assertEqual(versions["package"], "0.21.0")
         self.assertEqual(versions["latest_release_notes"], "0.21.0")
-        self.assertEqual(versions["latest_release_notes_status"], "tagged release notes")
+        self.assertEqual(versions["latest_release_notes_status"], "untagged qualification notes")
         self.assertIn("not evidence that the source version was released", status_at_head.render())
 
     def test_user_release_status_uses_current_source_and_tag_facts(self) -> None:
@@ -45,7 +45,7 @@ class StatusAtHead(unittest.TestCase):
         versioning = (ROOT / "docs/VERSIONING.md").read_text(encoding="utf-8")
         docs_index = (ROOT / "archive" / "README.md").read_text(encoding="utf-8")
         self.assertIn("(source version 0.21.0)", readme)
-        self.assertIn("(source version 0.21.0), tagged `v0.21.0`: [release notes](docs/RELEASE_NOTES_0.21.0.md)", readme)
+        self.assertIn("(source version 0.21.0), not tagged and not on PyPI: [release notes](docs/RELEASE_NOTES_0.21.0.md)", readme)
         self.assertIn("0.13.0 qualification baseline (untagged, unpublished)", docs_index)
         self.assertNotIn("0.14.0", versioning)
         self.assertNotIn("latest minor (0.12.x, once tagged)", versioning)

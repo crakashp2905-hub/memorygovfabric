@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-USER_DOCS = ["README.md", "docs/DEPLOYMENT.md", "SECURITY.md", "docs/VERSIONING.md",
+USER_DOCS = ["README.md", "docs/GUARD.md", "docs/README.md", "docs/DEPLOYMENT.md", "SECURITY.md", "docs/VERSIONING.md",
              "docs/QUICKSTART.md", "docs/CONCEPTS.md", "docs/COOKBOOK.md", "docs/FAQ.md",
              "docs/SCALE.md", "docs/INTEGRATIONS.md", "archive/docs/RELEASE_NOTES_0.12.0.md",
              "docs/TROUBLESHOOTING.md", "docs/LIMITATIONS.md", "docs/OPERATIONS.md",

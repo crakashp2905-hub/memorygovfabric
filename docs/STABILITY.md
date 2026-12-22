@@ -183,7 +183,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memorygovfabric.user_catalog`
 - `memorygovfabric.validation`
 
-## Experimental (44)
+## Experimental (45)
 
 - `memorygovfabric.chaos`
 - `memorygovfabric.chaos_cli`
@@ -203,6 +203,7 @@ and the owner's decision (AGENTS.md principle 9).
 - `memorygovfabric.gateway.serving`
 - `memorygovfabric.gateway.tenants`
 - `memorygovfabric.governance.model_screen`
+- `memorygovfabric.guard`
 - `memorygovfabric.history`
 - `memorygovfabric.history_query`
 - `memorygovfabric.integrity_archive`

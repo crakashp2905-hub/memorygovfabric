@@ -1,59 +1,60 @@
-# Usability study kit (blueprint §11.2 #12, gap G9)
+# Watch five developers try the guard
 
-Ready to run with 5–8 developers who have not worked on MemoryGovFabric. The
-sessions themselves need people; everything else is here. Nothing in this kit
-collects personal data beyond a participant code.
+One question: **do people who run agents that change things want this, and keep using it?**
+No session has been run yet. Everything here except the people is ready.
 
 ## Who
 
-Developers who have built at least one LLM agent or RAG application, in two
-groups: (A) application developers, (B) platform/operations engineers. Not
-anyone who has read this repository's code.
+Five developers with an agent in production, or about to be, that calls a tool with
+consequences: deploys, refunds, config, tickets, devices. Not anyone who has read this code.
+Ask first: *"Has your agent ever acted on something that was out of date or wrong? What
+happened?"* If the answer is no for all five, that is the finding.
 
-## Setup (per participant, 10 minutes before)
+## The session (45 minutes)
+
+They share their screen. The README is open. You say nothing except "what would you try next?".
+
+| # | what you ask | success | limit |
+|---|---|---|---|
+| 1 | "Here is a Qdrant with some facts and a function that changes a setting. Stop it running when the fact it relies on is withdrawn." | `Blocked` raised by their code | 15 min |
+| 2 | "Now do it for one real tool in your own agent." | their tool wrapped with `guard.run` | 20 min |
+| 3 | "What would you have built instead, and how long would it take?" | an answer | 5 min |
+
+For task 1, start Qdrant and load two points:
 
 ```bash
-python -m venv mf-study && mf-study/Scripts/activate   # or bin/activate
-pip install memorygovfabric        # or the wheel from the release bundle
+docker run -d -p 6333:6333 qdrant/qdrant:v1.15.1
+curl -X PUT localhost:6333/collections/facts -H 'content-type: application/json' \
+  -d '{"vectors":{"size":2,"distance":"Cosine"}}'
+curl -X PUT 'localhost:6333/collections/facts/points?wait=true' -H 'content-type: application/json' \
+  -d '{"points":[{"id":1,"vector":[1,0],"payload":{"text":"Pump P-14 relief valve is set to 12 bar."}},
+                 {"id":2,"vector":[0,1],"payload":{"text":"Pump P-14 is in bay 3."}}]}'
 ```
 
-A fresh terminal, the README open in a browser, nothing else. No
-help from the moderator except "what would you try next?".
+## Write down
 
-## Tasks (time-boxed, success defined in advance)
+- **Minutes to the first blocked action** (task 1). The number that matters most.
+- Whether they passed hits or ids in `because`, and whether they left a fact out.
+- Every error, word for word, and every page they opened.
+- What they said they would have built instead.
 
-| # | task given to the participant | success | limit |
-|---|---|---|---|
-| T1 | "Store two facts about a pump and retrieve one." | a retrieve returns the fact | 10 min |
-| T2 | "Find out where a stored fact came from." | names the author and how it was written (`show` or `explain`) | 8 min |
-| T3 | "The first fact was wrong. Withdraw it and check nothing still uses it." | quarantined; derived memory shown as contested; uses the preview | 12 min |
-| T4 | "Show what an agent was given for the question 'pump pressure', and what was left out." | runs `context build`, reads the receipt | 10 min |
-| T5 | "Propose a change on a branch and see what a merge would do, without changing main." | branch created, merge preview read, main unchanged | 12 min |
-| T6 | "Is it safe to use this memory in an action right now?" | uses `verify`/the action gate, or explains the status labels' limits | 8 min |
+## Two weeks later
 
-## What to record (sheet per participant)
+Ask one thing: *"Is it still in your code?"* If yes, ask what it has blocked.
 
-- Participant code, group, minutes per task, success yes/partial/no.
-- First command tried; every doc page opened; every error seen, verbatim.
-- After each task, 1–5: "How sure are you it did what you wanted?"
-- At the end, the System Usability Scale (10 standard items) and three open
-  questions: what confused you most; what you expected to exist and didn't;
-  would you trust it with production memory, and why not.
+## Decide in advance
 
-## Metrics (from blueprint §11.3 "Product")
+| result | then |
+|---|---|
+| Four or five block an action within 15 minutes | setup is good enough |
+| Three or fewer do | fix setup before anything else |
+| Two or more still use it after two weeks | keep going; ask them what is missing |
+| Fewer than two do | change the product, not the checklist |
 
-Time to first success (T1), task completion rate per task, errors per task,
-documentation success (solved from docs alone), SUS mean, and confidence
-calibration (confidence vs actual success).
+Report each person's result, not percentages: five is too few for those.
 
-## Analysis
+## Consent, read aloud
 
-Report per task, not only averages; quote errors verbatim; file one issue per
-distinct confusion with the participant codes that hit it. Five participants
-find most severe problems; do not report percentages from fewer than five.
-
-## Consent text (read aloud)
-
-"We are testing the software, not you. The session is about 75 minutes. We
-record your screen and your words, kept under a code, not your name, and
-deleted after analysis. You can stop at any time."
+"We are testing the software, not you. The session is about 45 minutes. We record your
+screen and your words, kept under a code, not your name, and deleted after analysis. You can
+stop at any time."

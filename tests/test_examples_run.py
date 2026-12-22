@@ -17,7 +17,7 @@ OFFLINE = ["getting_started", "quickstart", "wrong_memory_demo", "reference_agen
            "correction_spares_unrelated_action", "multi_agent_provenance_dispute",
            "correction_strategy_comparison", "outcome_recovery_demo", "outcome_recovery_demo_typed",
            "agent_outcome_tenant_setup", "vega_cdm_demo", "vega_next_demo", "gateway_provider", "gateway_http_mcp",
-           "flagship_incident"]
+           "flagship_incident", "guard_quickstart"]
 
 
 class Examples(unittest.TestCase):

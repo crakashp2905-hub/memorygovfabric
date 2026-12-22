@@ -4,6 +4,13 @@ What MemoryGovFabric does **not** do, or does only partly. Read this before
 relying on it for something that matters. Anything fixed since is in the
 [CHANGELOG](../CHANGELOG.md).
 
+## The guard
+
+| limitation | what to do |
+|---|---|
+| **It checks only the facts named in `because`.** An agent that acts on a fact it didn't name is not stopped. | Pass every search hit. [GUARD.md](GUARD.md) reports how often a small model named the right one. |
+| **It has been used by nobody outside this project.** | Try it on something reversible first. |
+
 ## Security
 
 | limitation | what to do |
@@ -41,4 +48,4 @@ relying on it for something that matters. Anything fixed since is in the
   `ANTHROPIC_API_KEY` repository secret is set; they have not run yet.
 - **Several physical machines** have not been measured; separate processes
   and separate containers have.
-- **Not on PyPI** yet, pending a final name.
+- **Not on PyPI** yet. An alpha is prepared and waits on the owner's index account.

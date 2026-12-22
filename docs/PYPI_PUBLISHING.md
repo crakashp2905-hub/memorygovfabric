@@ -4,23 +4,15 @@
 created. The owner approved the GitHub rename to `crakashp2905-hub/memorygovfabric`;
 that rename and the About update are complete. Index accounts remain unchanged.
 
-## Name investigation — 29 October 2026
+## Name
 
-The [PyPI JSON endpoint](https://pypi.org/pypi/memorygovfabric/json) and
-[TestPyPI JSON endpoint](https://test.pypi.org/pypi/memorygovfabric/json) each returned
-HTTP 404. This is absence of a visible project, not a reservation, permission to
-register, or trademark clearance. An existing software company identifies its
-brand as MemoryGovFabric on its [own website](https://memorygovfabric.cc/). Domain and product
-usage therefore need owner review. No alternative name is silently substituted.
-GitHub destination links now match the renamed repository. No ownership of a
-domain, organization or mark is claimed.
+`pip index versions memorygovfabric` finds no distribution (checked 22 December 2026).
+That shows no visible project; it is not a reservation or trademark clearance. The
+owner chose the name.
 
-A second official-index check on the same date also returned HTTP 404 from
-`https://pypi.org/simple/memorygovfabric/`; pip's explicit official-index lookup,
-including prereleases and ignoring Python-version filters, reported no matching
-distribution. The owner subsequently clarified that no conflicting package page
-was known and chose to retain the candidate name. These observations still do
-not validate registration rights. Publication remains on hold.
+An earlier version of this page said an existing company uses the MemoryGovFabric name.
+That was wrong: the finding was about the project's previous name, and the rename
+rewrote the sentence. No search for other users of the present name is recorded here.
 
 ## Local preparation
 
@@ -28,7 +20,7 @@ not validate registration rights. Publication remains on hold.
 python -m pip install build twine
 python -m build
 python -m twine check --strict dist/*
-python tools/fresh_machine.py dist/memory-fabric-0.14.0-py3-none-any.whl
+python tools/fresh_machine.py dist/memorygovfabric-0.21.0-py3-none-any.whl
 ```
 
 Build wheel and sdist once from the approved clean commit. Inspect archive
@@ -67,7 +59,29 @@ Follow [official trusted-publishing guidance](https://docs.pypi.org/trusted-publ
 No API token is stored here. The GitHub workflow cannot configure index accounts
 or guarantee acceptance of a pending project.
 
-## Approval and upload
+## The alpha comes first
+
+The first upload is an **alpha for a handful of invited developers**. It does not wait for
+independent review or a pilot, because those need something people can install. The
+owner approved this order on 22 December 2026. It changes nothing for a full release, whose
+gates are below.
+
+What the owner does, once:
+
+1. On test.pypi.org and pypi.org, add the pending trusted publisher described above.
+2. In the GitHub repository variables, set `MEMORY_FABRIC_NAME_CLEARED=true` and
+   `MEMORY_FABRIC_ALPHA_APPROVED_SHA` to the exact commit. Leave
+   `MEMORY_FABRIC_RELEASE_GATES_PASSED` at `false`: those gates have not passed.
+3. Tag that commit: `git tag v0.21.0 <sha> && git push origin v0.21.0`. `release.yml` also
+   sees the tag and does nothing, because its own gate is still closed.
+4. Run *Publish approved MemoryGovFabric distributions* on the tag, channel `alpha`,
+   index `testpypi`; install it in a clean environment; then the same with `pypi`.
+
+The alpha channel still requires green CI on that commit, the full test suite, the package
+audit and the reviewer on the environment. It refuses a version whose metadata is not
+classified as alpha.
+
+## Approval and upload of a full release
 
 The workflow is manual-only, on an approved version tag. The owner must set
 `MEMORY_FABRIC_NAME_CLEARED=true`, `MEMORY_FABRIC_RELEASE_GATES_PASSED=true` and
@@ -81,7 +95,7 @@ TestPyPI comes first. After a verified upload, install that exact version into
 a clean environment with no source checkout on the import path:
 
 ```
-python -m pip install --index-url https://test.pypi.org/simple/ --no-deps memorygovfabric==0.14.0
+python -m pip install --index-url https://test.pypi.org/simple/ --no-deps memorygovfabric==0.21.0
 python -c "import memorygovfabric; print(memorygovfabric.__file__)"
 memorygovfabric --help
 ```

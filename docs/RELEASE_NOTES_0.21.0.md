@@ -1,11 +1,9 @@
 # MemoryGovFabric 0.21.0 — release notes
 
-**Released as `v0.21.0`** (a Git tag on `main`). It is **not on PyPI**, and it
-is **alpha**: the gates in
+**Not yet tagged** and **not on PyPI**. It is **alpha**: the gates in
 [MEMORY_FABRIC_RELEASE_CHECKLIST.md](MEMORY_FABRIC_RELEASE_CHECKLIST.md)
-(independent review, a real pilot and clearance of the name) are still open, so
-the tag marks a source snapshot, not a publication. The previous tag is
-`v0.11.0`.
+(independent review, a real pilot and clearance of the name) are still open.
+The only tag is `v0.11.0`.
 
 ## Upgrading from 0.20.0
 

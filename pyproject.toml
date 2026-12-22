@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "memorygovfabric"
 version = "0.21.0"
-description = "Trust infrastructure for collective intelligence."
+description = "Stop AI agents acting on facts that have been withdrawn, on top of the vector store you have."
 readme = "README.md"
 requires-python = ">=3.11"
 # PEP 639: an SPDX expression and the file, so `License:` is a short

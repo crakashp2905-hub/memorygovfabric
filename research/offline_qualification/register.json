@@ -6,7 +6,7 @@
     "tasks": 260
   },
   "source": {
-    "commit": "b27c60b80919e1f07cb5e9db6d2a9c7773f0936d",
+    "commit": "023c80f858e0ebdbc42f1ade73f934c98e388e16",
     "dirty": true
   },
   "summary": {
@@ -300,10 +300,10 @@
         "tools/count_tests.py": "d35a88dd0f087584868fbf8e0dd7dc48bbfd52270f2838bcaf837bb0f8a7fe58",
         "tools/status_at_head.py": "55897e9a2dc25244c8daa5b57af99e86765bf02ff33a856fb3d05964e9eb01da",
         "tools/gen_capabilities.py": "823605f611542ba9e902adc93c5885ff2647e952dc8f4755a8c9cb9029a94d81",
-        "tests/test_status_at_head.py": "596b5b0045833d4de2342fea3e917bd74a3844761b67524b35659cb4efcad781",
+        "tests/test_status_at_head.py": "aca519b8463837eeb04630716fc9540770070150f2c17277b2e253dafffc2ddf",
         "tests/test_suite_hygiene.py": "6e32d4093c06e9e7dfd242c04704abf72851580642207cd309c068d6f469b0a2",
         "tests/test_capability_registry.py": "4019aae182aa218c64ab7cdb4f315e4224761e9a7f1e6a1f48a763d2be3915a2",
-        ".github/workflows/ci.yml": "09fc332f00ffa6a8d6f360494f0005a83bcee96f20d499f62143d1af31449fa4",
+        ".github/workflows/ci.yml": "308f91473ba53445c2b76951c2120348359d5062443838e98c10e9d8896033d4",
         "research/results/e1-10-generated-status.json": "4bbbe9314be24195cf473396bf7cd873c1f2268ae5ea2f440acdd7bcb9ceb570",
         "research/results/e1-10-generated-status.txt": "0d9fc0283dfbfdf975853265e25bbb615a9cc8b170fb717a4bb978a2c1dcd83b"
       },
@@ -1191,7 +1191,7 @@
         "tools/gen_stability.py": "bf9df62447565745b9bb7740096c77ac3d6b6dfe150998b1fb1b417ec4b5cd25",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
-        "docs/STABILITY.md": "2b289b9b5b8f7b528b5295de1913daeb0aafecf78a6c90a48e7e464963ddaef7",
+        "docs/STABILITY.md": "3577b8284a60de684912dea283ee85d55a4a5cc3c13dba85b59441934b825d72",
         "tests/test_reference_docs.py": "8f3aa7067587fb1833ed96f6aec265cc88fc4b763fd1f4e32d4e8061cfa0d44c",
         "tests/test_fabric_structure.py": "20dcc23c5514a9e57b427f6619273e0f84ae5a5f070d6b5d1123488562943596",
         "tests/test_stability.py": "960d91798190edb3d1f1734077c7e94f980c61dcbd8fc2e21b4c4ef59c7287c8",
@@ -1218,7 +1218,7 @@
         "research/results/e5-02-typed-wheel.json"
       ],
       "evidence_digests": {
-        "pyproject.toml": "83f5ce41b270ba035a5ee0476550a7a6d470252ad4383db1097645897d082781",
+        "pyproject.toml": "5c520d68b5f0abcabe3d65fff2cbd957b448aab14e039d0c29f471168e0df926",
         "tools/check_typed_consumer.py": "f4f0f27debe3a1f6c878f2f37a6302f4b9428dce12122cb9c566c80f5aa72222",
         "research/results/e5-02-typed-wheel.json": "3febfdbc6836f95ffabe218180755ca618f787ba012dfd89153d34925b15da8c"
       },
@@ -1530,7 +1530,7 @@
       "evidence_digests": {
         "tools/results_manifest.py": "5b10310b00a741fcb0a48787164013971bb6a784da06face7ecc86d174b45565",
         "benchmarks/scoreboard.py": "c0e2279fbcd3113ff7bf0d268a12dae17ce959191a69917fb9aad65ab7325c71",
-        "tests/test_status_at_head.py": "596b5b0045833d4de2342fea3e917bd74a3844761b67524b35659cb4efcad781",
+        "tests/test_status_at_head.py": "aca519b8463837eeb04630716fc9540770070150f2c17277b2e253dafffc2ddf",
         "tests/test_benchmarks.py": "83a2538d988fec3cf5d6d3da4121c1e6f5c0798564e538b13215c22756a6170e",
         "research/results/MANIFEST.json": "89508c27c51c43847bc66e32b3b07643194dfd85650f769b89b4b5ff05f251cb",
         "docs/research/results/BENCHMARK_SCOREBOARD.md": "c22efaffd0430abfaa8299916e260a1d051c02ef4b225213fa9219304d5c2c8b",
@@ -2887,7 +2887,7 @@
       ],
       "evidence_digests": {
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "pyproject.toml": "83f5ce41b270ba035a5ee0476550a7a6d470252ad4383db1097645897d082781",
+        "pyproject.toml": "5c520d68b5f0abcabe3d65fff2cbd957b448aab14e039d0c29f471168e0df926",
         "docs/DECISION_RECORD_SCHEMA.md": "ac6510576d398fb7f8c6690ac351a307086b3003a03607e03cae129bc85826f2",
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
@@ -3115,7 +3115,7 @@
       ],
       "evidence_digests": {
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "CHANGELOG.md": "b152180be8e4d18a9e57450338ef5a111e082e8173f66b3a22cd9397e7db8bbf",
+        "CHANGELOG.md": "5afef2117e2fb3e315059ec8bdc88f134f45569ca4fb5625c85e2ebed89f4251",
         "tools/gen_reference.py": "df25999f622b74b08d951c0ae056db4ae1970f4ee70faa4054c1de8e2a5cb341",
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
@@ -3215,7 +3215,7 @@
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "CHANGELOG.md": "b152180be8e4d18a9e57450338ef5a111e082e8173f66b3a22cd9397e7db8bbf",
+        "CHANGELOG.md": "5afef2117e2fb3e315059ec8bdc88f134f45569ca4fb5625c85e2ebed89f4251",
         "tests/test_requirement_graph.py": "b96577f87dc6746e7961ae6d01e42ff76295e30286d481ff3b28023612b33250",
         "tests/test_reference_docs.py": "8f3aa7067587fb1833ed96f6aec265cc88fc4b763fd1f4e32d4e8061cfa0d44c",
         "tests/test_doc_links.py": "b5fa71befaa596a270876b72eb0e5ac77eb486a27e32f04e4ff1abf324986e99",
@@ -3259,7 +3259,7 @@
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "CHANGELOG.md": "b152180be8e4d18a9e57450338ef5a111e082e8173f66b3a22cd9397e7db8bbf",
+        "CHANGELOG.md": "5afef2117e2fb3e315059ec8bdc88f134f45569ca4fb5625c85e2ebed89f4251",
         "tests/test_action_requirements.py": "28d8b8bb98f703441dec606da7b9d2ea76a5ca1e041689aa54e7bf97d635299f",
         "tests/test_authority.py": "102c9f3d20a48fff45d8655c8409125096da2eb6346cbed37f961e57d7ae1f58",
         "tests/test_certificates.py": "684e7eb35be42f8d19b410bcfd97bb5aec170066f191e42f549b66196df487c9",
@@ -3312,7 +3312,7 @@
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "CHANGELOG.md": "b152180be8e4d18a9e57450338ef5a111e082e8173f66b3a22cd9397e7db8bbf",
+        "CHANGELOG.md": "5afef2117e2fb3e315059ec8bdc88f134f45569ca4fb5625c85e2ebed89f4251",
         "tests/test_requirement_explanations.py": "cb02e8704ffe89e6cf4a034ec9c9353d2c9b56dc3bac58492f004e5bbc776b06",
         "tests/test_requirement_graph.py": "b96577f87dc6746e7961ae6d01e42ff76295e30286d481ff3b28023612b33250",
         "tests/test_action_requirements.py": "28d8b8bb98f703441dec606da7b9d2ea76a5ca1e041689aa54e7bf97d635299f",
@@ -3367,7 +3367,7 @@
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "CHANGELOG.md": "b152180be8e4d18a9e57450338ef5a111e082e8173f66b3a22cd9397e7db8bbf",
+        "CHANGELOG.md": "5afef2117e2fb3e315059ec8bdc88f134f45569ca4fb5625c85e2ebed89f4251",
         "tests/test_action_requirements.py": "28d8b8bb98f703441dec606da7b9d2ea76a5ca1e041689aa54e7bf97d635299f",
         "tests/test_answerability.py": "07e0e255f4a0953b50eb3510ff5c452b4a35f829a5c903bdbdbddbfcf165daf8",
         "tests/test_requirement_explanations.py": "cb02e8704ffe89e6cf4a034ec9c9353d2c9b56dc3bac58492f004e5bbc776b06",
@@ -3418,7 +3418,7 @@
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
         "docs/SPEC.md": "6af50f85a83b73e7072e0dc0111f2887a072c92803d1de8f51e99aecd53c4646",
-        "CHANGELOG.md": "b152180be8e4d18a9e57450338ef5a111e082e8173f66b3a22cd9397e7db8bbf",
+        "CHANGELOG.md": "5afef2117e2fb3e315059ec8bdc88f134f45569ca4fb5625c85e2ebed89f4251",
         "tests/test_action_requirements.py": "28d8b8bb98f703441dec606da7b9d2ea76a5ca1e041689aa54e7bf97d635299f",
         "tests/test_authority.py": "102c9f3d20a48fff45d8655c8409125096da2eb6346cbed37f961e57d7ae1f58",
         "tests/test_certificates.py": "684e7eb35be42f8d19b410bcfd97bb5aec170066f191e42f549b66196df487c9",
@@ -3520,7 +3520,7 @@
         "docs/READ_ONLY_ADVISORIES.md": "844048c0877487fb2437e3173b3e47ea22bc8ef7e70476424a5b5fa23cbb09e9",
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
-        "CHANGELOG.md": "b152180be8e4d18a9e57450338ef5a111e082e8173f66b3a22cd9397e7db8bbf",
+        "CHANGELOG.md": "5afef2117e2fb3e315059ec8bdc88f134f45569ca4fb5625c85e2ebed89f4251",
         "tests/test_advisory.py": "f4c782d22b638a0d40a601ac5fc053641dcfde68a7d5bce012de6d9969ab2a6e",
         "tests/test_action_requirements.py": "28d8b8bb98f703441dec606da7b9d2ea76a5ca1e041689aa54e7bf97d635299f",
         "tests/test_reference_docs.py": "8f3aa7067587fb1833ed96f6aec265cc88fc4b763fd1f4e32d4e8061cfa0d44c",
@@ -3604,7 +3604,7 @@
         "docs/AUTHORIZATION_PROOF_RECEIPTS.md": "bdbfa667fb5e5d8e571d1fec9e16021900dd9acfb8471da3db7a78e489319013",
         "docs/API.md": "2ffe9f0d5cbc57e9b6a2eb491f2a7ebc13712cdc15c098ea3c8b53a4ea54e931",
         "docs/API_INVENTORY.json": "09cf9301342510bed07a808a060689690a81d37298f819ba51de7ac5c4a6622e",
-        "CHANGELOG.md": "b152180be8e4d18a9e57450338ef5a111e082e8173f66b3a22cd9397e7db8bbf",
+        "CHANGELOG.md": "5afef2117e2fb3e315059ec8bdc88f134f45569ca4fb5625c85e2ebed89f4251",
         "tests/test_authorization_receipt.py": "c3da069fa47f6ea0ff10aa3e2190764b4261a15ab332ba57f685375d1e020d75",
         "tests/test_action_execution_receipt.py": "c6337572843516932c31608ef70668987bb89aa35d58ada5c952d694c97f7e7c",
         "tests/test_action_requirements.py": "28d8b8bb98f703441dec606da7b9d2ea76a5ca1e041689aa54e7bf97d635299f",
@@ -5110,7 +5110,7 @@
       ],
       "evidence_digests": {
         "tests/test_duplicates.py": "1cda1f682ab93649fc79dbe89b56940fa8af889dcf207e1de647dbc8662952f0",
-        "docs/LIMITATIONS.md": "d20ce138f49ead77e0278218b2d65417ec04c2bf59c70cff09720610a0b3459f",
+        "docs/LIMITATIONS.md": "c2a6b50ef291a669bf212c769e24a7f2d8b0c0240253b5351e0636a06e4b4fdf",
         "research/results/h1-06-copy-laundering-tests.xml": "5b8439897a5060264f231632f862fedb05171514de04607b45c0f9a8664bfbcb"
       },
       "evidence_issues": {},
@@ -6130,7 +6130,7 @@
         "research/results/h5-01-normalize-sdist-tests.xml"
       ],
       "evidence_digests": {
-        "pyproject.toml": "83f5ce41b270ba035a5ee0476550a7a6d470252ad4383db1097645897d082781",
+        "pyproject.toml": "5c520d68b5f0abcabe3d65fff2cbd957b448aab14e039d0c29f471168e0df926",
         "uv.lock": "9613cd3e982f9e92a835d238726fa28bda63356e9b754c10b50f5fd2bb4536c9",
         "tools/dependency_provenance.py": "8ae88c420d6111145f72dc8336d11de7756ce2253310221dec1d1b455a0d1d15",
         "tools/normalize_sdist.py": "ff228e405c35dc192fc2e06fe263dda738b676fe4d6abc0d34b65e4ec882033f",
@@ -6226,9 +6226,9 @@
       "evidence_digests": {
         "tools/audit_package_assets.py": "3acacf5eb0d504723c76b8439ae4c715b7e5a225b812841dbf1e20311bbefb59",
         "tests/test_package_asset_audit.py": "6d063b9bfc6d5dac2b241b256ce7cd59173c42f6f8b70364a02c955e437aeadf",
-        ".github/workflows/ci.yml": "09fc332f00ffa6a8d6f360494f0005a83bcee96f20d499f62143d1af31449fa4",
+        ".github/workflows/ci.yml": "308f91473ba53445c2b76951c2120348359d5062443838e98c10e9d8896033d4",
         ".github/workflows/release.yml": "b99e777741f3e0a3b84b269ea651ace0e52654e65d07d23d74b5c50a520e309a",
-        ".github/workflows/publish-pypi.yml": "c8414101cce3a5037f814619984d663a617993010a270dc0dc55063be38f4759",
+        ".github/workflows/publish-pypi.yml": "6c622fccd9bc69678b6a85094c069b85c43b175c966f1155595c3d5bd4d70b5d",
         "research/results/h5-04-package-asset-audit.json": "c3e3f671b1269a6c83b8eda0110e437c7ce97a6ecad05ee127b47f5e07f79d31",
         "research/results/h5-04-package-asset-tests.xml": "5876e67d176704b565859e576be0c63fa5794150585e0e6249f06c6d7a8be9da"
       },
@@ -6315,7 +6315,7 @@
         "tests/data/code_mode_malicious_plans.json": "b69b192f705605dab3170c656f62ecf05324ff5b3b15e21b32af0b616a6ba707",
         "tools/fuzz_security_boundaries.py": "980dd083cd863d9c0e68061c94aa1af626bde0f6812017a61aeec925b1328353",
         "tests/test_security_fuzz.py": "6b2defcb703974cbcea1ec88482e840e12910b09918693328594a31d2bde6017",
-        ".github/workflows/ci.yml": "09fc332f00ffa6a8d6f360494f0005a83bcee96f20d499f62143d1af31449fa4",
+        ".github/workflows/ci.yml": "308f91473ba53445c2b76951c2120348359d5062443838e98c10e9d8896033d4",
         "research/results/h5-07-security-fuzz.json": "ea91584af49295e88c2f2d263aac468a37b9e47353022224ec8692facdc39afe",
         "research/results/h5-07-security-fuzz-tests.xml": "b90891d538af5d6f16624a36f79cc721c7350e1ca93c09b25a22a9e787bdac55"
       },
@@ -6344,7 +6344,7 @@
       "evidence_digests": {
         "tests/test_agent_api_rate_limit.py": "6ceffd275ac3e09d350bb3ce7411d4f40a01541a8cf2ccd58564619e967cf761",
         "tools/rate_limit_qualification.py": "13bfba7effba910881b92603b69aa08172b86a67d24eaeb8409a3f4a5ccb2a04",
-        ".github/workflows/ci.yml": "09fc332f00ffa6a8d6f360494f0005a83bcee96f20d499f62143d1af31449fa4",
+        ".github/workflows/ci.yml": "308f91473ba53445c2b76951c2120348359d5062443838e98c10e9d8896033d4",
         "research/results/h5-08-rate-limit-qualification.json": "d7fd1bfbeee4742c4a71faba54c936434f5d3825d2ea193989d949614089d360",
         "research/results/h5-08-rate-limit-tests.xml": "e6cd7fe4bb858f12367d76c59ffadfdcefe3961157061bce8ecc3adb73f31595"
       },
@@ -6375,7 +6375,7 @@
         "tools/audit_production_defaults.py": "98a2d0974548ef43960ec167ae034690a895535c0a6ec01dda800350165134bd",
         "tests/data/default_features.json": "b058343380ee63bef9729e4cef58f578923f708c9178a94d9d76d1f363bf7705",
         "tests/test_presets.py": "208b8d4a4383b27e555ee72b27943296cce9990ca29065810eb798c3c22fa02f",
-        ".github/workflows/ci.yml": "09fc332f00ffa6a8d6f360494f0005a83bcee96f20d499f62143d1af31449fa4",
+        ".github/workflows/ci.yml": "308f91473ba53445c2b76951c2120348359d5062443838e98c10e9d8896033d4",
         "research/results/h5-09-production-defaults.json": "111d68367caa19615ea163dc4948d936e578daeb1aacba419453b751f9aab4ff"
       },
       "evidence_issues": {},
@@ -6435,7 +6435,7 @@
       "evidence_digests": {
         "examples/getting_started.py": "07d0e92f07b5d7fa932c1e1bb51de63d7c036951887328490e94f18d6026f43b",
         "docs/QUICKSTART.md": "853d20559f8eef2c795294dd9102aabd463ac081bcd605c61cf04d47a7e090f6",
-        "tests/test_examples_run.py": "cdfba08ec6f4342666060e2d30275eeebe22343caee58e85bc6035fc701b8771",
+        "tests/test_examples_run.py": "1300543c0c813637d12897baa5c78022c9db4fe1c189e0d5522630e39ced5c6b",
         "research/results/p1-01-example-tests.json": "a321bef3b32ef5af52307b31945751b51707109a58420970d3253fa389315333",
         "research/results/p1-01-example-tests.txt": "720ab82165d56986c2b99b4dd8982d0cf1954531477da94526094238c1797e7f",
         "research/results/p1-03-example-labels.json": "88c8f7ae2810054f75e447842bb89dc8a6b208c4dbfd5b6e8efc4337f6c030af",
@@ -6474,7 +6474,7 @@
         "examples/multi_agent_team.py": "79002ca4e48ff30755500082d7021b3ddbaa25e1d97248710625e607c4a6378e",
         "examples/action_gate.py": "286ba7faf318f90a667d91248678307062063730843f98cd54ba43f12f729d3f",
         "examples/README.md": "f7b6248e84a730f6612d4869374ba0f1d2443d32c37c663a2ccaac530b5bdc2f",
-        "tests/test_examples_run.py": "cdfba08ec6f4342666060e2d30275eeebe22343caee58e85bc6035fc701b8771",
+        "tests/test_examples_run.py": "1300543c0c813637d12897baa5c78022c9db4fe1c189e0d5522630e39ced5c6b",
         "research/results/p1-02-example-tests.json": "b22c561058905a78a68afefcff6cee8829f28abf6a0e951c436f7320dd5bd693",
         "research/results/p1-02-example-tests.txt": "b436b96b0714ab88b7d006f73885f6638911f8fa361c4e20e527596357376663",
         "research/results/p1-03-example-labels.json": "88c8f7ae2810054f75e447842bb89dc8a6b208c4dbfd5b6e8efc4337f6c030af",
@@ -6523,7 +6523,7 @@
         "examples/agent_on_the_fabric.py": "ee79e4b63a97fc57dafb378b962272ffe25a5922d1b5a7d6c283fafd99e75bd6",
         "examples/live_memory_os.py": "9922538c574e1a8f5f19264b053aee24481c03d67edff0d7102c4da309e0ef77",
         "examples/README.md": "f7b6248e84a730f6612d4869374ba0f1d2443d32c37c663a2ccaac530b5bdc2f",
-        "tests/test_examples_run.py": "cdfba08ec6f4342666060e2d30275eeebe22343caee58e85bc6035fc701b8771",
+        "tests/test_examples_run.py": "1300543c0c813637d12897baa5c78022c9db4fe1c189e0d5522630e39ced5c6b",
         "research/results/p1-03-example-labels.json": "88c8f7ae2810054f75e447842bb89dc8a6b208c4dbfd5b6e8efc4337f6c030af",
         "research/results/p1-03-example-labels.txt": "4b7e6275549535b891c4856bfc40175c5b0261bd0eb24ae06e16978dd36e612d",
         "research/results/p1-04-sdk-workflow.json": "53570e3f72089f060e98b4c72372c428633098ea14adec98c8893c0a0fce6340",
@@ -6558,7 +6558,7 @@
         "examples/sdk_workflow.py": "59830501d1a578989d4cb7be5a9cf4bc036a1decc5c82be7558f6d793b35fa3b",
         "docs/SDK_WORKFLOW.md": "ffd78f657fbd58758b886deb1aab37b1ede7a6f3b22a500abdd5a799ad0132a7",
         "tests/test_sdk.py": "30f1a36a650ff5e2810d503c477523e56c1819e2601fc733875d28e37dcf1db7",
-        "tests/test_examples_run.py": "cdfba08ec6f4342666060e2d30275eeebe22343caee58e85bc6035fc701b8771",
+        "tests/test_examples_run.py": "1300543c0c813637d12897baa5c78022c9db4fe1c189e0d5522630e39ced5c6b",
         "research/results/p1-04-sdk-workflow.json": "53570e3f72089f060e98b4c72372c428633098ea14adec98c8893c0a0fce6340",
         "research/results/p1-04-sdk-workflow.txt": "c58b1014a15e6cfdbcf8cd018eaf5a153b241acd740136221bd719fa86cb1b4d"
       },
@@ -6625,7 +6625,7 @@
         "tests/test_connect.py": "0e27e056e0600c34462882ee3eb61bf5e5f7ec5d5030648c547393f9a59844a8",
         "tests/test_portable_paths.py": "9d8d409c701bf3b3278d2386a1be078913e033176d04a156140825ebd44e5768",
         "tests/test_first_run.py": "70b3271acb37e158e24749e6c7e6cf417bcce81c96b9faa8c901b188fda08a6b",
-        ".github/workflows/ci.yml": "09fc332f00ffa6a8d6f360494f0005a83bcee96f20d499f62143d1af31449fa4",
+        ".github/workflows/ci.yml": "308f91473ba53445c2b76951c2120348359d5062443838e98c10e9d8896033d4",
         "research/results/p1-06-portable-paths.json": "c76e51d00fe306650fdde985b0b84e6538136a3448bb215a1152b17f1f258a6e",
         "research/results/p1-06-portable-paths.txt": "ac97056f61c835ffd2f682535ecab934e8fbf6e5cb3626b8ac71371a6413b75c"
       },
@@ -6655,7 +6655,7 @@
       "evidence_digests": {
         "examples/why_blocked.py": "d77be22e91df20dad35f951764f7cc3bd0cb2ab2980546e762801681439e43bb",
         "examples/README.md": "f7b6248e84a730f6612d4869374ba0f1d2443d32c37c663a2ccaac530b5bdc2f",
-        "tests/test_examples_run.py": "cdfba08ec6f4342666060e2d30275eeebe22343caee58e85bc6035fc701b8771",
+        "tests/test_examples_run.py": "1300543c0c813637d12897baa5c78022c9db4fe1c189e0d5522630e39ced5c6b",
         "tests/test_reasons.py": "8ca783a04301abdac3d9ef7085931d699ffe954b504344d2bbc500bdb1cbd3d4",
         "docs/TROUBLESHOOTING.md": "50bd4586b3900d0939cdee99331e678aea6962730af2df454685e3d8430f1d92",
         "research/results/p1-07-why-blocked.json": "327b62ca2de336112c76b6ff6203eb61619be4c462bb6b05addb5b28e8ae316a",
@@ -6719,7 +6719,7 @@
       "evidence_digests": {
         "examples/memory_vs_json.py": "ab7ccf9b8cf4f55b77d5887902f4ca59f866378f9f8587e67df1ceea4b79957f",
         "examples/README.md": "f7b6248e84a730f6612d4869374ba0f1d2443d32c37c663a2ccaac530b5bdc2f",
-        "tests/test_examples_run.py": "cdfba08ec6f4342666060e2d30275eeebe22343caee58e85bc6035fc701b8771",
+        "tests/test_examples_run.py": "1300543c0c813637d12897baa5c78022c9db4fe1c189e0d5522630e39ced5c6b",
         "research/results/p1-09-memory-vs-json.json": "6bfee300ce4f91d789ad77381caa7140cff3709492686acfd45c7c642c5139f5",
         "research/results/p1-09-memory-vs-json.txt": "4924a79fabb5be212c6fb01fa4e19a75771189d2b5ed58ea47a484d637357ae8"
       },
@@ -7132,7 +7132,7 @@
         "tools/service_health_smoke.py": "8e8b5baa9ca8794990fed1f2cf031173b92cc2a040fd8aca2a863594cf78b414",
         "research/results/p3-02-health-fault-matrix.json": "b9c010594e84ba9d5a0f2e14b04b2fd9f685284d06c34f5a9b0d3a80f82f8f1d",
         "docs/HEALTH_LEVELS.md": "c7f160a91e4d75cd691ac8d2540889059d529963dfedb88692e24978c1564af2",
-        "docs/README.md": "eb707622c80ea998842e1c76d177ace5edd4b052c29bb2a5efc96070f50c0153"
+        "docs/README.md": "62be9943eb1e8f23ca4d9c18ae4c230a67845160a2bbb3b81f34fadaef45f0e1"
       },
       "evidence_issues": {
         "src/memgovfabric/observability/health.py": "file is missing",
@@ -7203,7 +7203,7 @@
         "tests/test_upgrade_preview.py": "d9e8431a89323ebbc5baf563a7713eae8dfa0c705ddc81cde7066a461b215504",
         "docs/UPGRADE_PREVIEW.md": "924a360d7d98aae693ce875c2e8187a03a5cda1b11f993e2bf0bfb0eb9d7576d",
         "docs/CLI.md": "3eb1b096141e3e44c37bb912f5f7eb154e80b4115cb5e0dc00c20e324df7babb",
-        "docs/README.md": "eb707622c80ea998842e1c76d177ace5edd4b052c29bb2a5efc96070f50c0153"
+        "docs/README.md": "62be9943eb1e8f23ca4d9c18ae4c230a67845160a2bbb3b81f34fadaef45f0e1"
       },
       "evidence_issues": {
         "src/memgovfabric/upgrade_preview.py": "file is missing",
@@ -7274,7 +7274,7 @@
         "tests/test_incident_replay.py": "93a1795c96adc054cb042a4140702f92b8a5a598dfd31d8aa577767123c8c7b1",
         "tests/test_control_center_ui.py": "0badc044b634a77700a8fa19b11e43d672137792756c0d52eb6dc514c631ab64",
         "docs/INCIDENT_REPLAY.md": "964cb74bb4cf96398a27163862cbba5fc6a55920300227b7e1c50d8588664e49",
-        "docs/README.md": "eb707622c80ea998842e1c76d177ace5edd4b052c29bb2a5efc96070f50c0153",
+        "docs/README.md": "62be9943eb1e8f23ca4d9c18ae4c230a67845160a2bbb3b81f34fadaef45f0e1",
         "research/results/p3-06-incident-replay.json": "116e29d6521e14c5b0513e3d3ba888f2ae412a81dc615e6034af6962c59f934e"
       },
       "evidence_issues": {
@@ -7311,7 +7311,7 @@
         "tools/resource_budget_smoke.py": "a347372ba35b7640f85f469ea5f4c1f58bb416add90a66d95d9260f23a3e63bc",
         "research/results/p3-07-resource-budgets.json": "a37a9bb3721bf938403de11a922cce74314501e79c9f87919821932dd1ca33fa",
         "docs/RESOURCE_BUDGETS.md": "dfb68d8a727402206fb1e366cfe0c45a7cfb1fc9f7d439bcbdbd99b3aa140d16",
-        "docs/README.md": "eb707622c80ea998842e1c76d177ace5edd4b052c29bb2a5efc96070f50c0153"
+        "docs/README.md": "62be9943eb1e8f23ca4d9c18ae4c230a67845160a2bbb3b81f34fadaef45f0e1"
       },
       "evidence_issues": {
         "src/memgovfabric/limits.py": "file is missing",
@@ -7370,7 +7370,7 @@
         "tests/test_support_bundle.py": "438dcc0b8e7aff3962f406562e7e2d2ef8c7c8d618cd3d2ba53101953b497b6c",
         "docs/SUPPORT_BUNDLE.md": "46a81837f7911aa05cb09a897a074cee16b87060cb71308a01136459e0752eaf",
         "docs/CLI.md": "3eb1b096141e3e44c37bb912f5f7eb154e80b4115cb5e0dc00c20e324df7babb",
-        "docs/README.md": "eb707622c80ea998842e1c76d177ace5edd4b052c29bb2a5efc96070f50c0153"
+        "docs/README.md": "62be9943eb1e8f23ca4d9c18ae4c230a67845160a2bbb3b81f34fadaef45f0e1"
       },
       "evidence_issues": {
         "src/memgovfabric/support_bundle.py": "file is missing",
@@ -7430,7 +7430,7 @@
       ],
       "evidence_digests": {
         "docs/product/JOBS_TO_BE_DONE.md": "c30f29ede4e2a5e70d3081571f2f589949420e0bbf9a7d5157ac1693243fc774",
-        "docs/README.md": "eb707622c80ea998842e1c76d177ace5edd4b052c29bb2a5efc96070f50c0153",
+        "docs/README.md": "62be9943eb1e8f23ca4d9c18ae4c230a67845160a2bbb3b81f34fadaef45f0e1",
         "tests/test_product_jobs.py": "efed95c4c439b12e335b8619817caf4d878a49ab8a27ffc54815938893b74082",
         "tests/test_doc_links.py": "b5fa71befaa596a270876b72eb0e5ac77eb486a27e32f04e4ff1abf324986e99",
         "examples/poisoning_and_rollback.py": "89d3f351409354cd9ae432835d92324209d123a44f34f0ec79ca1022f525c74a",
@@ -7461,7 +7461,7 @@
       ],
       "evidence_digests": {
         "examples/memory_vs_json.py": "ab7ccf9b8cf4f55b77d5887902f4ca59f866378f9f8587e67df1ceea4b79957f",
-        "tests/test_examples_run.py": "cdfba08ec6f4342666060e2d30275eeebe22343caee58e85bc6035fc701b8771",
+        "tests/test_examples_run.py": "1300543c0c813637d12897baa5c78022c9db4fe1c189e0d5522630e39ced5c6b",
         "research/results/p4-02-ordinary-memory-adapter.json": "5a98d66b20470e9568dec383505cff4fc4597aebf6c1bcf810f6f7d04b7c60d0",
         "research/results/p4-02-ordinary-memory-adapter.txt": "241ef5fcaaaa95a2a62f7f40d8588672c93ec6ddcf890c3f648fb00f2455c906"
       },
@@ -7516,7 +7516,7 @@
       "evidence_digests": {
         "examples/correction_strategy_comparison.py": "39138c8e48265e46d4b8f78e038706e5e6fe76df8ba1057ab13f361e467c9c6d",
         "examples/README.md": "f7b6248e84a730f6612d4869374ba0f1d2443d32c37c663a2ccaac530b5bdc2f",
-        "tests/test_examples_run.py": "cdfba08ec6f4342666060e2d30275eeebe22343caee58e85bc6035fc701b8771",
+        "tests/test_examples_run.py": "1300543c0c813637d12897baa5c78022c9db4fe1c189e0d5522630e39ced5c6b",
         "research/results/p4-04-correction-strategy-comparison.json": "0485318b922d82d2653883b82a91ba1d3a127a1a7576857f92e6de9dde4d9b2b",
         "research/results/p4-04-correction-strategy-comparison.txt": "8492a61f2d2430a05a621715a334211f6551a6b7e1c8d348bbce693440ab9df4"
       },
@@ -7545,7 +7545,7 @@
       "evidence_digests": {
         "examples/correction_spares_unrelated_action.py": "26a484e6bc3f2465dd52c2ddcdde80a33614b75f7abfa0ebc1d3638ed42c36e0",
         "examples/README.md": "f7b6248e84a730f6612d4869374ba0f1d2443d32c37c663a2ccaac530b5bdc2f",
-        "tests/test_examples_run.py": "cdfba08ec6f4342666060e2d30275eeebe22343caee58e85bc6035fc701b8771",
+        "tests/test_examples_run.py": "1300543c0c813637d12897baa5c78022c9db4fe1c189e0d5522630e39ced5c6b",
         "research/results/p4-05-selective-correction-demo.json": "8b888c352d12ab9c67c630caa65f2a1ce386316863d130746357b8273c55293e",
         "research/results/p4-05-selective-correction-demo.txt": "a4185a87b1780838f71502ba20aff31492a5463ac149590a4f8fc9122747dba2"
       },
@@ -7574,7 +7574,7 @@
       "evidence_digests": {
         "examples/multi_agent_provenance_dispute.py": "cb199070a10f4faed87ddd11d44fc523e1fc3b0f230e7018a8f23bd6779a8534",
         "examples/README.md": "f7b6248e84a730f6612d4869374ba0f1d2443d32c37c663a2ccaac530b5bdc2f",
-        "tests/test_examples_run.py": "cdfba08ec6f4342666060e2d30275eeebe22343caee58e85bc6035fc701b8771",
+        "tests/test_examples_run.py": "1300543c0c813637d12897baa5c78022c9db4fe1c189e0d5522630e39ced5c6b",
         "tests/test_consensus.py": "28ff5f74da94c8cf5af42b2ac0072140703aaa78b7e9eaa8dd5c307fd71a422e",
         "research/results/p4-06-provenance-dispute-demo.json": "3764de85ee17d926cba46d1736d68a6249d022e8fd3cfeabcce9dc370e744274",
         "research/results/p4-06-provenance-dispute-demo.txt": "60b8f6bb9a0b19fee26b512d17f4579691c37aad4a4f9c0ac3ce16c448f60c55"
@@ -7605,7 +7605,7 @@
       ],
       "evidence_digests": {
         "docs/product/WHEN_TO_USE_MEMORY_FABRIC.md": "92feedf951566b4fb538bcbd49576c77e21e7a5135c969dc228b42e58abec4ad",
-        "docs/README.md": "eb707622c80ea998842e1c76d177ace5edd4b052c29bb2a5efc96070f50c0153",
+        "docs/README.md": "62be9943eb1e8f23ca4d9c18ae4c230a67845160a2bbb3b81f34fadaef45f0e1",
         "docs/research/results/l1-long-running.md": "829334a61caaf2fa865e3ae74aa9d0532a0d1be0a0daa4035e9707db9790e433",
         "docs/research/results/x4-governed-vs-pooled.md": "76a217d94f46d4a940ae444e312377a8814e8a1d9036899433ea3b01b398dd32",
         "docs/research/results/master-checklist-http-capacity-v1.md": "f2f279fe44d5c3df15bfd01988dfb548d698e1a6054f08f554d6bb5996872ccf",
@@ -7844,10 +7844,10 @@
       "evidence_digests": {
         "tools/gen_stability.py": "bf9df62447565745b9bb7740096c77ac3d6b6dfe150998b1fb1b417ec4b5cd25",
         "tools/gen_reference.py": "df25999f622b74b08d951c0ae056db4ae1970f4ee70faa4054c1de8e2a5cb341",
-        "tests/test_examples_run.py": "cdfba08ec6f4342666060e2d30275eeebe22343caee58e85bc6035fc701b8771",
-        "tests/test_doc_examples.py": "7f4a9fa84eaad22000d2f3f72a87feac1bcbbe967942d3d6df4b401092b38c7b",
+        "tests/test_examples_run.py": "1300543c0c813637d12897baa5c78022c9db4fe1c189e0d5522630e39ced5c6b",
+        "tests/test_doc_examples.py": "21e9fdec8e456020c4083bafed9fd9d5399be5b965d83411f166009384fc8297",
         "tests/test_reference_docs.py": "8f3aa7067587fb1833ed96f6aec265cc88fc4b763fd1f4e32d4e8061cfa0d44c",
-        "tests/test_user_docs_no_research.py": "06e72df31ce4702970f3eee5dd0cd485df59eb23e8a3820106623dc6c10418ef",
+        "tests/test_user_docs_no_research.py": "e32572b225a6c47ba81fd1ff22fcaa8ea4fac4eaa92f00017e9befc2a0d473ee",
         "research/results/p5-05-documentation-examples.xml": "0b13d3cbe9773046574881b3b6a9e6f820d7cf0a1f89a00de67d97d3a32d8553"
       },
       "evidence_issues": {},
@@ -7866,7 +7866,7 @@
         "docs/KNOWN_GAPS.md"
       ],
       "evidence_digests": {
-        "docs/LIMITATIONS.md": "d20ce138f49ead77e0278218b2d65417ec04c2bf59c70cff09720610a0b3459f",
+        "docs/LIMITATIONS.md": "c2a6b50ef291a669bf212c769e24a7f2d8b0c0240253b5351e0636a06e4b4fdf",
         "docs/KNOWN_GAPS.md": "e4f371f85c4f32051f005a46502e7200eb23364effca3ef064688bf5386c5ede"
       },
       "evidence_issues": {},
@@ -7902,7 +7902,7 @@
         "docs/PRODUCT_READINESS.md"
       ],
       "evidence_digests": {
-        "docs/LIMITATIONS.md": "d20ce138f49ead77e0278218b2d65417ec04c2bf59c70cff09720610a0b3459f",
+        "docs/LIMITATIONS.md": "c2a6b50ef291a669bf212c769e24a7f2d8b0c0240253b5351e0636a06e4b4fdf",
         "docs/PRODUCT_READINESS.md": "cdee85a93beae602d9fbbdd0772ae1b70e0cbfd4124fdd5f82843294f3cc4bb0"
       },
       "evidence_issues": {},
